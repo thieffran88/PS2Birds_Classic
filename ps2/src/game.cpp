@@ -222,7 +222,7 @@ struct Physics: b2ContactListener {
     b2World world;
     const CampaignLevel *level;
     b2Body *bodies[MAX_LEVEL_OBJECTS], *bird;
-    float health[MAX_LEVEL_OBJECTS], impact[MAX_LEVEL_OBJECTS], age;
+    float health[MAX_LEVEL_OBJECTS], impact[MAX_LEVEL_OBJECTS], age, quiet_time;
     bool fragile_hit[MAX_LEVEL_OBJECTS];
     bool has_launched,special_used,bird_collided;
     bool boomerang_active;float boomerang_x_force,boomerang_y_force,boomerang_spin;
@@ -336,7 +336,7 @@ struct Physics: b2ContactListener {
        and timers of rockets and balloon inflaters. */
     int gadget_state[MAX_LEVEL_OBJECTS];float gadget_run[MAX_LEVEL_OBJECTS],gadget_time[MAX_LEVEL_OBJECTS],gadget_value[MAX_LEVEL_OBJECTS],gadget_value2[MAX_LEVEL_OBJECTS];
     EggVehicle vehicles[16];
-    Physics(const CampaignLevel *l):world(b2Vec2(0,l->gravity)),level(l),bird(NULL),age(0),has_launched(false),special_used(false),bird_collided(false),boomerang_active(false),boomerang_x_force(0),boomerang_y_force(0),boomerang_spin(0),puffer_state(0),puffer_timer(0),puffer_auto(-1),puffer_direction(0),puffer_seed(12345u),pink_timer(-1),bird_bubble(0),pink_hover(false),bird_type(BIRD_RED_TYPE) {
+    Physics(const CampaignLevel *l):world(b2Vec2(0,l->gravity)),level(l),bird(NULL),age(0),quiet_time(0),has_launched(false),special_used(false),bird_collided(false),boomerang_active(false),boomerang_x_force(0),boomerang_y_force(0),boomerang_spin(0),puffer_state(0),puffer_timer(0),puffer_auto(-1),puffer_direction(0),puffer_seed(12345u),pink_timer(-1),bird_bubble(0),pink_hover(false),bird_type(BIRD_RED_TYPE) {
         forced_type=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
         damage_contact_count=0;hit_events=0;
 #ifdef PS2BIRDS_RIO
@@ -1423,6 +1423,18 @@ static void tick(Game *g) {
     p->water_forces(dt);
 #endif
     p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;
+    /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
+       jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
+    if(g->state==AIMING){
+        bool quiet=true;
+        for(b2Body *b=p->world.GetBodyList();b && quiet;b=b->GetNext())
+            if(b->IsAwake() && b->GetType()!=b2_staticBody && (b->GetLinearVelocity().LengthSquared()>0.0004f || fabsf(b->GetAngularVelocity())>0.02f))quiet=false;
+        if(!quiet)p->quiet_time=0;
+        else if((p->quiet_time+=dt)>=1.0f){
+            p->quiet_time=0;
+            for(b2Body *b=p->world.GetBodyList();b;b=b->GetNext())if(b->GetType()==b2_dynamicBody && b->IsAwake())b->SetAwake(false);
+        }
+    }else p->quiet_time=0;
 #ifdef PS2BIRDS_RIO
     p->water_check(g);
     if(p->age>1.0f)p->monkeys_check(g,dt);   /* not during the opening settle */
