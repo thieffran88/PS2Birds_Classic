@@ -260,7 +260,8 @@ typedef struct {
     int shop_mask,shop_bird;   /* power-ups chosen before the stage (SHOP_*), and the extra bird's type; kept across restarts */
     void *physics;
 } Game;
-typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; } GameObject;
+/* anim (Rio monkeys): 0 standing, 1 about to slip (moving fast), 2 let go and falling. */
+typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; int anim; } GameObject;
 /* Initialize once before reset; destroy releases the Box2D world. */
 void game_init(Game *game);
 void game_destroy(Game *game);

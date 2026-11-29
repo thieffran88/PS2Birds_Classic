@@ -1645,6 +1645,9 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     const CampaignObject &o=p->level->objects[index];
     b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
+#ifdef PS2BIRDS_RIO
+    if(body && p->monkey_released[index])out->anim=2;else if(body && p->monkey_fast[index]>0)out->anim=1;
+#endif
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;
 }

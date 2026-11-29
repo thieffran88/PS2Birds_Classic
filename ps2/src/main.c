@@ -1,6 +1,6 @@
 /* Version shown on the title and in the diagnostics: the Classic is 1.0.0, the Rio has its own line of versions. */
 #ifdef PS2BIRDS_RIO
-#define GAME_VERSION "0.58.2"
+#define GAME_VERSION "0.59.0"
 #define GAME_NAME "PS2Birds Rio"
 #else
 #define GAME_VERSION "1.7.3"
@@ -180,6 +180,7 @@ __attribute__((noinline)) static void mc_status(float x,float y,u64 col){
 }
 
 static unsigned int visual_frame;
+static int monkeys_laugh;   /* the stage is lost: the Rio monkeys laugh */
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
 #ifdef PS2BIRDS_RIO
 /* Rio build (make GAME=rio): pieces are drawn from the Rio piece-to-sprite table (rio/definition_sprites.h),
@@ -213,11 +214,29 @@ static void bird(float x,float y,float radius,int type,float angle,int collided,
     if(id<0)return;
     sprite_draw(gs,id,x,y,unit*(radius/6.0f),angle);
 }
+/* A monkey's frame (rio/definition_sprites.h monkey_frames): the default pair alternating, a blink now and then (each monkey at its
+   own moment), the slip frames when it is about to let go, the fall frame when it has, and laughing once the stage is lost. */
+static int monkey_frame(int sprite,const GameObject *o)
+{
+    for(const MonkeyFrames *m=monkey_frames;m->base>=0;m++){
+        if(m->base!=sprite)continue;
+        const int phase=(int)(o->x*7.0f+o->y*3.0f)&127;
+        const int t=visual_frame+phase*5;
+        int id=sprite;
+        if(o->anim==2)id=m->fall;
+        else if(o->anim==1)id=m->slip[(t/8)&1];
+        else if(monkeys_laugh)id=m->laugh[(t/10)&1];
+        else if(t%300<8)id=m->blink;
+        else if((t/45)&1)id=m->alt;
+        return id>=0?id:sprite;
+    }
+    return sprite;
+}
 static void block(const GameObject *o)
 {
     for(const DefinitionSprite *d=definition_sprites;d->definition;d++)if(!strcmp(o->definition,d->definition)){
         sprites_set_flip(o->mirror&OBJECT_MIRROR_X,o->mirror&OBJECT_MIRROR_Y);
-        sprite_draw(gs,d->sprite,o->x,o->y,(render_scale/render_pixels)*d->scale,o->angle);
+        sprite_draw(gs,o->kind==4?monkey_frame(d->sprite,o):d->sprite,o->x,o->y,(render_scale/render_pixels)*d->scale,o->angle);
         sprites_set_flip(0,0);return;
     }
 }
@@ -618,6 +637,7 @@ static void render(const Game *g, int connected, int paused,int menu)
 #endif
     render_sling_x=g->sling_x;render_sling_y=g->sling_y;
     if(!paused && !menu)visual_frame++;
+    monkeys_laugh=g->state==LOST;
     u64 cream=color(248,240,210), dark=color(23,53,58), gold=color(246,191,65);
     char line[64];
     /* themes.lua: the stage's theme picture (sky, layers, ground) copied into the frame. */

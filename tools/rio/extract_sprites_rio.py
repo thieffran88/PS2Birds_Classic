@@ -17,6 +17,15 @@ EXTRA=['SLING_SHOT_01_BACK','SLING_SHOT_01_FRONT']
 BIRDS={0:'RedBird',1:'SmallBlueBird',2:'YellowBird',3:'BlackBird',4:'WhiteBird',5:'EggGranade',6:'BoomerangBird',7:'RedBigBird',8:'GlobeBird',9:'PinkBird',11:'BIRD_RIO_BLUE_ALONE',12:'RioBirds'}
 BIRD_STATES=('default','flying','collision','action')   # + the black bird's bomb timer and the globe bird's inflated sprite
 PUFFED='BIRD_PUFFER_2'
+MONKEY_POSES=('STAND','GRAB','HANG')
+def monkey_frames(base):
+    """Animation frames of a monkey from its default sprite ('[R2_]MONKEY_<pose>_DEFAULT_1'): (alt, blink, laugh1, laugh2, slip1, slip2, fall);
+    the slipping and falling poses are shared by every pose of the same set. None when `base` is not a monkey."""
+    import re
+    m=re.match(r'^(R2_)?MONKEY_(STAND|GRAB|HANG)_DEFAULT_1$',base)
+    if not m:return None
+    pre=m.group(1) or '';pose=m.group(2);d='%sMONKEY_%s_'%(pre,pose)
+    return (d+'DEFAULT_3',d+('DEFAULT_BLINK_1' if pose=='STAND' else 'BLINK_1'),d+'DEFAULT_LAUGH_1',d+'DEFAULT_LAUGH_3',pre+'MONKEY_SLIP_1',pre+'MONKEY_SLIP_3',pre+'MONKEY_FALL_1')
 def bird_names(sp):
     """Every sprite a bird definition's `sprites` table can show in the game."""
     out={sp[k] for k in BIRD_STATES if isinstance(sp.get(k),str)}
@@ -56,6 +65,8 @@ def wanted(packs):
         if not s:continue
         if s in sdc:BAKED[s]=sdc[s];names|={c for c,_,_ in sdc[s]}|{s}
         else:names|=set(composite.get(s,[s]))
+        for extra in monkey_frames(s) or ():   # the monkeys' animation frames (blink, laugh, slip, fall), drawn the same way
+            if extra in sdc:BAKED[extra]=sdc[extra];names|={c for c,_,_ in sdc[extra]}|{extra}
     for b in BIRDS.values():
         sp=((cat.get(b) or {}).get('effective') or {}).get('sprites') or {}
         names|=bird_names(sp)
