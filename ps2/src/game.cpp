@@ -8,6 +8,8 @@
 #include "tnt_fixture.h"
 #elif defined(PS2BIRDS_MONKEY_TEST)
 #include "monkey_fixture.h"
+#elif defined(PS2BIRDS_ROCKET_TEST)
+#include "rocket_fixture.h"
 #elif defined(PS2BIRDS_WHITE_TEST)
 #include "white_fixture.h"
 #elif defined(PS2BIRDS_BLAST_TEST)
@@ -226,7 +228,7 @@ struct Physics: b2ContactListener {
     bool fragile_hit[MAX_LEVEL_OBJECTS];
     bool has_launched,special_used,bird_collided;
     bool boomerang_active;float boomerang_x_force,boomerang_y_force,boomerang_spin;
-    int forced_type;float blu_timer,blu_clock,blu_dir,blu_fx;bool blu_dir_set;   /* Rio: Blu's star dash */
+    int forced_type;float rocket_timer;float blu_timer,blu_clock,blu_dir,blu_fx;bool blu_dir_set;   /* Rio: Blu's star dash */
     int puffer_state;float puffer_timer,puffer_auto,puffer_direction;unsigned puffer_seed;
     float pink_timer,bird_bubble;bool pink_hover;
     int extra_types[16],extra_count,pending_birds,pending_pigs;int trapped_by,current_wave,last_wave;bool egg_mode;float quake_time;bool homing_on,homing_used;bool quake_used,potion_armed,potion_used,shock_bonus,shock_used;float potion_scale;
@@ -337,7 +339,7 @@ struct Physics: b2ContactListener {
     int gadget_state[MAX_LEVEL_OBJECTS];float gadget_run[MAX_LEVEL_OBJECTS],gadget_time[MAX_LEVEL_OBJECTS],gadget_value[MAX_LEVEL_OBJECTS],gadget_value2[MAX_LEVEL_OBJECTS];
     EggVehicle vehicles[16];
     Physics(const CampaignLevel *l):world(b2Vec2(0,l->gravity)),level(l),bird(NULL),age(0),quiet_time(0),has_launched(false),special_used(false),bird_collided(false),boomerang_active(false),boomerang_x_force(0),boomerang_y_force(0),boomerang_spin(0),puffer_state(0),puffer_timer(0),puffer_auto(-1),puffer_direction(0),puffer_seed(12345u),pink_timer(-1),bird_bubble(0),pink_hover(false),bird_type(BIRD_RED_TYPE) {
-        forced_type=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
+        forced_type=-1;rocket_timer=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
         damage_contact_count=0;hit_events=0;
 #ifdef PS2BIRDS_RIO
         has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));
@@ -658,6 +660,7 @@ struct Physics: b2ContactListener {
         if(type==BIRD_WHITE_TYPE || type==BIRD_EGG_TYPE)fixture.filter.groupIndex=-2;
         if(type==BIRD_BLU_TYPE){circle.m_radius=BLU_RADIUS;fixture.density=BLU_DENSITY;fixture.restitution=BLU_RESTITUTION;fixture.friction=BLU_FRICTION;}
         else if(type==BIRD_JEWEL_TYPE){circle.m_radius=GREEN_RADIUS;fixture.density=GREEN_DENSITY;fixture.restitution=GREEN_RESTITUTION;}
+        else if(type==BIRD_ROCKET_TYPE){circle.m_radius=ROCKET_RADIUS;fixture.density=ROCKET_DENSITY;fixture.restitution=ROCKET_RESTITUTION;fixture.friction=ROCKET_FRICTION;}
         body->CreateFixture(&fixture);body->SetLinearVelocity(velocity);return body;
     }
     void PreSolve(b2Contact *contact,const b2Manifold *) override {
@@ -856,7 +859,7 @@ void game_launch(Game *g) {
     p->egg=NULL;p->egg_collided=false;
     p->spawn_ignore_count=0;
     for(int i=0;i<2;i++){if(p->split[i])p->world.DestroyBody(p->split[i]);p->split[i]=NULL;p->split_collided[i]=false;}
-    p->bird_type=game_queue_type(g,0);p->homing_on=false;p->red_delay=-1;p->red_fly=false;p->red_target=-1;p->shock_bonus=false;p->trapped_by=-1;p->special_used=false;p->bird_collided=false;p->boomerang_active=false;p->boomerang_spin=0;p->blu_timer=-1;p->blu_clock=0;p->blu_dir_set=false;p->puffer_state=0;p->puffer_timer=0;p->puffer_auto=-1;p->puffer_direction=0;p->puffer_seed=12345u;p->pink_timer=-1;p->bird_bubble=0;p->pink_hover=false;
+    p->bird_type=game_queue_type(g,0);p->rocket_timer=-1;p->homing_on=false;p->red_delay=-1;p->red_fly=false;p->red_target=-1;p->shock_bonus=false;p->trapped_by=-1;p->special_used=false;p->bird_collided=false;p->boomerang_active=false;p->boomerang_spin=0;p->blu_timer=-1;p->blu_clock=0;p->blu_dir_set=false;p->puffer_state=0;p->puffer_timer=0;p->puffer_auto=-1;p->puffer_direction=0;p->puffer_seed=12345u;p->pink_timer=-1;p->bird_bubble=0;p->pink_hover=false;
     g->angle=clamp(g->angle,ANGLE_MIN,ANGLE_MAX);g->power=clamp(g->power,POWER_MIN,POWER_MAX);
     float a=g->angle*0.01745329252f;
     p->bird=p->make_bird(b2Vec2(p->level->sling_x,p->level->sling_y),b2Vec2(cosf(a)*LAUNCH_SPEED_MAX*sling_power(p)*g->power/100.0f,-sinf(a)*LAUNCH_SPEED_MAX*sling_power(p)*g->power/100.0f),p->bird_type);
@@ -893,7 +896,7 @@ int game_special_available(const Game *g){
     if(p->bird_type==BIRD_PUFFER_TYPE)return 1; /* specialtyAvailableAfterCollision */
     if(p->bird_type==BIRD_PINK_TYPE)return !p->special_used && p->pink_timer<0;
     if(p->bird_type==BIRD_RED_TYPE && p->red_mode)return !p->bird_collided;
-    return (p->bird_type==BIRD_BLUE_TYPE || p->bird_type==BIRD_YELLOW_TYPE || p->bird_type==BIRD_WHITE_TYPE || p->bird_type==BIRD_GREEN_TYPE || p->bird_type==BIRD_BLU_TYPE || p->bird_type==BIRD_JEWEL_TYPE) && !p->bird_collided;
+    return (p->bird_type==BIRD_BLUE_TYPE || p->bird_type==BIRD_YELLOW_TYPE || p->bird_type==BIRD_WHITE_TYPE || p->bird_type==BIRD_GREEN_TYPE || p->bird_type==BIRD_BLU_TYPE || p->bird_type==BIRD_JEWEL_TYPE || p->bird_type==BIRD_ROCKET_TYPE) && !p->bird_collided;
 }
 static void radial_blast(Game *g,const b2Vec2 &position,float radius,float force,float damage_radius,float damage);
 static void set_puffer_radius(Physics *p,float radius,bool puffed){
@@ -933,6 +936,7 @@ int game_special(Game *g){
     }
     if(p->bird_type==BIRD_PUFFER_TYPE){puff(g);return 1;}
     if(p->bird_type==BIRD_PINK_TYPE){p->pink_timer=PINK_BOOM_TIME;p->special_used=true;g->cooldown=0;return 1;}
+    if(p->bird_type==BIRD_ROCKET_TYPE){p->rocket_timer=ROCKET_TIME;p->bird->SetAngularVelocity(0);p->special_used=true;g->cooldown=0;return 1;}
     if(p->bird_type==BIRD_BLU_TYPE){p->blu_timer=BLU_DURATION;p->blu_clock=BLU_INTERVAL;p->blu_dir_set=false;p->special_used=true;g->cooldown=0;return 1;}
     if(p->bird_type==BIRD_GREEN_TYPE || p->bird_type==BIRD_JEWEL_TYPE){
         bool jewel=p->bird_type==BIRD_JEWEL_TYPE;
@@ -995,6 +999,15 @@ static void detonate(Game *g){
     if(p->detonated || !p->bird)return;
     radial_blast(g,p->bird->GetPosition(),BLACK_BLAST_RADIUS,BLACK_BLAST_FORCE,BLACK_DAMAGE_RADIUS,BLACK_BLAST_DAMAGE);
     p->detonated=p->special_used=true;p->bomb_requested=false;
+    p->world.DestroyBody(p->bird);p->bird=NULL;p->spawn_ignore_count=0;
+    g->x=g->view_x+p->blast_position.x*g->view_scale;g->y=g->view_y+p->blast_position.y*g->view_scale;
+    g->vx=g->vy=g->flight_time=0;
+}
+static void rocket_explode(Game *g){
+    Physics *p=static_cast<Physics*>(g->physics);
+    if(!p->bird)return;
+    radial_blast(g,p->bird->GetPosition(),ROCKET_BLAST_RADIUS,ROCKET_BLAST_FORCE,ROCKET_DAMAGE_RADIUS,ROCKET_DAMAGE);
+    p->detonated=p->special_used=true;p->rocket_timer=-1;
     p->world.DestroyBody(p->bird);p->bird=NULL;p->spawn_ignore_count=0;
     g->x=g->view_x+p->blast_position.x*g->view_scale;g->y=g->view_y+p->blast_position.y*g->view_scale;
     g->vx=g->vy=g->flight_time=0;
@@ -1294,6 +1307,15 @@ static void tick(Game *g) {
             if(v.y>5)p->bird->ApplyForceToCenter(b2Vec2(0,p->boomerang_y_force),true);
         }else if(!p->special_used && !p->bird_collided && p->has_launched)p->bird->ApplyForceToCenter(b2Vec2(0,JEWEL_FLY_VERTICAL_FORCE),true);
         (void)mass;
+    }
+    if(p->bird_type==BIRD_ROCKET_TYPE && p->bird){
+        if(p->rocket_timer<0){if(!p->special_used && !p->bird_collided && p->has_launched)p->bird->ApplyForceToCenter(b2Vec2(0,ROCKET_FLY_FORCE),true);}
+        else{
+            p->rocket_timer-=dt;
+            b2Vec2 v=p->bird->GetLinearVelocity();if(v.Normalize()<0.01f)v.Set(1,0);
+            p->bird->SetLinearVelocity(ROCKET_SPEED*v);p->bird->SetAngularVelocity(0);
+            if(p->bird_collided || p->rocket_timer<=0)rocket_explode(g);
+        }
     }
     if(p->bird_type==BIRD_BLU_TYPE && p->bird && p->blu_timer>-1){
         if(p->blu_timer>0){

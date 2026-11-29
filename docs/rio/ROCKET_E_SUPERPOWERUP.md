@@ -20,3 +20,13 @@ Não inventei os números. Para fechar a pendência 61 há duas rotas:
 2. **Ler o `.so` do Rio** (x86, como foi feito com o do Classic) para extrair o empuxo e o míssil. Trabalho longo.
 
 Enquanto isso, as 9 fases continuam fora do `CAMPAIGN.BIN` do Rio, como já eram.
+
+
+## Atualização 0.60.0: RocketBird feito
+O empuxo não era desconhecido: o Lua chama `applyForce(nome, cos(a)*thrust, sin(a)*thrust, x, y)` e a função nativa (desmontada no `libAngryBirdsRio.so` x86, `applyForce`) soma o vetor direto na força do corpo (`force += f`) e o torque `(p - centro) x f`, **sem escala**. O empuxo 2880 é, portanto, uma força de Box2D em um corpo de massa em torno de 1: a aceleração é tão grande que o limite de translação por passo manda, e o foguete corre na velocidade máxima.
+- Tipo 13 (`BIRD_ROCKET_TYPE`): raio 0,8, densidade 7, atrito 0,05, restituição 0,13; antes do toque, força vertical -40.
+- Toque: o foguete queima 1,6 s (`ROCKET_SPEED` 120 na direção do voo); explode ao bater ou ao fim do tempo: raio 8, força 10500, raio de dano 3, dano 400.
+- Simplificação: um corpo só (o pássaro), sem o foguete como peça junta; a velocidade de 120 é o limite de translação (2 por passo a 60 Hz), não lida do código.
+- Seis fases usam o pássaro: 389, 402 (recompensa Ano Novo) e 439 a 442 (bônus Ano Novo).
+- Os quadros do pássaro (composições `R2_ROCKET_BIRD_*`) agora são montados no gerador. Isso também resolveu os quadros que faltavam do Blu (`BIRD_BLU_FLAPPING_*`).
+- Teste: `rocket-test` (em `make test`). SUPERPOWERUP_BIRD continua aproximado pelo azul.

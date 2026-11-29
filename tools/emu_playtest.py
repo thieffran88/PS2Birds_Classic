@@ -50,7 +50,7 @@ def wait_for(log,pattern,deadline):
     return None
 def play(args,number,title,out):
     work=Path(tempfile.mkdtemp(prefix='ps2birds-play-'))
-    (work/'AUTOPLAY.TXT').write_text('level %d\nshots %d\nwait 6\n'%(number,args.shots))
+    (work/'AUTOPLAY.TXT').write_text('level %d\nshots %d\nwait 6\n%s'%(number,args.shots,'special %g\n'%args.special if args.special>0 else ''))
     extras=[Path(args.data)/f for f in FILES]+[work/'AUTOPLAY.TXT']
     iso=work/'test.iso';make_iso.write_with_pycdlib(Path(args.elf).read_bytes(),iso,extras,DISC[args.game])
     log=work/'emulog.txt';env=dict(os.environ,DISPLAY=args.display)
@@ -79,7 +79,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--game',choices=['classic','rio'],required=True);p.add_argument('--elf',required=True);p.add_argument('--data',required=True)
     p.add_argument('--pcsx2',required=True);p.add_argument('--out',required=True);p.add_argument('--levels',default='episodes')
-    p.add_argument('--shots',type=int,default=3);p.add_argument('--timeout',type=int,default=300);p.add_argument('--display',default=':91')
+    p.add_argument('--shots',type=int,default=3);p.add_argument('--special',type=float,default=0,help='tap the special this many seconds after each launch (0: never)');p.add_argument('--timeout',type=int,default=300);p.add_argument('--display',default=':91')
     p.add_argument('--crop',default='830x625+110+20',help="screenshot rectangle (the PCSX2 window in the Xvfb screen); '' for the whole screen")
     args=p.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
     camp=Path(args.data)/'CAMPAIGN.BIN';titles={i+1:l['title'] for i,l in enumerate(build_campaign.read_binary(camp)['levels'])}

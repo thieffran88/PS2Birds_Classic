@@ -639,8 +639,9 @@ static const BirdSprites bird_sprites[]={
  {"GlobeBird",SPR_BIRD_PUFFER_1,SPR_BIRD_PUFFER_1,SPR_BIRD_PUFFER_1,SPR_BIRD_PUFFER_1,{-1,-1,-1},SPR_BIRD_PUFFER_2},   /* type 8 */
  {"PinkBird",SPR_STELLA_NORMAL,SPR_STELLA_FLY,SPR_STELLA_COL_1,SPR_STELLA_BUBBLE,{-1,-1,-1},-1},   /* type 9 */
  {"",-1,-1,-1,-1,{-1,-1,-1},-1},   /* type 10 */
- {"BIRD_RIO_BLUE_ALONE",SPR_BIRD_BLU_STANDING,SPR_BIRD_BLU_SLINGSHOT,SPR_BIRD_BLU_COLLIDED,-1,{-1,-1,-1},-1},   /* type 11 */
+ {"BIRD_RIO_BLUE_ALONE",SPR_BIRD_BLU_STANDING,SPR_BIRD_BLU_SLINGSHOT,SPR_BIRD_BLU_COLLIDED,SPR_BIRD_BLU_FLAPPING_1,{-1,-1,-1},-1},   /* type 11 */
  {"RioBirds",SPR_BIRD_JEWEL_STANDING,SPR_BIRD_JEWEL_NORMAL,SPR_BIRD_JEWEL_COLLISION,SPR_BIRD_JEWEL_FLY_WINGSUP,{-1,-1,-1},-1},   /* type 12 */
+ {"RocketBird",SPR_R2_ROCKET_BIRD_NORMAL,SPR_R2_ROCKET_BIRD_FLY,SPR_R2_ROCKET_BIRD_COLLIDED,SPR_R2_ROCKET_BIRD_FLY,{-1,-1,-1},-1},   /* type 13 */
 };
 /* Fixed terrain pieces drawn through the theme's ground texture (half-resolution masks, SPRITE_MASK_SCALE). */
 typedef struct {const char *definition;int sprite;} GroundMask;

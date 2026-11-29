@@ -63,8 +63,8 @@ def pack_banks(banks,out_bin,out_ids):
     for d in sorted(cat):
         e=cat[d].get('effective') or {}
         if e.get('themed') and e.get('sprite') in by and e.get('type') in ('box','circle','polygon'):mrows.append(' {"%s",SPR_%s},'%(d,e['sprite']))
-    def sid(n):return 'SPR_%s'%n if n in by else '-1'
-    for t in range(13):
+    def sid(n):return 'SPR_%s'%n.strip() if n and n.strip() in by else '-1'
+    for t in range(14):
         b=xr.BIRDS.get(t,'')
         sp=((cat.get(b) or {}).get('effective') or {}).get('sprites') or {}
         timer=sp.get('timer') if isinstance(sp.get('timer'),dict) else {}

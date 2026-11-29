@@ -1,6 +1,6 @@
 /* Version shown on the title and in the diagnostics: the Classic is 1.0.0, the Rio has its own line of versions. */
 #ifdef PS2BIRDS_RIO
-#define GAME_VERSION "0.59.0"
+#define GAME_VERSION "0.60.0"
 #define GAME_NAME "PS2Birds Rio"
 #else
 #define GAME_VERSION "1.7.3"
@@ -1089,12 +1089,13 @@ int main(int argc,char **argv)
     Game g; game_init(&g);
     /* Autoplay (developer test, tools/emu_playtest.py): an AUTOPLAY.TXT next to the data files ("level N", "shots K", "wait S") makes the game open that stage by
        itself, fire K shots and print the outcome ("AUTOPLAY ..." lines in the console); without the file nothing changes. */
-    int ap_on=0,ap_level=0,ap_shots=3,ap_shot=0,ap_stage=0,ap_frames=0;float ap_t=0,ap_wait=6.0f;
+    int ap_on=0,ap_level=0,ap_shots=3,ap_shot=0,ap_stage=0,ap_frames=0;float ap_t=0,ap_wait=6.0f,ap_special=0,ap_fly=0;
     {char p[300];int fd=open(data_file("AUTOPLAY.TXT",p),O_RDONLY);
      if(fd>=0){char text[256];int n=(int)read(fd,text,sizeof(text)-1);close(fd);if(n<0)n=0;text[n]=0;
       const char *q=strstr(text,"level");if(q)ap_level=atoi(q+5);
       q=strstr(text,"shots");if(q)ap_shots=atoi(q+5);
       q=strstr(text,"wait");if(q)ap_wait=(float)atof(q+4);
+      q=strstr(text,"special");if(q)ap_special=(float)atof(q+7);   /* tap the bird's special this many seconds after each launch */
       if(ap_level>0){ap_on=1;printf("AUTOPLAY file: level %d shots %d wait %.1f\n",ap_level,ap_shots,ap_wait);}}}
     /* The IOP modules (memory card, audsrv), the sound effects and the music are only loaded after the first frame
        (the Rovio logo) is on screen, so the black screen at start is as short as it can be. */
@@ -1119,7 +1120,8 @@ int main(int argc,char **argv)
             }else if(ap_stage==1){
                 ap_t+=frame_seconds;
                 static const float angles[]={32,40,26,45,36},powers[]={75,78,72,80,76};
-                if(g.state==AIMING && ap_shot<ap_shots && ap_t>=ap_wait){g.angle=angles[ap_shot%5];g.power=powers[ap_shot%5];game_launch(&g);printf("AUTOPLAY shot %d angle %.0f power %.0f\n",ap_shot+1,g.angle,g.power);ap_shot++;ap_t=0;}
+                if(ap_special>0 && g.state==FLYING){ap_fly+=frame_seconds;if(ap_fly>=ap_special && game_special_available(&g)){game_special(&g);printf("AUTOPLAY special tapped\n");}}
+                if(g.state==AIMING && ap_shot<ap_shots && ap_t>=ap_wait){g.angle=angles[ap_shot%5];g.power=powers[ap_shot%5];game_launch(&g);printf("AUTOPLAY shot %d angle %.0f power %.0f\n",ap_shot+1,g.angle,g.power);ap_shot++;ap_t=0;ap_fly=0;}
                 else if((g.state==WON || g.state==LOST || (g.state==AIMING && ap_shot>=ap_shots)) && ap_t>=ap_wait){ap_stage=2;ap_t=0;}
             }else if(ap_stage==2){
                 ap_t+=frame_seconds;

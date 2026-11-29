@@ -152,6 +152,21 @@ typedef enum { BIRD_RED_TYPE, BIRD_BLUE_TYPE, BIRD_YELLOW_TYPE, BIRD_BLACK_TYPE,
 #define BLU_RESTITUTION 0.3f
 #define BLU_FRICTION 0.8f
 #define BLU_DURATION 0.9f
+/* Rio RocketBird (blocks.lua RocketBird and BOTTLE_ROCKET_BIRD; the thrust is applied by the Lua with applyForce, which the native code forwards
+   to b2Body::ApplyForce without scaling): a bird of radius 0.8 and density 7 that flies with a vertical force of -40; on a tap its rocket burns for
+   deathTimerFull 1.6 s (thrust 2880 on a body of about 1 unit of mass: the step's translation limit is reached at once, so it dashes at ROCKET_SPEED)
+   and explodes when the time ends or it hits something: radius 8, force 10500, damage radius 3, damage 400. */
+#define ROCKET_RADIUS 0.8f
+#define ROCKET_DENSITY 7.0f
+#define ROCKET_FRICTION 0.05f
+#define ROCKET_RESTITUTION 0.13f
+#define ROCKET_FLY_FORCE -40.0f
+#define ROCKET_TIME 1.6f
+#define ROCKET_SPEED 120.0f
+#define ROCKET_BLAST_RADIUS 8.0f
+#define ROCKET_BLAST_FORCE 10500.0f
+#define ROCKET_DAMAGE_RADIUS 3.0f
+#define ROCKET_DAMAGE 400.0f
 #define BLU_INTERVAL 0.2f
 #define BLU_IMPULSE 3.0f
 #define BLU_BLAST_RADIUS 9.0f
