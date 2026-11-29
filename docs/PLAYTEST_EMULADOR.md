@@ -37,3 +37,8 @@ Resultado (Classic 1.7.2 / Rio 0.58.1):
 - Causa do custo alto no host: a estrutura (357 juntas) nunca passava no teste de sono do Box2D e ficava com ~100 corpos sempre acordados.
 - Correção: quando todas as peças ficam paradas por 1 s (estado de mira), o jogo põe o conjunto para dormir de uma vez; um toque as acorda. Na fase 315 o custo médio por passo caiu de 0,28 para 0,17 ms e, parada, a estrutura não custa mais nada. Cinco fases do Rio refeitas no emulador deram os mesmos resultados de antes.
 - A fase 315 continua sem terminar no PCSX2 sem GPU. O pico de física é um único passo de 22 ms (passo 26), então o atraso de dezenas de segundos vem provavelmente do desenho (436 objetos mais as folhas grandes, em renderização por software), e não da física. Só um teste em hardware real ou com GPU confirma.
+
+## Roteiros que vencem (`--script`)
+1. Compilar o `tests/solver4.cpp` com o `game.cpp` do Rio (`-DPS2BIRDS_RIO -DSCENE_STARTS_ASLEEP=1`) e rodar `PS2BIRDS_CAMPAIGN=CAMPAIGN.BIN solver4 INDICE 3 30 > PASTA/INDICE.txt` (índice começa em 0; 4 processos em paralelo; ~1 hora para as 458 fases).
+2. `emu_playtest.py ... --script PASTA --levels N,M,...` escreve no `AUTOPLAY.TXT` as linhas `shot ÂNGULO FORÇA HABILIDADE ESPERA` e o jogo dá exatamente esses tiros, em ticks inteiros de 1/120 s (como a busca) e tocando a habilidade pelo tempo de voo.
+3. Resultado (Rio 0.60.1): a busca achou roteiro para 104 das 458 fases (30 s por fase, largura 3); no PCSX2, **63 das 104 venceram**, 41 divergiram (a física do PS2 difere um pouco da do PC; a fase 3, por exemplo, termina com um alvo em pé). Nenhuma travou. A lista está em `docs/rio/ROTEIROS_VITORIA_RIO.txt`.

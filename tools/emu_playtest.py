@@ -48,9 +48,22 @@ def wait_for(log,pattern,deadline):
         except FileNotFoundError:pass
         time.sleep(1.0)
     return None
+def solver_shots(folder,number):
+    """[(angle, power, special, wait)] from a solver4 result line "WIN a p s w ... score", or None."""
+    f=Path(folder)/('%d.txt'%(number-1))
+    if not f.exists():return None
+    for line in f.read_text().splitlines():
+        t=line.split()
+        if t and t[0]=='WIN':
+            v=[float(x) for x in t[1:]];v=v[:len(v)//4*4]
+            return [tuple(v[i:i+4]) for i in range(0,len(v),4)] or None
+    return None
+def shot_lines(args,number):
+    sh=solver_shots(args.script,number) if args.script else None
+    return ''.join('shot %g %g %g %g\n'%x for x in sh) if sh else ''
 def play(args,number,title,out):
     work=Path(tempfile.mkdtemp(prefix='ps2birds-play-'))
-    (work/'AUTOPLAY.TXT').write_text('level %d\nshots %d\nwait 6\n%s'%(number,args.shots,'special %g\n'%args.special if args.special>0 else ''))
+    (work/'AUTOPLAY.TXT').write_text('level %d\nshots %d\nwait 6\n%s%s'%(number,args.shots,'special %g\n'%args.special if args.special>0 else '',shot_lines(args,number)))
     extras=[Path(args.data)/f for f in FILES]+[work/'AUTOPLAY.TXT']
     iso=work/'test.iso';make_iso.write_with_pycdlib(Path(args.elf).read_bytes(),iso,extras,DISC[args.game])
     log=work/'emulog.txt';env=dict(os.environ,DISPLAY=args.display)
@@ -79,11 +92,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--game',choices=['classic','rio'],required=True);p.add_argument('--elf',required=True);p.add_argument('--data',required=True)
     p.add_argument('--pcsx2',required=True);p.add_argument('--out',required=True);p.add_argument('--levels',default='episodes')
-    p.add_argument('--shots',type=int,default=3);p.add_argument('--special',type=float,default=0,help='tap the special this many seconds after each launch (0: never)');p.add_argument('--timeout',type=int,default=300);p.add_argument('--display',default=':91')
+    p.add_argument('--shots',type=int,default=3);p.add_argument('--script',help='folder with one solver4 result per stage (FILE N-1.txt holds the line "WIN angle power special wait ... score"): fire exactly those shots; stages without a WIN line are skipped');p.add_argument('--special',type=float,default=0,help='tap the special this many seconds after each launch (0: never)');p.add_argument('--timeout',type=int,default=300);p.add_argument('--display',default=':91')
     p.add_argument('--crop',default='830x625+110+20',help="screenshot rectangle (the PCSX2 window in the Xvfb screen); '' for the whole screen")
     args=p.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
     camp=Path(args.data)/'CAMPAIGN.BIN';titles={i+1:l['title'] for i,l in enumerate(build_campaign.read_binary(camp)['levels'])}
     targets=episode_levels(camp) if args.levels=='episodes' else spread_levels(camp) if args.levels=='spread' else [(int(x),titles.get(int(x),'?')) for x in args.levels.split(',')]
+    if args.script:targets=[(n,t) for n,t in targets if solver_shots(args.script,n)]
     rows=[]
     for number,title in targets:
         print('stage %d (%s) ...'%(number,title),flush=True);row=play(args,number,title,out);rows.append(row);print('   ',row['result'],flush=True)

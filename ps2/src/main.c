@@ -1,6 +1,6 @@
 /* Version shown on the title and in the diagnostics: the Classic is 1.0.0, the Rio has its own line of versions. */
 #ifdef PS2BIRDS_RIO
-#define GAME_VERSION "0.60.0"
+#define GAME_VERSION "0.60.1"
 #define GAME_NAME "PS2Birds Rio"
 #else
 #define GAME_VERSION "1.7.3"
@@ -1090,11 +1090,14 @@ int main(int argc,char **argv)
     /* Autoplay (developer test, tools/emu_playtest.py): an AUTOPLAY.TXT next to the data files ("level N", "shots K", "wait S") makes the game open that stage by
        itself, fire K shots and print the outcome ("AUTOPLAY ..." lines in the console); without the file nothing changes. */
     int ap_on=0,ap_level=0,ap_shots=3,ap_shot=0,ap_stage=0,ap_frames=0;float ap_t=0,ap_wait=6.0f,ap_special=0,ap_fly=0;
+    float ap_sa[16],ap_sp[16],ap_ss[16],ap_sw[16];int ap_listed=0,ap_used=0,ap_aim_ticks=0;   /* "shot ANGLE POWER SPECIAL WAIT" lines: an explicit script (tests/solver4 output) */
     {char p[300];int fd=open(data_file("AUTOPLAY.TXT",p),O_RDONLY);
-     if(fd>=0){char text[256];int n=(int)read(fd,text,sizeof(text)-1);close(fd);if(n<0)n=0;text[n]=0;
+     if(fd>=0){char text[1024];int n=(int)read(fd,text,sizeof(text)-1);close(fd);if(n<0)n=0;text[n]=0;
       const char *q=strstr(text,"level");if(q)ap_level=atoi(q+5);
       q=strstr(text,"shots");if(q)ap_shots=atoi(q+5);
       q=strstr(text,"wait");if(q)ap_wait=(float)atof(q+4);
+      for(q=text;(q=strstr(q,"shot "))!=NULL && ap_listed<16;q+=5){float a=0,pw=0,sp=-1,w=0;if(sscanf(q+5,"%f %f %f %f",&a,&pw,&sp,&w)>=2){ap_sa[ap_listed]=a;ap_sp[ap_listed]=pw;ap_ss[ap_listed]=sp;ap_sw[ap_listed]=w;ap_listed++;}}
+      if(ap_listed>0)ap_shots=ap_listed;
       q=strstr(text,"special");if(q)ap_special=(float)atof(q+7);   /* tap the bird's special this many seconds after each launch */
       if(ap_level>0){ap_on=1;printf("AUTOPLAY file: level %d shots %d wait %.1f\n",ap_level,ap_shots,ap_wait);}}}
     /* The IOP modules (memory card, audsrv), the sound effects and the music are only loaded after the first frame
@@ -1121,7 +1124,7 @@ int main(int argc,char **argv)
                 ap_t+=frame_seconds;
                 static const float angles[]={32,40,26,45,36},powers[]={75,78,72,80,76};
                 if(ap_special>0 && g.state==FLYING){ap_fly+=frame_seconds;if(ap_fly>=ap_special && game_special_available(&g)){game_special(&g);printf("AUTOPLAY special tapped\n");}}
-                if(g.state==AIMING && ap_shot<ap_shots && ap_t>=ap_wait){g.angle=angles[ap_shot%5];g.power=powers[ap_shot%5];game_launch(&g);printf("AUTOPLAY shot %d angle %.0f power %.0f\n",ap_shot+1,g.angle,g.power);ap_shot++;ap_t=0;ap_fly=0;}
+                if(!ap_listed && g.state==AIMING && ap_shot<ap_shots && ap_t>=ap_wait){g.angle=angles[ap_shot%5];g.power=powers[ap_shot%5];ap_used=0;game_launch(&g);printf("AUTOPLAY shot %d angle %.0f power %.0f\n",ap_shot+1,g.angle,g.power);ap_shot++;ap_t=0;ap_fly=0;}
                 else if((g.state==WON || g.state==LOST || (g.state==AIMING && ap_shot>=ap_shots)) && ap_t>=ap_wait){ap_stage=2;ap_t=0;}
             }else if(ap_stage==2){
                 ap_t+=frame_seconds;
@@ -1282,7 +1285,18 @@ int main(int argc,char **argv)
                 printf("PS2Birds: launch state=%d angle=%.1f power=%.1f birds=%d\n",g.state,g.angle,g.power,g.birds);
             }
             GameState before=g.state;int old_record=g.highscores[g.level];
-            game_update(&g,frame_seconds);game_camera(&g,frame_seconds);
+            if(ap_on && ap_listed && ap_stage==1){   /* scripted shots: whole 1/120 s ticks, the special tapped between them (as tests/solver4 does) */
+                int ticks=(int)(frame_seconds*120.0f+0.5f);if(ticks<1)ticks=1;
+                for(int k=0;k<ticks;k++){
+                    if(g.state==AIMING && ap_shot<ap_shots && ap_aim_ticks>=(ap_shot?0:240)+(int)(ap_sw[ap_shot]*120.0f+0.5f)){
+                        g.angle=ap_sa[ap_shot];g.power=ap_sp[ap_shot];ap_used=0;game_launch(&g);
+                        printf("AUTOPLAY shot %d angle %.0f power %.0f\n",ap_shot+1,g.angle,g.power);ap_shot++;ap_t=0;ap_aim_ticks=0;
+                    }
+                    if(g.state==FLYING && ap_shot>0 && ap_ss[ap_shot-1]>=0 && !ap_used && g.flight_time>=ap_ss[ap_shot-1]){ap_used=game_special(&g)!=0;if(ap_used)printf("AUTOPLAY special tapped\n");}
+                    game_update(&g,1.0f/120);if(g.state==AIMING)ap_aim_ticks++;
+                }
+                game_camera(&g,frame_seconds);
+            }else{game_update(&g,frame_seconds);game_camera(&g,frame_seconds);}
             {   /* each bird's own collision sound (`sounds.collision` of the bird in birds.lua) on its first touch */
                 static int was_collided;GameBird hit;
                 if(game_get_projectile(&g,0,&hit)){
