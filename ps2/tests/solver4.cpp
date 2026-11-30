@@ -1,6 +1,6 @@
 // Host helper (not part of the ELF): beam search over whole bird sequences in one process.
 // Usage: solver4 level [width] [seconds]. Prints "WIN angle power special wait ..." (one quadruple per bird) or "none".
-// WAITS=0,1.5,3,6 (seconds spent aiming before each launch) is for Egg Defender stages; without it the wait is 0.
+// RTZ=1 sets the x86 rounding to towards-zero like the PS2 (scripts then repeat on the PS2 far more often). WAITS=0,1.5,3,6 (seconds spent aiming before each launch) is for Egg Defender stages; without it the wait is 0.
 // Faster than beam.py (which starts one process per prefix): coarser grid, a time budget, specials limited to four timings.
 #include "game.h"
 #include <algorithm>
@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cfenv>
 #include <vector>
 struct Shot{float angle,power,special,wait;};
 static void settle(Game *g){for(int i=0;i<240;i++)game_update(g,1.0f/120);}
@@ -28,6 +29,7 @@ static double evaluate(Game *g){
 }
 int main(int argc,char **argv){
     if(argc<2)return 1;
+    if(getenv("RTZ"))fesetround(FE_TOWARDZERO);   // the PS2's EE FPU rounds towards zero: the scripts found this way repeat much better on the console
     int level=atoi(argv[1]),width=argc>2?atoi(argv[2]):3;double budget=argc>3?atof(argv[3]):900;
     auto t0=std::chrono::steady_clock::now();
     auto elapsed=[&]{return std::chrono::duration<double>(std::chrono::steady_clock::now()-t0).count();};

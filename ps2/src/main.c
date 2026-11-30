@@ -1090,7 +1090,7 @@ int main(int argc,char **argv)
     /* Autoplay (developer test, tools/emu_playtest.py): an AUTOPLAY.TXT next to the data files ("level N", "shots K", "wait S") makes the game open that stage by
        itself, fire K shots and print the outcome ("AUTOPLAY ..." lines in the console); without the file nothing changes. */
     int ap_on=0,ap_level=0,ap_shots=3,ap_shot=0,ap_stage=0,ap_frames=0;float ap_t=0,ap_wait=6.0f,ap_special=0,ap_fly=0;
-    float ap_sa[16],ap_sp[16],ap_ss[16],ap_sw[16];int ap_listed=0,ap_used=0,ap_aim_ticks=0;   /* "shot ANGLE POWER SPECIAL WAIT" lines: an explicit script (tests/solver4 output) */
+    float ap_sa[16],ap_sp[16],ap_ss[16],ap_sw[16];int ap_listed=0,ap_used=0,ap_aim_ticks=0,ap_trace=0,ap_tick=0;   /* "shot ANGLE POWER SPECIAL WAIT" lines: an explicit script (tests/solver4 output) */
     {char p[300];int fd=open(data_file("AUTOPLAY.TXT",p),O_RDONLY);
      if(fd>=0){char text[1024];int n=(int)read(fd,text,sizeof(text)-1);close(fd);if(n<0)n=0;text[n]=0;
       const char *q=strstr(text,"level");if(q)ap_level=atoi(q+5);
@@ -1098,6 +1098,7 @@ int main(int argc,char **argv)
       q=strstr(text,"wait");if(q)ap_wait=(float)atof(q+4);
       for(q=text;(q=strstr(q,"shot "))!=NULL && ap_listed<16;q+=5){float a=0,pw=0,sp=-1,w=0;if(sscanf(q+5,"%f %f %f %f",&a,&pw,&sp,&w)>=2){ap_sa[ap_listed]=a;ap_sp[ap_listed]=pw;ap_ss[ap_listed]=sp;ap_sw[ap_listed]=w;ap_listed++;}}
       if(ap_listed>0)ap_shots=ap_listed;
+      if(strstr(text,"trace"))ap_trace=1;   /* print the bird's position every 10 ticks (compare with tests/solver4 on the PC) */
       q=strstr(text,"special");if(q)ap_special=(float)atof(q+7);   /* tap the bird's special this many seconds after each launch */
       if(ap_level>0){ap_on=1;printf("AUTOPLAY file: level %d shots %d wait %.1f\n",ap_level,ap_shots,ap_wait);}}}
     /* The IOP modules (memory card, audsrv), the sound effects and the music are only loaded after the first frame
@@ -1294,6 +1295,7 @@ int main(int argc,char **argv)
                     }
                     if(g.state==FLYING && ap_shot>0 && ap_ss[ap_shot-1]>=0 && !ap_used && g.flight_time>=ap_ss[ap_shot-1]){ap_used=game_special(&g)!=0;if(ap_used)printf("AUTOPLAY special tapped\n");}
                     game_update(&g,1.0f/120);if(g.state==AIMING)ap_aim_ticks++;
+                    if(ap_trace && g.state==FLYING && (++ap_tick%10)==0){GameBird gb;if(game_get_projectile(&g,0,&gb))printf("TRACE %d %.4f %.4f %.4f %.4f\n",ap_tick,gb.x,gb.y,gb.vx,gb.vy);}
                 }
                 game_camera(&g,frame_seconds);
             }else{game_update(&g,frame_seconds);game_camera(&g,frame_seconds);}
