@@ -1090,7 +1090,8 @@ int main(int argc,char **argv)
     /* Autoplay (developer test, tools/emu_playtest.py): an AUTOPLAY.TXT next to the data files ("level N", "shots K", "wait S") makes the game open that stage by
        itself, fire K shots and print the outcome ("AUTOPLAY ..." lines in the console); without the file nothing changes. */
     int ap_on=0,ap_level=0,ap_shots=3,ap_shot=0,ap_stage=0,ap_frames=0;float ap_t=0,ap_wait=6.0f,ap_special=0,ap_fly=0;
-    float ap_sa[16],ap_sp[16],ap_ss[16],ap_sw[16];int ap_listed=0,ap_used=0,ap_aim_ticks=0,ap_trace=0,ap_tick=0;   /* "shot ANGLE POWER SPECIAL WAIT" lines: an explicit script (tests/solver4 output) */
+    float ap_sa[16],ap_sp[16],ap_ss[16],ap_sw[16];int ap_listed=0,ap_used=0,ap_aim_ticks=0,ap_trace=0,ap_tick=0;
+    float ap_clock=0,ap_press_t[32],ap_scene_at=8;unsigned ap_press_m[32];int ap_press_n=0,ap_press_done[32],ap_scene_started=0;char ap_scene[40]={0};   /* "press SECONDS cross|circle|left|right|up|down" and "scene NAME [SECONDS]" (trailer captures) */   /* "shot ANGLE POWER SPECIAL WAIT" lines: an explicit script (tests/solver4 output) */
     {char p[300];int fd=open(data_file("AUTOPLAY.TXT",p),O_RDONLY);
      if(fd>=0){char text[1024];int n=(int)read(fd,text,sizeof(text)-1);close(fd);if(n<0)n=0;text[n]=0;
       const char *q=strstr(text,"level");if(q)ap_level=atoi(q+5);
@@ -1098,6 +1099,9 @@ int main(int argc,char **argv)
       q=strstr(text,"wait");if(q)ap_wait=(float)atof(q+4);
       for(q=text;(q=strstr(q,"shot "))!=NULL && ap_listed<16;q+=5){float a=0,pw=0,sp=-1,w=0;if(sscanf(q+5,"%f %f %f %f",&a,&pw,&sp,&w)>=2){ap_sa[ap_listed]=a;ap_sp[ap_listed]=pw;ap_ss[ap_listed]=sp;ap_sw[ap_listed]=w;ap_listed++;}}
       if(ap_listed>0)ap_shots=ap_listed;
+      for(q=text;(q=strstr(q,"press "))!=NULL && ap_press_n<32;q+=6){float t=0;char nm[16]={0};if(sscanf(q+6,"%f %15s",&t,nm)==2){unsigned m=!strcmp(nm,"cross")?PAD_CROSS:!strcmp(nm,"circle")?PAD_CIRCLE:!strcmp(nm,"left")?PAD_LEFT:!strcmp(nm,"right")?PAD_RIGHT:!strcmp(nm,"up")?PAD_UP:!strcmp(nm,"down")?PAD_DOWN:0;if(m){ap_press_t[ap_press_n]=t;ap_press_m[ap_press_n]=m;ap_press_done[ap_press_n++]=0;}}}
+      if(strstr(text,"unlock"))g.unlocked=game_level_count();   /* every stage open, as in the menu captures */
+      q=strstr(text,"scene ");if(q){float t=8;if(sscanf(q+6,"%39s %f",ap_scene,&t)>=1)ap_scene_at=t>0?t:8;}
       if(strstr(text,"trace"))ap_trace=1;   /* print the bird's position every 10 ticks (compare with tests/solver4 on the PC) */
       q=strstr(text,"special");if(q)ap_special=(float)atof(q+7);   /* tap the bird's special this many seconds after each launch */
       if(ap_level>0){ap_on=1;printf("AUTOPLAY file: level %d shots %d wait %.1f\n",ap_level,ap_shots,ap_wait);}}}
@@ -1154,6 +1158,11 @@ int main(int argc,char **argv)
         /* Ignore held buttons on reconnection; require a fresh press. */
         if (connected && !previously_connected) old_buttons=buttons;
         u32 pressed=buttons & ~old_buttons;
+        if(ap_press_n || ap_scene[0]){
+            ap_clock+=frame_seconds;
+            for(int k=0;k<ap_press_n;k++)if(!ap_press_done[k] && ap_clock>=ap_press_t[k]){ap_press_done[k]=1;pressed|=ap_press_m[k];}
+            if(ap_scene[0] && !ap_scene_started && ap_clock>=ap_scene_at){ap_scene_started=1;cutscene_stop();cutscene_time=-1;boot_splash=3;menu=0;if(play_scene(ap_scene))printf("AUTOPLAY scene %s started\n",ap_scene);else printf("AUTOPLAY scene %s MISSING\n",ap_scene);}
+        }
         if(menu && menu_state.screen==MENU_MAIN && (pressed&PAD_TRIANGLE))menu_yell_request=1;
         /* Before the menu: the Rovio logo, then the game's loading splash (splashes.lua); X or Start skips one. */
         if(boot_splash==0){boot_splash=1;if(!play_scene("splash_rovio")){boot_splash=2;if(!play_scene("splash_loading"))boot_splash=3;}}
