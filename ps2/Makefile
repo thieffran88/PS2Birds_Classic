@@ -6,19 +6,12 @@ EE_INCS = -Ivendor/box2d/include -Ivendor/box2d/src -Isrc -I$(GSKIT)/include
 EE_CFLAGS = -std=gnu99 -Wextra
 EE_CXXFLAGS = -std=gnu++11 -Wextra -fno-exceptions -fno-rtti
 EE_LDFLAGS = -L$(GSKIT)/lib
-# GAME=rio builds the Rio variant of the runtime: its own memory-card folder and save identity, so
-# it never reads or writes the Classic progress. The default (classic) is unchanged.
+# The Rio variant now lives in its own repository (thieffran88/ps2birds-rio); GAME stays only to track which objects were built.
 GAME ?= classic
 # The objects depend on GAME (save folder, sprite list...) but make does not track that: when the game being
 # built changes, the objects of the other one are removed (the Box2D objects are shared and stay).
 ifneq ($(shell cat build/.game 2>/dev/null),$(GAME))
 $(shell mkdir -p build && rm -f build/*.o build/*.elf && echo $(GAME) > build/.game)
-endif
-ifeq ($(GAME),rio)
-EE_BIN = build/PS2Birds_Rio.elf
-EE_CFLAGS += -DPS2BIRDS_SAVE_DIR='"/PS2BRIO"' -DPS2BIRDS_RIO -DPS2BIRDS_SAVE_ID=0x52494f31u -DPS2BIRDS_SPRITE_IDS='"rio/sprite_ids.h"' -DPS2BIRDS_DEFINITION_SPRITES='"rio/definition_sprites.h"'
-# Rio: the stages are saved at rest, so the pieces start asleep and wake on contact (all 45 stages then stay still; awake they drift)
-EE_CXXFLAGS += -DPS2BIRDS_RIO -DSCENE_STARTS_ASLEEP=1 -DPS2BIRDS_SPRITE_IDS='"rio/sprite_ids.h"'
 endif
 EE_LIBS = -lgskit -ldmakit -lpad -lmc -lpatches -lm
 
@@ -127,7 +120,7 @@ build/host/campaign_test.o: tests/campaign_test.cpp src/game.h src/campaign_type
 	@mkdir -p $(@D)
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc -c $< -o $@
 
-test: assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/manifest.json joint-test triangle-test tnt-test monkey-test rocket-test white-test black-test audio-test save-test build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) build/host/campaign_test.o
+test: assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/manifest.json joint-test triangle-test tnt-test white-test black-test audio-test save-test build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) build/host/campaign_test.o
 	$(CXX) build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) -lm -o build/game_test
 	./build/game_test
 	$(CXX) build/host/game.o build/host/campaign_test.o $(HOST_BOX2D_OBJS) -lm -o build/campaign_test
@@ -140,8 +133,6 @@ test: assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/manifest.json joint-test tria
 	./build/green_test
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/globe_test.cpp build/host/game.o $(HOST_BOX2D_OBJS) -lm -o build/globe_test
 	./build/globe_test
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/rio_birds_test.cpp build/host/game.o $(HOST_BOX2D_OBJS) -lm -o build/rio_birds_test
-	./build/rio_birds_test
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/red_target_test.cpp build/host/game.o $(HOST_BOX2D_OBJS) -lm -o build/red_target_test
 	./build/red_target_test
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/shop_test.cpp build/host/game.o $(HOST_BOX2D_OBJS) -lm -o build/shop_test
@@ -186,11 +177,9 @@ save-test:
 	$(CXX) -std=c++11 -Wall -Wextra -Werror -Isrc -Itests tests/save_test.cpp build/host/save_codec.o build/host/save_mc.o build/host/save_assets.o -o build/save_test
 	./build/save_test
 	$(CC) -std=c99 -Wall -Wextra -Werror -Isrc tests/save_id_test.c src/save_codec.c -o build/save_id_classic
-	$(CC) -std=c99 -Wall -Wextra -Werror -DPS2BIRDS_SAVE_ID=0x52494f31u -Isrc tests/save_id_test.c src/save_codec.c -o build/save_id_rio
-	./build/save_id_classic write build/save_id.tmp && ./build/save_id_classic accept build/save_id.tmp && ./build/save_id_rio refuse build/save_id.tmp
-	./build/save_id_rio write build/save_id.tmp && ./build/save_id_rio accept build/save_id.tmp && ./build/save_id_classic refuse build/save_id.tmp
+	./build/save_id_classic write build/save_id.tmp && ./build/save_id_classic accept build/save_id.tmp
 	@rm -f build/save_id.tmp
-	@echo "Save identity OK: Classic and Rio saves refuse each other."
+	@echo "Save identity OK: the Classic save is written and accepted."
 
 .PHONY: audio-test
 audio-test:
@@ -220,20 +209,6 @@ tnt-test: $(HOST_BOX2D_OBJS)
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TNT_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_tnt.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/tnt_test.cpp build/host/game_tnt.o $(HOST_BOX2D_OBJS) -lm -o build/tnt_test
 	./build/tnt_test
-
-.PHONY: monkey-test
-monkey-test: $(HOST_BOX2D_OBJS)
-	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_RIO -DPS2BIRDS_MONKEY_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_monkey.o
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_RIO -Isrc tests/monkey_test.cpp build/host/game_monkey.o $(HOST_BOX2D_OBJS) -lm -o build/monkey_test
-	./build/monkey_test
-
-.PHONY: rocket-test
-rocket-test: $(HOST_BOX2D_OBJS)
-	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_RIO -DPS2BIRDS_ROCKET_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_rocket.o
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_RIO -Isrc tests/rocket_test.cpp build/host/game_rocket.o $(HOST_BOX2D_OBJS) -lm -o build/rocket_test
-	./build/rocket_test
 
 .PHONY: triangle-test
 triangle-test: $(HOST_BOX2D_OBJS)

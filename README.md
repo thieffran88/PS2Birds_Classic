@@ -21,7 +21,7 @@ Escolha o seu caso:
 - **Windows:** veja abaixo.
 - **Linux/macOS:** veja o fim desta seção.
 
-**Angry Birds Rio (experimental):** o mesmo kit gera uma ISO do Rio (opção 2 do menu, APK `com.rovio.angrybirdsrio.apk`): primeiro episódio e parte da selva, sem menus próprios ainda. No Linux: `python3 tools/gerar_iso.py com.rovio.angrybirdsrio.apk --jogo rio --elf PS2Birds_Rio.elf` (o ELF do Rio sai de `make GAME=rio`). Detalhes em `docs/rio/`.
+**Angry Birds Rio:** agora tem repositório próprio, [`PS2Birds-Rio`](https://github.com/thieffran88/PS2Birds-Rio) (os dois projetos foram separados em dezembro de 2026; o histórico anterior é comum). Este kit gera só o Classic.
 
 ### Windows
 
