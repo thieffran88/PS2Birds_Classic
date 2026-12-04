@@ -1,6 +1,6 @@
 /* Version shown on the title and in the diagnostics: the Classic is 1.0.0, the Rio has its own line of versions. */
 #ifdef PS2BIRDS_RIO
-#define GAME_VERSION "0.60.2"
+#define GAME_VERSION "0.61.0"
 #define GAME_NAME "PS2Birds Rio"
 #else
 #define GAME_VERSION "1.7.3"
@@ -215,7 +215,7 @@ static void bird(float x,float y,float radius,int type,float angle,int collided,
     sprite_draw(gs,id,x,y,unit*(radius/6.0f),angle);
 }
 /* A monkey's frame (rio/definition_sprites.h monkey_frames): the default pair alternating, a blink now and then (each monkey at its
-   own moment), the slip frames when it is about to let go, the fall frame when it has, and laughing once the stage is lost. */
+   own moment), the getting-up frames at speed 3 to 5, the slip frames at 5 to 20, the fall frame above 20, and laughing once the stage is lost. */
 static int monkey_frame(int sprite,const GameObject *o)
 {
     for(const MonkeyFrames *m=monkey_frames;m->base>=0;m++){
@@ -223,8 +223,9 @@ static int monkey_frame(int sprite,const GameObject *o)
         const int phase=(int)(o->x*7.0f+o->y*3.0f)&127;
         const int t=visual_frame+phase*5;
         int id=sprite;
-        if(o->anim==2)id=m->fall;
-        else if(o->anim==1)id=m->slip[(t/8)&1];
+        if(o->anim==3)id=m->fall;
+        else if(o->anim==2)id=m->slip[(t/8)&1];
+        else if(o->anim==1)id=m->getup[(t/8)&1];
         else if(monkeys_laugh)id=m->laugh[(t/10)&1];
         else if(t%300<8)id=m->blink;
         else if((t/45)&1)id=m->alt;

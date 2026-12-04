@@ -1,5 +1,8 @@
 #include "game.h"
 #include "egg_vehicles.h"
+#ifdef PS2BIRDS_RIO
+#include "rio/monkey_states.h"
+#endif
 #if defined(PS2BIRDS_JOINT_TEST)
 #include "joint_fixture.h"
 #elif defined(PS2BIRDS_TRIANGLE_TEST)
@@ -248,23 +251,39 @@ struct Physics: b2ContactListener {
        resets it to 0; monkeys drown (strength 0). Underwater every step: buoyancy -20 x mass x min(depth, 4) / 4 (the gravity of its mass at depth 4 and more) and, for the
        pieces, a quadratic drag; a body at rest for 2 s gets no more force. Splash sounds after the first 2 s of the stage. */
     bool has_water,bird_under;float water_y;unsigned char under[MAX_LEVEL_OBJECTS];float still[MAX_LEVEL_OBJECTS];
-    /* Monkeys (animations of the definitions): when one moves faster than 3 for 0.3 s (the `getting_up`/`slipping` states, `destroyJoints`) it lets go of what holds it, and it
-       cries `monkey near falling` (sound). */
-    float monkey_fast[MAX_LEVEL_OBJECTS];bool monkey_released[MAX_LEVEL_OBJECTS];
+    /* Monkeys (animations of the definitions): each one is a velocity state machine. A state (default, standing, getting_up, slipping, slipping_fatal) lasts while the
+       speed stays in its [minVel, maxVel) range; another state is entered once the speed has stayed in its range for its thresholdTime, and entering a state with
+       `destroyJoints` lets go of what holds the monkey (it cries `monkey near falling`, a sound). The tables (rio/monkey_states.h) come from each definition's animations. */
+    float monkey_fast[MAX_LEVEL_OBJECTS];bool monkey_released[MAX_LEVEL_OBJECTS];unsigned char monkey_state[MAX_LEVEL_OBJECTS],monkey_pending[MAX_LEVEL_OBJECTS];const MonkeyMachine *monkey_m[MAX_LEVEL_OBJECTS];
+    static const MonkeyMachine *monkey_machine_of(const char *definition){
+        static const MonkeyMachine generic={"",2,{{0,0,3,0.2f,0},{3,3,1000,0.2f,1}}};
+        for(const MonkeyMachine *m=monkey_machines;m->definition;m++)if(!strcmp(m->definition,definition))return m;
+        return &generic;
+    }
+    int monkey_kind(int i) const {const MonkeyMachine *m=monkey_m[i];return m?m->states[monkey_state[i]].kind:0;}
     void monkeys_check(Game *g,float dt){
         for(int i=0;i<level->count;i++){
             b2Body *b=bodies[i];
-            if(!b || monkey_released[i] || b->GetType()!=b2_dynamicBody || sound_family(level->objects[i].definition)!=4)continue;
-            if(b->GetLinearVelocity().Length()>=3.0f)monkey_fast[i]+=dt;else{monkey_fast[i]=0;continue;}
-            if(monkey_fast[i]<0.3f)continue;
-            monkey_released[i]=true;g->events|=GAME_EVENT_MONKEY_SLIP;
-            b2JointEdge *je=b->GetJointList();b2Joint *held[16];int n=0;
-            for(;je && n<16;je=je->next)held[n++]=je->joint;
-            for(int k=0;k<n;k++)world.DestroyJoint(held[k]);
+            if(!b || b->GetType()!=b2_dynamicBody || sound_family(level->objects[i].definition)!=4)continue;
+            if(!monkey_m[i]){monkey_m[i]=monkey_machine_of(level->objects[i].definition);monkey_state[i]=0;monkey_pending[i]=255;}
+            const MonkeyMachine *m=monkey_m[i];const float speed=b->GetLinearVelocity().Length();
+            const MonkeyState &cur=m->states[monkey_state[i]];
+            if(speed>=cur.min_speed && speed<cur.max_speed){monkey_fast[i]=0;monkey_pending[i]=255;continue;}
+            int cand=-1;for(int k=0;k<m->count;k++)if(k!=monkey_state[i] && speed>=m->states[k].min_speed && speed<m->states[k].max_speed){cand=k;break;}
+            if(cand<0){monkey_fast[i]=0;monkey_pending[i]=255;continue;}
+            if(monkey_pending[i]!=cand){monkey_pending[i]=(unsigned char)cand;monkey_fast[i]=0;}
+            if((monkey_fast[i]+=dt)<m->states[cand].time)continue;
+            monkey_state[i]=(unsigned char)cand;monkey_pending[i]=255;monkey_fast[i]=0;
+            if(m->states[cand].destroy && !monkey_released[i]){
+                monkey_released[i]=true;g->events|=GAME_EVENT_MONKEY_SLIP;
+                b2JointEdge *je=b->GetJointList();b2Joint *held[16];int n=0;
+                for(;je && n<16;je=je->next)held[n++]=je->joint;
+                for(int k=0;k<n;k++)world.DestroyJoint(held[k]);
+            }
         }
     }
     void water_setup(){
-        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(still,0,sizeof(still));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));
+        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(still,0,sizeof(still));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));memset(monkey_state,0,sizeof(monkey_state));memset(monkey_pending,255,sizeof(monkey_pending));memset(monkey_m,0,sizeof(monkey_m));
         for(int i=0;i<level->count;i++)if(!strcmp(level->objects[i].definition,"BLOCK_INDESTRUCTIBLE_WATER_LEVEL")){water_y=level->objects[i].y;has_water=true;break;}
     }
     /* Before the world step: buoyancy and drag on what is underwater. */
@@ -342,7 +361,7 @@ struct Physics: b2ContactListener {
         forced_type=-1;rocket_timer=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
         damage_contact_count=0;hit_events=0;
 #ifdef PS2BIRDS_RIO
-        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));
+        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));memset(monkey_state,0,sizeof(monkey_state));memset(monkey_pending,255,sizeof(monkey_pending));memset(monkey_m,0,sizeof(monkey_m));
 #endif
         spawn_ignore_count=0;split[0]=split[1]=NULL;split_collided[0]=split_collided[1]=false;
         memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
@@ -1668,7 +1687,7 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
 #ifdef PS2BIRDS_RIO
-    if(body && p->monkey_released[index])out->anim=2;else if(body && p->monkey_fast[index]>0)out->anim=1;
+    if(body){const int kind=p->monkey_kind(index);out->anim=kind==2?1:kind==3?2:kind==4?3:0;}   /* 1 getting up, 2 slipping, 3 slipping fatally */
 #endif
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;

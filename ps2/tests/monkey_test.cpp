@@ -17,14 +17,14 @@ int main(){
  int slips=0;float widest=0;bool slipping=false;
  for(int t=0;t<1200 && g.state==FLYING;t++){
   update(&g,1);if(g.events&GAME_EVENT_MONKEY_SLIP)slips++;
-  if(object(&g,1).anim==1)slipping=true;
+  if(object(&g,1).anim>=1)slipping=true;
   float d=fabsf((object(&g,1).x-object(&g,0).x)/s-2.9f);if(d>widest)widest=d;
  }
  update(&g,240);
  float after=fabsf((object(&g,1).x-object(&g,0).x)/s-2.9f);if(after>widest)widest=after;
  assert(slips==1);        // it lets go exactly once
- assert(slipping);         // after showing the slipping frames
- assert(object(&g,1).anim==2);   // and it falls (the fall frame) once it has let go
+ assert(slipping);         // after going through getting up / slipping
+ assert(object(&g,1).anim==0);   // and stands again (default state) once it has landed and its speed is back under the range
  assert(widest>0.5f);     // and the monkey is no longer held to the block
  printf("Monkey OK: weld holds at rest, the monkey lets go after a hit (%d cry, drift %.1f).\n",slips,widest);
  return 0;

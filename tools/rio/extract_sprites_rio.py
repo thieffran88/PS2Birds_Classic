@@ -19,13 +19,13 @@ BIRD_STATES=('default','flying','collision','action')   # + the black bird's bom
 PUFFED='BIRD_PUFFER_2'
 MONKEY_POSES=('STAND','GRAB','HANG')
 def monkey_frames(base):
-    """Animation frames of a monkey from its default sprite ('[R2_]MONKEY_<pose>_DEFAULT_1'): (alt, blink, laugh1, laugh2, slip1, slip2, fall);
+    """Animation frames of a monkey from its default sprite ('[R2_]MONKEY_<pose>_DEFAULT_1'): (alt, blink, laugh1, laugh2, slip1, slip2, fall, getup1, getup2);
     the slipping and falling poses are shared by every pose of the same set. None when `base` is not a monkey."""
     import re
     m=re.match(r'^(R2_)?MONKEY_(STAND|GRAB|HANG)_DEFAULT_1$',base)
     if not m:return None
     pre=m.group(1) or '';pose=m.group(2);d='%sMONKEY_%s_'%(pre,pose)
-    return (d+'DEFAULT_3',d+('DEFAULT_BLINK_1' if pose=='STAND' else 'BLINK_1'),d+'DEFAULT_LAUGH_1',d+'DEFAULT_LAUGH_3',pre+'MONKEY_SLIP_1',pre+'MONKEY_SLIP_3',pre+'MONKEY_FALL_1')
+    return (d+'DEFAULT_3',d+('DEFAULT_BLINK_1' if pose=='STAND' else 'BLINK_1'),d+'DEFAULT_LAUGH_1',d+'DEFAULT_LAUGH_3',pre+'MONKEY_SLIP_1',pre+'MONKEY_SLIP_3',pre+'MONKEY_FALL_1',pre+'MONKEY_GETUP_1',pre+'MONKEY_GETUP_3')
 def bird_names(sp):
     """Every sprite a bird definition's `sprites` table can show in the game."""
     out={sp[k].strip() for k in BIRD_STATES if isinstance(sp.get(k),str)}
