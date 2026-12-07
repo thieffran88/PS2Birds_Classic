@@ -1,8 +1,5 @@
 #include "game.h"
 #include "egg_vehicles.h"
-#ifdef PS2BIRDS_RIO
-#include "rio/monkey_states.h"
-#endif
 #if defined(PS2BIRDS_JOINT_TEST)
 #include "joint_fixture.h"
 #elif defined(PS2BIRDS_TRIANGLE_TEST)
@@ -153,13 +150,8 @@ static float clamp(float v,float lo,float hi) { return v<lo?lo:v>hi?hi:v; }
 static void popup_at(Game *g,b2Vec2 where,int score,int kind,int material);
 /* The red bird's body. The Classic values are 0.75 / 0.25; the Rio's red bird (birds.lua, RedBird) is a
    little bigger and bouncier: radius 0.85, restitution 0.43 (make GAME=rio). */
-#ifdef PS2BIRDS_RIO
-#define RED_RADIUS 0.85f
-#define RED_RESTITUTION 0.43f
-#else
 #define RED_RADIUS 0.75f
 #define RED_RESTITUTION 0.25f
-#endif
 #define HIT_SOUND_IMPULSE 6.0f   /* normal impulse (kg m/s) above which a block's impact makes its material sound */
 /* Sound family of a piece, by definition name: 1 Dino bone, 2 vial or glass pipe, 3 stalaktite (they have their own sounds in the original); 0 the material's. */
 static bool name_has(const char *s,const char *part){
@@ -171,14 +163,9 @@ static int sound_family(const char *def){
     if(name_has(def,"bone") && !name_has(def,"deco"))return 1;
     if(name_has(def,"vial") || name_has(def,"glass_pipe"))return 2;
     if(name_has(def,"stalaktite"))return 3;
-#ifdef PS2BIRDS_RIO
-    if(name_has(def,"monkey"))return 4;   /* the Rio's goal monkeys */
-    if(name_has(def,"metal"))return 5;     /* metal boxes */
-#else
     if(name_has(def,"cake"))return 4;                                  /* birthday cakes and cupcakes */
     if(name_has(def,"palm_leaf"))return 5;                             /* palm leaves */
     if(name_has(def,"pipe") && !name_has(def,"glass"))return 6;        /* metal pipes (the stove pipe of the Farm) */
-#endif
     return 0;
 }
 /* The event a family's piece makes when it is destroyed / hit hard (0: the material's own). */
@@ -187,21 +174,14 @@ static unsigned family_destroyed_event(int fam){
         case 1:return GAME_EVENT_BONE;
         case 2:return GAME_EVENT_VIAL;
         case 3:return GAME_EVENT_STALAKTITE;
-#ifdef PS2BIRDS_RIO
-        case 5:return GAME_EVENT_METAL;
-#else
         case 4:return GAME_EVENT_CAKE;
         case 5:return GAME_EVENT_PALM;
         case 6:return GAME_EVENT_PIPE;
-#endif
         default:return 0;
     }
 }
 static unsigned family_hit_event(int fam){
     if(fam==1)return GAME_EVENT_HIT_BONE;
-#ifdef PS2BIRDS_RIO
-    if(fam==5)return GAME_EVENT_HIT_METAL;
-#endif
     return 0;
 }
 struct Physics;
@@ -241,95 +221,6 @@ struct Physics: b2ContactListener {
     float chain_delay[MAX_LEVEL_OBJECTS];
     b2Vec2 blast_position;
     b2Contact *damage_contacts[MAX_LEVEL_OBJECTS*2];b2Vec2 damage_va[MAX_LEVEL_OBJECTS*2],damage_vb[MAX_LEVEL_OBJECTS*2];int damage_contact_count;unsigned hit_events;
-#ifdef PS2BIRDS_RIO
-    /* Water (LevelEffectWater.lua, constants read from its bytecode). The surface is the y of the marker block BLOCK_INDESTRUCTIBLE_WATER_LEVEL.
-       A body is underwater below it (it leaves when it is 0.05 above); entering sets its linear damping (bird 0.3, puffed Globe bird 8, egg 1.3, any other piece 1.6) and leaving
-       resets it to 0; monkeys drown (strength 0). Underwater every step: buoyancy -20 x mass x min(depth, 4) / 4 (the gravity of its mass at depth 4 and more) and, for the
-       pieces, a quadratic drag; a body at rest for 2 s gets no more force. Splash sounds after the first 2 s of the stage. */
-    bool has_water,bird_under;float water_y;unsigned char under[MAX_LEVEL_OBJECTS];float still[MAX_LEVEL_OBJECTS];
-    /* Monkeys (animations of the definitions): each one is a velocity state machine. A state (default, standing, getting_up, slipping, slipping_fatal) lasts while the
-       speed stays in its [minVel, maxVel) range; another state is entered once the speed has stayed in its range for its thresholdTime, and entering a state with
-       `destroyJoints` lets go of what holds the monkey (it cries `monkey near falling`, a sound). The tables (rio/monkey_states.h) come from each definition's animations. */
-    float monkey_fast[MAX_LEVEL_OBJECTS];bool monkey_released[MAX_LEVEL_OBJECTS];unsigned char monkey_state[MAX_LEVEL_OBJECTS],monkey_pending[MAX_LEVEL_OBJECTS];const MonkeyMachine *monkey_m[MAX_LEVEL_OBJECTS];
-    static const MonkeyMachine *monkey_machine_of(const char *definition){
-        static const MonkeyMachine generic={"",2,{{0,0,3,0.2f,0},{3,3,1000,0.2f,1}}};
-        for(const MonkeyMachine *m=monkey_machines;m->definition;m++)if(!strcmp(m->definition,definition))return m;
-        return &generic;
-    }
-    int monkey_kind(int i) const {const MonkeyMachine *m=monkey_m[i];return m?m->states[monkey_state[i]].kind:0;}
-    void monkeys_check(Game *g,float dt){
-        for(int i=0;i<level->count;i++){
-            b2Body *b=bodies[i];
-            if(!b || b->GetType()!=b2_dynamicBody || sound_family(level->objects[i].definition)!=4)continue;
-            if(!monkey_m[i]){monkey_m[i]=monkey_machine_of(level->objects[i].definition);monkey_state[i]=0;monkey_pending[i]=255;}
-            const MonkeyMachine *m=monkey_m[i];const float speed=b->GetLinearVelocity().Length();
-            const MonkeyState &cur=m->states[monkey_state[i]];
-            if(speed>=cur.min_speed && speed<cur.max_speed){monkey_fast[i]=0;monkey_pending[i]=255;continue;}
-            int cand=-1;for(int k=0;k<m->count;k++)if(k!=monkey_state[i] && speed>=m->states[k].min_speed && speed<m->states[k].max_speed){cand=k;break;}
-            if(cand<0){monkey_fast[i]=0;monkey_pending[i]=255;continue;}
-            if(monkey_pending[i]!=cand){monkey_pending[i]=(unsigned char)cand;monkey_fast[i]=0;}
-            if((monkey_fast[i]+=dt)<m->states[cand].time)continue;
-            monkey_state[i]=(unsigned char)cand;monkey_pending[i]=255;monkey_fast[i]=0;
-            if(m->states[cand].destroy && !monkey_released[i]){
-                monkey_released[i]=true;g->events|=GAME_EVENT_MONKEY_SLIP;
-                b2JointEdge *je=b->GetJointList();b2Joint *held[16];int n=0;
-                for(;je && n<16;je=je->next)held[n++]=je->joint;
-                for(int k=0;k<n;k++)world.DestroyJoint(held[k]);
-            }
-        }
-    }
-    void water_setup(){
-        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(still,0,sizeof(still));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));memset(monkey_state,0,sizeof(monkey_state));memset(monkey_pending,255,sizeof(monkey_pending));memset(monkey_m,0,sizeof(monkey_m));
-        for(int i=0;i<level->count;i++)if(!strcmp(level->objects[i].definition,"BLOCK_INDESTRUCTIBLE_WATER_LEVEL")){water_y=level->objects[i].y;has_water=true;break;}
-    }
-    /* Before the world step: buoyancy and drag on what is underwater. */
-    void water_forces(float dt){
-        if(!has_water)return;
-        for(int i=0;i<level->count;i++){
-            b2Body *b=bodies[i];
-            if(!b || !under[i] || b->GetType()!=b2_dynamicBody || b->GetMass()<=0)continue;
-            const b2Vec2 v=b->GetLinearVelocity();
-            if(v.Length()<0.005f){still[i]+=dt;if(still[i]>=2.0f)continue;}else still[i]=0;
-            const float depth=fminf(b->GetPosition().y-water_y,4.0f);
-            const CampaignObject &o=level->objects[i];
-            const float fl=force_of[i] && force_of[i]->floatability>0?force_of[i]->floatability:1.0f;   /* blocks.lua floatability */
-            b2Vec2 f(0,-20.0f*b->GetMass()*depth/4.0f*fl);
-            /* a piece (not a bird) is also slowed by the water: 0.5 v^2 x its cross section (port scale 0.1), the push up is dropped when it rises faster than 18 */
-            f.x=-(v.x>0?1.0f:v.x<0?-1.0f:0.0f)*0.5f*v.x*v.x*o.height*0.1f;
-            if(v.y<-18.0f)f.y=0;else f.y-=(v.y>0?1.0f:v.y<0?-1.0f:0.0f)*0.5f*v.y*v.y*o.width*0.1f;
-            b->ApplyForceToCenter(f,true);
-        }
-        if(bird && bird_under){   /* the bird: buoyancy only (1.1 when it moves up) */
-            const float depth=fminf(bird->GetPosition().y-water_y,4.0f);
-            const float k=bird->GetLinearVelocity().y<=0?1.1f:1.0f;
-            bird->ApplyForceToCenter(b2Vec2(0,-20.0f*bird->GetMass()*depth/4.0f*k*2.5f),true);   /* the birds' floatability is 2.5 (blocks.lua) */
-        }
-    }
-    /* After the world step: crossings (sounds, damping, drowning). */
-    void water_check(Game *g){
-        if(!has_water)return;
-        const bool settling=age<2.0f;   /* the opening drop is silent: only crossings after 2 s make a sound */
-        for(int i=0;i<level->count;i++){
-            b2Body *b=bodies[i];
-            if(!b || b->GetType()!=b2_dynamicBody){under[i]=0;continue;}
-            const float y=b->GetPosition().y;
-            const bool was=under[i]!=0,u=was?(y>water_y-0.05f):(y>water_y);
-            if(u==was)continue;
-            under[i]=u;still[i]=0;
-            if(!settling)g->events|=u?GAME_EVENT_WATER_OBJ_IN:GAME_EVENT_WATER_OBJ_OUT;
-            b->SetLinearDamping(u?1.6f:0.0f);
-            if(u && sound_family(level->objects[i].definition)==4 && health[i]>0)health[i]=0;   /* a monkey in the water drowns */
-        }
-        if(bird){
-            const float y=bird->GetPosition().y;
-            const bool u=bird_under?(y>water_y-0.05f):(y>water_y);
-            if(u!=bird_under){
-                if(!settling)g->events|=u?GAME_EVENT_WATER_BIRD_IN:GAME_EVENT_WATER_BIRD_OUT;
-                bird->SetLinearDamping(u?(bird_type==BIRD_PUFFER_TYPE?8.0f:0.3f):0.0f);bird_under=u;
-            }
-        }
-    }
-#endif
     /* Static scenery the launched bird overlapped at spawn; ignored until they separate. */
     b2Body *spawn_ignore[8];int spawn_ignore_count;
     b2Body *floor_body;
@@ -356,9 +247,6 @@ struct Physics: b2ContactListener {
     Physics(const CampaignLevel *l):world(b2Vec2(0,l->gravity)),level(l),bird(NULL),age(0),quiet_time(0),has_launched(false),special_used(false),bird_collided(false),boomerang_active(false),boomerang_x_force(0),boomerang_y_force(0),boomerang_spin(0),puffer_state(0),puffer_timer(0),puffer_auto(-1),puffer_direction(0),puffer_seed(12345u),pink_timer(-1),bird_bubble(0),pink_hover(false),bird_type(BIRD_RED_TYPE) {
         forced_type=-1;rocket_timer=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
         damage_contact_count=0;hit_events=0;
-#ifdef PS2BIRDS_RIO
-        has_water=false;bird_under=false;water_y=0;memset(under,0,sizeof(under));memset(monkey_fast,0,sizeof(monkey_fast));memset(monkey_released,0,sizeof(monkey_released));memset(monkey_state,0,sizeof(monkey_state));memset(monkey_pending,255,sizeof(monkey_pending));memset(monkey_m,0,sizeof(monkey_m));
-#endif
         spawn_ignore_count=0;split[0]=split[1]=NULL;split_collided[0]=split_collided[1]=false;
         memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
         world.SetContactListener(this);destruction.owner=this;world.SetDestructionListener(&destruction);
@@ -381,9 +269,6 @@ struct Physics: b2ContactListener {
             create_body(i,o.x,o.y,o.angle);
         }
         for(int i=0;i<level->joint_count && i<MAX_LEVEL_JOINTS;i++)create_joint(level->joints[i]);
-#ifdef PS2BIRDS_RIO
-        water_setup();
-#endif
         egg_setup();
     }
     /* deathSpawn (gamelogic.lua): the pieces stored for a destroyed parent appear where it was. */
@@ -848,10 +733,6 @@ int game_load_level(Game *g,int index) {
      if((g->shop_mask&SHOP_EXTRA_BIRD) && l->birds>0 && p->extra_count<16){p->extra_types[p->extra_count++]=g->shop_bird;g->birds++;}}
     /* Camera: the stage's right edge (the Classic stages are fitted to the screen, so they never scroll). */
     g->base_view_x=l->view_x;g->base_sling_x=g->sling_x;g->cam_x=0;g->cam_max=0;
-#ifdef PS2BIRDS_RIO   /* only the Rio build: the Classic stages (Egg Defender included) keep their fixed camera */
-    {float right=-1e9f;for(int i=0;i<l->count;i++){const CampaignObject *o=&l->objects[i];float r=(o->x+fmaxf(o->width,o->height)*0.5f)*l->view_scale+l->view_x;if(r>right)right=r;}
-     if(right-608>8)g->cam_max=right-608;}
-#endif
     bool waved=false;for(int i=0;i<l->count;i++)if(OBJECT_WAVE(l->objects[i].flags))waved=true;
     /* Egg Defender: only the vehicles' pigs are goals (scene pigs, e.g. the opening scene's king, are not). */
     for(int i=0;i<l->count;i++){if(l->objects[i].kind==4 && !l->objects[i].spawn_of && (!waved || OBJECT_WAVE(l->objects[i].flags))){g->pig_alive++;if(sound_family(l->objects[i].definition)==4)g->monkey_goals++;}if(l->objects[i].kind!=3 && l->objects[i].kind!=4 && !(l->objects[i].flags&(OBJECT_GUN_BUBBLE|OBJECT_CANNON_BALL)))g->block_alive++;}
@@ -1456,9 +1337,6 @@ static void tick(Game *g) {
         }
         if(p->red_fly){if(p->bird_collided)p->red_fly=false;else p->bird->ApplyForceToCenter(b2Vec2(0,-p->level->gravity*p->bird->GetMass()),true);}
     }
-#ifdef PS2BIRDS_RIO
-    p->water_forces(dt);
-#endif
     p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;
     /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
        jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
@@ -1472,10 +1350,6 @@ static void tick(Game *g) {
             for(b2Body *b=p->world.GetBodyList();b;b=b->GetNext())if(b->GetType()==b2_dynamicBody && b->IsAwake())b->SetAwake(false);
         }
     }else p->quiet_time=0;
-#ifdef PS2BIRDS_RIO
-    p->water_check(g);
-    if(p->age>1.0f)p->monkeys_check(g,dt);   /* not during the opening settle */
-#endif
     for(int k=0;k<p->detach_count;k++){
         int t=p->detach_target[k];
         if(t<0 || p->bodies[p->detach_source[k]])continue;
@@ -1682,9 +1556,6 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     const CampaignObject &o=p->level->objects[index];
     b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
-#ifdef PS2BIRDS_RIO
-    if(body){const int kind=p->monkey_kind(index);out->anim=kind==2?1:kind==3?2:kind==4?3:0;}   /* 1 getting up, 2 slipping, 3 slipping fatally */
-#endif
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;
 }

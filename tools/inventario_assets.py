@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Lista enumerada dos assets dos APKs do Classic e do Rio com a situação no port: Incluído, Parcial, Necessário ou Desnecessário.
+"""Lista enumerada dos assets do APK do Classic com a situação no port: Incluído, Parcial, Necessário ou Desnecessário.
 Só lê os APKs (os arquivos que o port gera e as tabelas em ps2/src); não executa script do jogo.
-uso: inventario_assets.py APK_CLASSIC APK_RIO DADOS_RIO_DIR SAIDA.txt"""
+uso: inventario_assets.py APK_CLASSIC SAIDA.txt"""
 import json,re,struct,sys,zipfile,collections
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'tools/rio')]
+ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'tools')]
 from game_profiles import decode_payload
 import build_campaign,extract_ui,extract_menu,extract_audio
 def status_ratio(n,total,full=0.85,low=0.10):
@@ -16,7 +16,7 @@ def base(n):return re.sub(r'[ _]*(a?\d+|[a-z]\d+)$','',n.rsplit('/',1)[-1].rspli
 # Fora -> Necessário (faz sentido incluir ao port) ou Desnecessário (não faz sentido incluir).
 UI_SOM=r'purchase|coin|gem|ticket|league|reward|claim|confetti|challenger|promote|demote|leaderboard|sticker|notification|shuffle|star_bar|get_stars|use_stars|level_unlock|menu_button|button_radio|^ui_|/ui_|abp_|intro_comic|scratchy|major_|minor_|accordion|day_end|masterleague|massive|daily|bonus_level_unlocked|chapter_completed|hintbox|offer|star_\d_coins|unlock_box|alarm_egg|bubble_appears|con_used|firework'
 def necessidade(sec,name):
-    n=name.lower();rio='RIO' in sec
+    n=name.lower()
     if 'EFEITOS SONOROS' in sec:
         if re.search(UI_SOM,n):return 'Desnecessário','som de loja, moedas, recompensas, ligas ou menu; o port não tem essas telas'
         return 'Desnecessário','som de evento sem gatilho no port (ou sem espaço no banco de 1 MiB do SPU2): decidido encerrar os sons'
@@ -33,12 +33,10 @@ def necessidade(sec,name):
         if re.search(r'eagledemo|powerupschool',n):return 'Desnecessário','demonstração da loja / escola de power-ups'
         return 'Necessário','fases jogáveis offline'
     if 'TEMAS' in sec or 'CENAS' in sec:
-        if rio:return 'Desnecessário','tema que nenhuma fase incluída usa'
         return 'Desnecessário','configuração de tema/cena sem arte própria'
     if 'backgrounds_ge' in n:return 'Desnecessário','fundo dos instrumentos musicais do Golden Eggs (teclado, acordeão, rádio), que o port não tem'
     if re.search(r'shop|iap|store|purchase|achiev|channel|daily|forced_update|crosspromo|xpromo|gamecenter|gift|popup|reward|splash|mattel|ugc|localiz|korea|id_sheet|ml_|league|sticker|tournament|powerup_reminder|hud_ingame|igc_|hint|tutorial|golden_eggs_sheet|levelselection|menu_native|menu_elements|menu_toons|menu_parts|buttons_|misc_sheet|gradient|lighting',n):
         return 'Desnecessário','tela de loja, rede, conquistas, ligas, promoções ou menu que o port não tem (ou refaz com arte própria)'
-    if rio and re.search(r'nye|maunas|amazon|forest|smallfish|rio2|rio_2|r2_',n):return 'Desnecessário','nenhuma fase incluída usa estes quadros (as peças entram por nome, só as usadas pelas fases)'
     if re.search(r'theme|ground|parallax|backgrounds',n):return 'Desnecessário','cenário já montado em THEMES.BIN; o port usa o cenário composto'
     if re.search(r'ingame|pigs|birds|blocks|consumable|macaws|particles|awnings|boats|cutscene|egg_?defender|black',n):
         return 'Desnecessário','nenhuma fase incluída usa estes quadros (as peças entram por nome, só as usadas pelas fases)'
@@ -142,67 +140,9 @@ def classic(L,apk):
     for k in ('config','certificates'):
         c=[n for n in names if n.startswith('assets/data/%s/'%k)]
         if c:L.add('Dados '+k+' (%d arquivos)'%len(c),'Fora','rede e compras do Android')
-def rio(L,apk,data):
-    z=zipfile.ZipFile(apk);names=z.namelist();data=Path(data)
-    port=sprite_names(ROOT/'ps2/src/rio/sprite_ids.h')
-    import extract_ui_rio,extract_menu_rio,extract_cutscene_rio
-    port|=set(extract_ui_rio.RIO_UI.values())|{extract_ui_rio.particle(n) for n in extract_ui.PARTICLES}|{e[1] for e in extract_menu_rio.S if e[1]}|set(extract_menu_rio.CARD_FRAMES)|{'CUTSCENE_IMAGE_%d'%i for _,_,im in extract_cutscene_rio.SCENES for i in im}
-    camp=build_campaign.read_binary(data/'CAMPAIGN.BIN');scripts={l['script'] for l in camp['levels']}
-    L.sec('RIO - FASES (por pacote; fases no port / fases no APK)')
-    packs=collections.defaultdict(list)
-    for n in names:
-        m=re.match(r'assets/data/levels/([^/]+)/([^/]+)\.lua$',n)
-        if m:packs[m.group(1)].append(m.group(2))
-    for pk,lv in sorted(packs.items()):
-        inc=sum(1 for x in lv if x in scripts);L.add('Pacote de fases '+pk,'Incluído' if inc==len(lv) else 'Parcial' if inc else 'Fora',f'{inc}/{len(lv)} fases')
-    L.sec('RIO - FOLHAS DE SPRITES (.dat; quadros no port / quadros da folha)')
-    inv=json.loads((ROOT/'work/rio/analysis/dat_inventory.json').read_text());sheets={}
-    for p in inv['parsed']:
-        nm=p['path'].rsplit('/',1)[-1][:-4]
-        sheets.setdefault(nm,set()).update(f['name'] for f in p.get('frames') or [])
-    comps=json.loads((ROOT/'work/rio/analysis/comp_inventory.json').read_text());cn=set()
-    for p in comps['parsed']:cn.add(p['path'].rsplit('/',1)[-1][:-4])
-    for sh,fr in sorted(sheets.items()):
-        inc=len(fr&port)
-        if sh.startswith('THEME_') and inc==0:L.add('Folha '+sh,'Incluído',f'camadas do cenário, montadas em THEMES.BIN ({len(fr)} quadros; poucas camadas de tema ainda ilegíveis, ver MODIFICACOES_RIO_0.53.3)');continue
-        L.add('Folha '+sh,status_ratio(inc,len(fr)),f'{inc}/{len(fr)} quadros')
-    for c in sorted(cn-set(sheets)):L.add('Composições '+c,'Parcial','desenhadas inteiras no port quando uma peça de fase as usa (macacos, gaiolas); o resto não')
-    L.sec('RIO - OUTRAS IMAGENS (sem tabela de quadros)')
-    seen=set()
-    for n in sorted(names):
-        if n.startswith('assets/data/images/') and n.endswith(('.png','.pvr','.webp')):
-            b=re.sub(r'\.(png|pvr|webp)$','',n.rsplit('/',1)[-1])
-            if b in sheets or b in seen:continue
-            seen.add(b);L.add('Imagem '+b,'Fora')
-    L.sec('RIO - EFEITOS SONOROS (.mp3)')
-    man=json.load(open(data/'audio_manifest.json'));srcs={e['source'] for e in man['effects'] if e.get('source')};grp={base(s) for s in srcs}
-    for n in sorted(names):
-        if n.startswith('assets/data/audio/sfx/') and n.endswith('.mp3'):
-            L.add(n[len('assets/data/audio/'):],'Incluído' if n in srcs else 'Parcial' if base(n) in grp else 'Fora','' if n in srcs else ('variante de um som usado' if base(n) in grp else ''))
-    L.sec('RIO - MÚSICA E AMBIENTES (.mp3)')
-    mm=json.load(open(data/'music_manifest.json'));msrcs={t['source'] for t in mm['tracks'] if t.get('source')}
-    for n in sorted(names):
-        if n.startswith('assets/data/audio/music/') and n.endswith('.mp3'):L.add(n[len('assets/data/audio/'):],'Incluído' if n in msrcs else 'Fora')
-    L.sec('RIO - FONTES')
-    fonts=sorted({re.sub(r'\.(dat|pvr|png|json)$','',n.rsplit('/',1)[-1]) for n in names if n.startswith('assets/data/fonts/')})
-    for f in fonts:L.add('Fonte '+f,'Incluído' if f in('FONT_BASIC','FONT_SCORE') else 'Fora','' if f in('FONT_BASIC','FONT_SCORE') else 'o port usa só FONT_BASIC e FONT_SCORE')
-    L.sec('RIO - TEMAS (themes.lua), CENAS E TEXTOS')
-    import lua51_data
-    th=lua51_data.load(decode_payload(z.read('assets/data/scripts/themes.lua'),'rio'))
-    td=(data/'THEMES.BIN').read_bytes();tc=struct.unpack_from('<I',td,8)[0];thave={td[20+40*i:20+40*i+32].rstrip(b'\0').decode() for i in range(tc)}
-    for k in sorted(th):L.add('Tema '+str(k),'Incluído' if k in thave else 'Fora')
-    cd=(data/'CUTSCENE.BIN').read_bytes();cc=struct.unpack_from('<I',cd,8)[0]
-    for i in range(cc):L.add('Cena '+cd[12+72*i:12+72*i+24].rstrip(b'\0').decode(),'Incluído','7 animações do CutsceneScene.lua')
-    L.add('Logos de abertura (Rovio, Fox, Blue Sky) e créditos longos','Fora')
-    for n in sorted(names):
-        if n.startswith('assets/data/localization/'):
-            if 'TEXTS_UPDATE' in n:L.add(n[len('assets/data/'):],'Fora','verificação de atualização do app (3 frases); o port não tem atualização')
-            else:L.add(n[len('assets/data/'):],'Parcial','o port lê só o texto "sobre"; os demais textos estão no código')
-    sh=[n for n in names if n.startswith('assets/data/shaders/') and n.endswith(('.fx','.ps','.vs','.sh'))]
-    L.add('Shaders do Android (GLES2): %d arquivos'%len(sh),'Fora','o PS2 não usa shaders do Android')
-def main(ac,ar,data,out):
-    L=Lista();classic(L,ac);rio(L,ar,data)
-    head=['PS2Birds - LISTA DE ASSETS DO CLASSIC E DO RIO','Estado em 24/11/2026. Versões: Classic 1.7.4.','',
+def main(ac,out):
+    L=Lista();classic(L,ac)
+    head=['PS2Birds CLASSIC - LISTA DE ASSETS','Estado em 07/12/2026. Versões: Classic 1.7.4.','',
       'Critérios (entre parênteses em cada item):','  Incluído - completo no port (todos os arquivos ou quadros que o jogo usa estão lá).',
       '  Parcial  - o port tem boa parte, mas não está completo.','  Necessário    - fora do port, mas faz sentido incluir (fases, arte, sons e músicas de jogo).','  Desnecessário - fora do port e não faz sentido incluir (loja, rede, anúncios, ligas, UGC, outros idiomas, Android).',
       'Folhas de sprites: Incluído com 85% ou mais dos quadros no port, Parcial de 10% a 84%, abaixo disso Necessário ou Desnecessário (conforme o conteúdo).',
@@ -211,4 +151,4 @@ def main(ac,ar,data,out):
       'Gerada por tools/inventario_assets.py a partir dos APKs e dos arquivos do port.']
     tot=['','RESUMO: '+', '.join(f'{k} {v}' for k,v in sorted(L.count.items()))+f' (total {L.n})']
     Path(out).write_text('\n'.join(head+tot+L.lines)+'\n',encoding='utf-8');print(tot[1])
-if __name__=='__main__':main(*sys.argv[1:5])
+if __name__=='__main__':main(*sys.argv[1:3])

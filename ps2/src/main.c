@@ -1,11 +1,6 @@
-/* Version shown on the title and in the diagnostics: the Classic is 1.0.0, the Rio has its own line of versions. */
-#ifdef PS2BIRDS_RIO
-#define GAME_VERSION "0.61.0"
-#define GAME_NAME "PS2Birds Rio"
-#else
+/* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
 #define GAME_VERSION "1.7.4"
 #define GAME_NAME "PS2Birds Classic"
-#endif
 #include <tamtypes.h>
 #include <kernel.h>
 #include <timer.h>
@@ -31,7 +26,7 @@
 #include "cutscene.h"
 #include "scenes.h"
 #include "sprites.h"
-/* Piece-to-sprite table: the Classic's, or the Rio's (make GAME=rio). */
+/* Piece-to-sprite table of the Classic. */
 #ifndef PS2BIRDS_DEFINITION_SPRITES
 #define PS2BIRDS_DEFINITION_SPRITES "definition_sprites.h"
 #endif
@@ -180,69 +175,8 @@ __attribute__((noinline)) static void mc_status(float x,float y,u64 col){
 }
 
 static unsigned int visual_frame;
-static int monkeys_laugh;   /* the stage is lost: the Rio monkeys laugh */
+static int monkeys_laugh;   /* unused since the Rio left (kept so the ELF stays identical) */
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
-#ifdef PS2BIRDS_RIO
-/* Rio build (make GAME=rio): pieces are drawn from the Rio piece-to-sprite table (rio/definition_sprites.h),
-   which the generator makes from the player's own APK; there are no pigs, and only the red bird exists. */
-static int terrain_baked;
-static int ground_mask(const GameObject *o){
-    if(o->kind!=3)return -1;
-    for(const GroundMask *g=ground_masks;g->definition;g++)if(!strcmp(o->definition,g->definition))return g->sprite;
-    return -1;
-}
-static int rio_sprite_of(const char *definition){
-    for(const DefinitionSprite *d=definition_sprites;d->definition;d++)if(!strcmp(definition,d->definition))return d->sprite;
-    return -1;
-}
-static void bird(float x,float y,float radius,int type,float angle,int collided,float fuse,int special_used)
-{
-    const BirdSprites *b=&bird_sprites[type>=0 && type<(int)(sizeof(bird_sprites)/sizeof(bird_sprites[0]))?type:0];
-    if(b->normal<0)b=&bird_sprites[0];
-    const float unit=render_scale/render_pixels;
-    /* fuse -2: waiting on the sling or in the queue; otherwise flying (or hit something). The abilities use the
-       state sprites of the Rio definitions: the black bird's bomb timer, the white bird's egg, the boomerang, Stella's
-       bubble and the globe bird's inflated body (fuse is its size, 0..1). */
-    if(type==BIRD_PUFFER_TYPE && fuse>0 && b->extra>=0){sprite_draw(gs,b->extra,x,y,unit*fuse,angle);return;}
-    int id=b->normal;
-    if(fuse>-1.5f || type==BIRD_BLACK_TYPE){
-        id=collided&&b->collision>=0?b->collision:b->flying>=0?b->flying:b->normal;
-        if(type==BIRD_BLACK_TYPE && fuse>=0 && b->timer[0]>=0)id=fuse<0.33f?b->timer[0]:fuse<0.66f?b->timer[1]:b->timer[2];
-        else if(type==BIRD_BLACK_TYPE && fuse==-2)id=b->normal;
-        else if(special_used && b->action>=0 && type!=BIRD_BLACK_TYPE)id=b->action;
-    }
-    if(id<0)return;
-    sprite_draw(gs,id,x,y,unit*(radius/6.0f),angle);
-}
-/* A monkey's frame (rio/definition_sprites.h monkey_frames): the default pair alternating, a blink now and then (each monkey at its
-   own moment), the getting-up frames at speed 3 to 5, the slip frames at 5 to 20, the fall frame above 20, and laughing once the stage is lost. */
-static int monkey_frame(int sprite,const GameObject *o)
-{
-    for(const MonkeyFrames *m=monkey_frames;m->base>=0;m++){
-        if(m->base!=sprite)continue;
-        const int phase=(int)(o->x*7.0f+o->y*3.0f)&127;
-        const int t=visual_frame+phase*5;
-        int id=sprite;
-        if(o->anim==3)id=m->fall;
-        else if(o->anim==2)id=m->slip[(t/8)&1];
-        else if(o->anim==1)id=m->getup[(t/8)&1];
-        else if(monkeys_laugh)id=m->laugh[(t/10)&1];
-        else if(t%300<8)id=m->blink;
-        else if((t/45)&1)id=m->alt;
-        return id>=0?id:sprite;
-    }
-    return sprite;
-}
-static void block(const GameObject *o)
-{
-    for(const DefinitionSprite *d=definition_sprites;d->definition;d++)if(!strcmp(o->definition,d->definition)){
-        sprites_set_flip(o->mirror&OBJECT_MIRROR_X,o->mirror&OBJECT_MIRROR_Y);
-        sprite_draw(gs,o->kind==4?monkey_frame(d->sprite,o):d->sprite,o->x,o->y,(render_scale/render_pixels)*d->scale,o->angle);
-        sprites_set_flip(0,0);return;
-    }
-}
-static void pig(const GameObject *o){block(o);}   /* the Rio goals (cages) are pieces of the table */
-#else
 static void bird(float x,float y,float radius,int type,float angle,int collided,float fuse,int special_used)
 {
     /* GlobeBird: puffed sprite is stored at half resolution; fuse carries the puffed size (0..1). */
@@ -365,7 +299,6 @@ static void block_unflipped(const GameObject *o)
         }
 }
 
-#endif
 static Menu menu_state;
 static int menu_yell_request;
 /* cutscenes.lua pack1_intro: plays before Poached Eggs 1-1 until that stage has a score; X/Start skips. */
@@ -518,9 +451,7 @@ static void menu_screens(const Game *g)
             }
         }
         menu_gfx_draw(gs,MG_LOGO,320,96,1.0f,0x80808080);
-#ifndef PS2BIRDS_RIO   /* the Rio's logo already carries the game's name */
         font_draw(gs,FONT_BASIC,320,150,1.25f,FONT_CENTER,0x60707880,"CLASSIC");
-#endif
         float k=main_choice==0?1.1f:1.0f,half=74*k,cy=262;int lw=menu_gfx_width(MG_PLAY_LEFT);
         unsigned play_tint=main_choice==0?0x80909090:0x80707070;
         menu_gfx_draw(gs,MG_PLAY_LEFT,320-half,cy,k,play_tint);
@@ -633,9 +564,6 @@ static void render(const Game *g, int connected, int paused,int menu)
     /* Swap texture banks when the active stage belongs to another episode. */
     sprites_select_bank(gs,game_level_bank(g->level));menu_gfx_release();
     render_scale=g->view_scale;render_pixels=g->pixels;render_ground=g->ground_y;
-#ifdef PS2BIRDS_RIO
-    render_pixels*=0.5f;   /* the sprite sheets are the SD set (half of the HD pixels physicsToWorld counts): 1 SD pixel = 2/physicsToWorld units */
-#endif
     render_sling_x=g->sling_x;render_sling_y=g->sling_y;
     if(!paused && !menu)visual_frame++;
     monkeys_laugh=g->state==LOST;
@@ -1284,11 +1212,7 @@ int main(int argc,char **argv)
                     type==BIRD_GREEN_TYPE?SFX_LAUNCH_BOOMERANG:type==BIRD_BIG_TYPE?SFX_LAUNCH_BIG:type==BIRD_PINK_TYPE?SFX_LAUNCH_PINK:
                     type==BIRD_WHITE_TYPE?SFX_LAUNCH_WHITE:(type==BIRD_BLACK_TYPE||type==BIRD_SHOCK_TYPE)?SFX_LAUNCH_BLACK:type==BIRD_BLUE_TYPE?SFX_LAUNCH_BLUE:type==BIRD_YELLOW_TYPE?SFX_LAUNCH_YELLOW:SFX_LAUNCH_RED);}
                 else if(game_special(&g)){GameBird active;if(game_get_projectile(&g,0,&active)){if(active.type==BIRD_BLUE_TYPE)audio_play(SFX_SPLIT);else if(active.type==BIRD_YELLOW_TYPE)audio_play(SFX_BOOST);else if(active.type==BIRD_WHITE_TYPE)audio_play(SFX_DROP_EGG);
-#ifdef PS2BIRDS_RIO
-                    else if(active.type==BIRD_RED_TYPE)audio_play(SFX_SPECIAL_RED);
-#else
                     else if(active.type==BIRD_PINK_TYPE)audio_play(SFX_SPECIAL_PINK);
-#endif
                     else if(active.type==BIRD_GREEN_TYPE)audio_play(SFX_SPECIAL_BOOMERANG);
                     else if(active.type==BIRD_BIG_TYPE)audio_play(SFX_SPECIAL_BIG);
                     else if(active.type==BIRD_PUFFER_TYPE)audio_play(SFX_SPECIAL_GLOBE);
@@ -1321,36 +1245,17 @@ int main(int argc,char **argv)
             }
             {   /* a pig oinks (a monkey chatters, in the Rio) now and then while the stage waits for the next shot (the original plays them on the goals' idle timer) */
                 static float oink_timer=4.0f;static unsigned oink_seed=777;
-#ifdef PS2BIRDS_RIO
-#define SFX_IDLE SFX_MONKEY_IDLE
-                if(g.state==AIMING && g.pig_alive>0 && g.monkey_goals>0){
-#else
 #define SFX_IDLE SFX_OINK
                 if(g.state==AIMING && g.pig_alive>0){
-#endif
                     oink_timer-=frame_seconds;
                     if(oink_timer<=0){oink_seed=oink_seed*1664525u+1013904223u;audio_play(SFX_IDLE);oink_timer=6.0f+(float)((oink_seed>>16)%7);}
                 }
             }
-#ifdef PS2BIRDS_RIO
-            if(g.events&GAME_EVENT_WATER_BIRD_IN)audio_play(SFX_WATER_BIRD_IN);   /* the splash of the bird / of the pieces crossing the water surface */
-            else if(g.events&GAME_EVENT_WATER_BIRD_OUT)audio_play(SFX_WATER_BIRD_OUT);
-            else if(g.events&GAME_EVENT_WATER_OBJ_IN)audio_play(SFX_WATER_OBJ_IN);
-            else if(g.events&GAME_EVENT_WATER_OBJ_OUT)audio_play(SFX_WATER_OBJ_OUT);
-            if(g.events&GAME_EVENT_MONKEY_SLIP)audio_play(SFX_MONKEY_SLIP);   /* a monkey lets go and slips */
-#endif
             if(before==FLYING && g.state==AIMING)audio_play(SFX_NEXT_BIRD);   /* the next bird of the queue takes its place on the slingshot */
-#ifndef PS2BIRDS_RIO
             if(g.events&GAME_EVENT_CANNON)audio_play(SFX_CANNON);
             if(g.events&GAME_EVENT_ELECTRO)audio_play(SFX_ELECTRO);
-#endif
             if(g.events&GAME_EVENT_EXPLOSION)audio_play(SFX_EXPLOSION);
-#ifdef PS2BIRDS_RIO
-            if(g.events&GAME_EVENT_MONKEY)audio_play(SFX_MONKEY_DIE);   /* a goal monkey: its own cry instead of the cage's */
-            else
-#endif
             if(g.events&GAME_EVENT_PIG)audio_play(SFX_PIG);
-#ifndef PS2BIRDS_RIO
             if(g.events&GAME_EVENT_CAKE)audio_play(SFX_CAKE);   /* cakes, palm leaves and metal pipes: the original's own breaking sounds */
             else if(g.events&GAME_EVENT_PALM)audio_play(SFX_PALM);
             else if(g.events&GAME_EVENT_PIPE)audio_play(SFX_PIPE);
@@ -1358,27 +1263,15 @@ int main(int argc,char **argv)
             else if(g.events&GAME_EVENT_VIAL)audio_play(SFX_VIAL);
             else if(g.events&GAME_EVENT_STALAKTITE)audio_play(SFX_STALAKTITE);
             else
-#endif
             if(g.events&GAME_EVENT_GLASS)audio_play(SFX_GLASS);
             else if(g.events&GAME_EVENT_STONE)audio_play(SFX_STONE);
-#ifdef PS2BIRDS_RIO
-            else if(g.events&GAME_EVENT_WOOD)audio_play(SFX_WOOD);
-            else if(g.events&GAME_EVENT_METAL)audio_play(SFX_METAL_DESTROY);
-            else if(g.events&GAME_EVENT_EXTRA)audio_play(SFX_METAL);   /* the Rio's metal pieces (kind 6): steel_destroyed */
-#else
             else if(g.events&(GAME_EVENT_WOOD|GAME_EVENT_EXTRA))audio_play(SFX_WOOD);
-#endif
             if(!(g.events&(GAME_EVENT_PIG|GAME_EVENT_WOOD|GAME_EVENT_GLASS|GAME_EVENT_STONE|GAME_EVENT_EXTRA|GAME_EVENT_EXPLOSION|GAME_EVENT_BONE|GAME_EVENT_VIAL|GAME_EVENT_STALAKTITE|GAME_EVENT_MONKEY|GAME_EVENT_METAL|GAME_EVENT_CAKE|GAME_EVENT_PALM|GAME_EVENT_PIPE))){   /* a hard impact that broke nothing: the material's collision sound */
-#ifndef PS2BIRDS_RIO
                 if(g.events&GAME_EVENT_DMG_PIG)audio_play(SFX_DMG_PIG);   /* the pigs' own sounds come before the materials' (Classic) */
                 else if(g.events&GAME_EVENT_HIT_PIG)audio_play(SFX_HIT_PIG);
                 else if(g.events&GAME_EVENT_DMG_BONE)audio_play(SFX_DMG_BONE);
                 else if(g.events&GAME_EVENT_HIT_BONE)audio_play(SFX_HIT_BONE);
                 else
-#else
-                if(g.events&GAME_EVENT_HIT_METAL)audio_play(SFX_HIT_METAL);
-                else
-#endif
                 if(g.events&GAME_EVENT_DMG_STONE)audio_play(SFX_DMG_STONE);
                 else if(g.events&GAME_EVENT_DMG_GLASS)audio_play(SFX_DMG_GLASS);
                 else if(g.events&GAME_EVENT_DMG_WOOD)audio_play(SFX_DMG_WOOD);

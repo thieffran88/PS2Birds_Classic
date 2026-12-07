@@ -4,15 +4,6 @@
 #include "menu.h"
 #include "game.h"
 #include <string.h>
-#ifdef PS2BIRDS_RIO
-/* Rio (CutsceneScene.lua, tools/rio/extract_cutscene_rio.py): theme1Start opens Smugglers' Den; theme1End .. theme6End close the six
-   episodes of the first game (tools/rio/build_rio_data.py EPISODES). */
-static const char *const episode_scene[][2]={{"SMUGGLERS DEN","rio_intro"}};
-static const char *const episode_done_scene[][2]={{"SMUGGLERS DEN","rio_end1"},{"JUNGLE ESCAPE","rio_end2"},{"BEACH VOLLEY","rio_end3"},
-    {"CARNIVAL UPHEAVAL","rio_end4"},{"AIRFIELD CHASE","rio_end5"},{"SMUGGLERS PLANE","rio_end6"}};
-static const char *const world_intro_scene[][2]={{"~","~"}};
-static const char *const world_scene[][2]={{"~","~"}};
-#else
 static const char *const episode_scene[][2]={{"POACHED EGGS","pack1_intro"},{"MIGHTY HOAX","pack2_intro"},
     {"DANGER ABOVE","pack3_intro"},{"BIG SETUP","pack4_intro"},{"HAM EM HIGH","pack5_intro"},{"MINE AND DINE","pack6_intro"},
     {"SURF AND TURF","pack8_intro"},{"BAD PIGGIES","pack9_intro"},{"SHORT FUSE","blackbird_intro"},
@@ -34,7 +25,6 @@ static const char *const world_scene[][2]={
     {"BAD PIGGIES 1-","world20_complete"},{"BAD PIGGIES 2-","world21_complete"},{"BAD PIGGIES 3-","world22_complete"},
     {"SHORT FUSE 1-","blackbird_middle_1"},{"SHORT FUSE 2-","blackbird_middle_2"},{"SHORT FUSE 3-","blackbird_end"},
     {"PIGGY FARM 3-","outro_cutscene_farm"},{"DINO 3-","outro_cutscene_dino"}};
-#endif
 /* Returns 1 when the stage starts right away (no scene). */
 static int episode_intro_only(int level,const int *highscores,SceneStarter play){
     int e=menu_episode_of(level);if(e<0 || level!=menu_episode_first(e))return 1;
