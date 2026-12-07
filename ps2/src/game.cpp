@@ -203,7 +203,7 @@ struct Physics: b2ContactListener {
     b2World world;
     const CampaignLevel *level;
     b2Body *bodies[MAX_LEVEL_OBJECTS], *bird;
-    float health[MAX_LEVEL_OBJECTS], impact[MAX_LEVEL_OBJECTS], age, quiet_time;
+    float health[MAX_LEVEL_OBJECTS], impact[MAX_LEVEL_OBJECTS], piece_damage[MAX_LEVEL_OBJECTS], age, quiet_time;
     bool fragile_hit[MAX_LEVEL_OBJECTS];
     bool has_launched,special_used,bird_collided;
     bool boomerang_active;float boomerang_x_force,boomerang_y_force,boomerang_spin;
@@ -248,7 +248,7 @@ struct Physics: b2ContactListener {
         forced_type=-1;rocket_timer=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
         damage_contact_count=0;hit_events=0;
         spawn_ignore_count=0;split[0]=split[1]=NULL;split_collided[0]=split_collided[1]=false;
-        memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
+        memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(piece_damage,0,sizeof(piece_damage));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
         world.SetContactListener(this);destruction.owner=this;world.SetDestructionListener(&destruction);
         /* The Ground object of the stage data spans the whole level; stages place pieces up to
            x=825, so the floor is FLOOR_HALF_WIDTH wide on each side of the origin. */
@@ -661,23 +661,22 @@ struct Physics: b2ContactListener {
                 /* GlobeBirdDamageFactors: wood 3, rock 1.5, light 3; GlobeBirdBigDamageFactors (puffed): 0. */
                 if(projectile && bird_type==BIRD_PUFFER_TYPE && level->objects[i].kind!=4)factor=puffer_state>0?0.0f:level->objects[i].kind==1||level->objects[i].kind==2?3.0f:level->objects[i].kind==5?1.5f:1.0f;
                 if(projectile && bird_type==BIRD_GREEN_TYPE)factor=level->objects[i].kind==1||level->objects[i].kind==2?3.0f:level->objects[i].kind==5?1.5f:1.0f;
-#ifndef PS2BIRDS_EXACT_COLLISION
+#ifdef PS2BIRDS_APPROX_COLLISION   /* the old approximation (impulse / mass x factor), kept for comparisons */
                 impact[i]=fmaxf(impact[i],normal/body->GetMass()*factor);
 #else
-                /* EXPERIMENTAL (build with -DPS2BIRDS_EXACT_COLLISION; off by default, see docs/LACUNAS_PORT.md): AdventureModeCollisions.lua, with the velocities before the solver (the native passes them to onCollision, which can disable
-                   the contact) in world units (physics x physicsToWorld 20), divided by 10:
-                   bird x piece:  |vBird - vPiece| / 10 * damageMultiplier(material) - defence
+                /* Pieces and ground follow AdventureModeCollisions.lua, with the velocities of the b2Body in physics units (the native passes the body's linear velocity
+                   to Lua as xVel/yVel; read in libAngryBirdsClassic.so) before the solver:
                    piece x piece: |vA - vB| * massA * damageMultiplier(A, default 1) / 10 - defence of the piece hit
-                   piece x static (ground, fixed blocks): |v| * damageMultiplier(ground, default 20) / 10 - defence. */
-                {(void)normal;
-                 b2Vec2 va=damage_va[dk],vb=damage_vb[dk];const bool body_is_a=pair[0]==body;
-                 float rel=(va-vb).Length(),speed=(body_is_a?va:vb).Length();
-                 float dmg;
-                 if(projectile)dmg=rel*EXACT_WORLD_SCALE/EXACT_DAMAGE_DIVISOR*factor;
-                 else if(other->GetType()==b2_dynamicBody)dmg=rel*other->GetMass()*EXACT_WORLD_SCALE/EXACT_DAMAGE_DIVISOR;
-                 else dmg=speed*EXACT_WORLD_SCALE*EXACT_GROUND_MULTIPLIER/EXACT_DAMAGE_DIVISOR;
-                 dmg-=level->objects[i].defence;
-                 if(dmg>0)impact[i]+=dmg;}
+                   piece x static (ground, fixed blocks): |v| * damageMultiplier(ground, default 20) / 10 - defence.
+                   Birds (useLegacyCollisionPath) keep the impulse rule: the legacy path is not in the scripts. */
+                if(projectile)impact[i]=fmaxf(impact[i],normal/body->GetMass()*factor);
+                else{
+                    b2Vec2 va=damage_va[dk],vb=damage_vb[dk];const bool body_is_a=pair[0]==body;
+                    const float rel=(va-vb).Length(),speed=(body_is_a?va:vb).Length();
+                    float dmg=other->GetType()==b2_dynamicBody?rel*other->GetMass()/EXACT_DAMAGE_DIVISOR:speed*EXACT_GROUND_MULTIPLIER/EXACT_DAMAGE_DIVISOR;
+                    dmg-=level->objects[i].defence;
+                    if(dmg>0)piece_damage[i]+=dmg;
+                }
 #endif
             }
         }
@@ -1417,19 +1416,15 @@ static void tick(Game *g) {
         }
         if(p->vial_pop[i]>0 && (p->vial_pop[i]-=dt)<=0)p->health[i]=0;
         if(p->vial_shield[i] && p->bubble_timer[i]<=0)p->vial_shield[i]=false;
-        if(p->vial_shield[i])p->impact[i]=0; /* ignoreAllDamage while in the pink bubble */
+        if(p->vial_shield[i]){p->impact[i]=0;p->piece_damage[i]=0;} /* ignoreAllDamage while in the pink bubble */
         float before=p->health[i],dealt=0;
-#ifndef PS2BIRDS_EXACT_COLLISION
-        if(o.kind!=3 && p->impact[i]>3){dealt=(p->impact[i]-3)*12/fmaxf(o.defence,1);p->health[i]-=dealt;
+        if(o.kind!=3 && p->impact[i]>3)dealt=(p->impact[i]-3)*12/fmaxf(o.defence,1);   /* birds: the impulse rule */
+        if(o.kind!=3)dealt+=p->piece_damage[i];                                          /* pieces and ground: AdventureModeCollisions.lua */
+        if(dealt>0){p->health[i]-=dealt;
             /* CollisionCallbacks.lua: each hit that deals damage scores floor(damage applied) x 10 (a killing hit applies what strength was left). */
             g->score+=(int)floorf(fminf(dealt,fmaxf(before,0)))*10;}
-#else
-        if(o.kind!=3 && p->impact[i]>0){dealt=p->impact[i];p->health[i]-=dealt;
-            /* CollisionCallbacks.lua: each hit that deals damage scores floor(damage applied) x 10 (a killing hit applies what strength was left). */
-            g->score+=(int)floorf(fminf(dealt,fmaxf(before,0)))*10;}
-#endif
         if(dealt>0 && p->health[i]>0)g->events|=sound_family(o.definition)==1?GAME_EVENT_DMG_BONE:o.kind==1?GAME_EVENT_DMG_WOOD:o.kind==2?GAME_EVENT_DMG_GLASS:o.kind==5?GAME_EVENT_DMG_STONE:o.kind==4?GAME_EVENT_DMG_PIG:0;   /* hurt but standing: the material's damage sound */
-        p->impact[i]=0;
+        p->impact[i]=0;p->piece_damage[i]=0;
         /* blocks.lua <Bird>DamageFactors.velocityMultiplier: when the bird's hit breaks the piece,
            it keeps its speed before the hit x min(1, leftover damage share x multiplier)
            (AdventureModeCollisions.lua). Applied where the multiplier is above 1. */

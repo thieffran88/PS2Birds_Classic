@@ -142,7 +142,7 @@ def classic(L,apk):
         if c:L.add('Dados '+k+' (%d arquivos)'%len(c),'Fora','rede e compras do Android')
 def main(ac,out):
     L=Lista();classic(L,ac)
-    head=['PS2Birds CLASSIC - LISTA DE ASSETS','Estado em 07/12/2026. Versões: Classic 1.7.4.','',
+    head=['PS2Birds CLASSIC - LISTA DE ASSETS','Estado em 07/12/2026. Versões: Classic 1.8.0.','',
       'Critérios (entre parênteses em cada item):','  Incluído - completo no port (todos os arquivos ou quadros que o jogo usa estão lá).',
       '  Parcial  - o port tem boa parte, mas não está completo.','  Necessário    - fora do port, mas faz sentido incluir (fases, arte, sons e músicas de jogo).','  Desnecessário - fora do port e não faz sentido incluir (loja, rede, anúncios, ligas, UGC, outros idiomas, Android).',
       'Folhas de sprites: Incluído com 85% ou mais dos quadros no port, Parcial de 10% a 84%, abaixo disso Necessário ou Desnecessário (conforme o conteúdo).',
