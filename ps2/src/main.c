@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.0"
+#define GAME_VERSION "1.8.1"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -581,7 +581,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             p->scale=(render_scale/render_pixels)*SPRITE_MASK_SCALE;p->flip_x=(o.mirror&OBJECT_MIRROR_X)!=0;p->flip_y=(o.mirror&OBJECT_MIRROR_Y)!=0;
         }
         background_set_scroll(menu?0:(int)(g->cam_x*0.35f));   /* the scenery moves slower than the stage (0 on fixed-camera stages) */
-        terrain_baked=background_prepare(game_level_theme(g->level),(int)render_ground,g->level+1024*fragile_alive,pieces,count);
+        terrain_baked=background_prepare(game_level_theme(g->level),(int)render_ground,g->level+1024*fragile_alive+65536*((int)(g->user_zoom*40)+(int)(g->user_pan/8)*4096),pieces,count);
     }
     if(terrain_baked)background_draw(gs);
     else{
@@ -716,6 +716,11 @@ static void render(const Game *g, int connected, int paused,int menu)
         rect(26,42,6,20,color(255,255,255));rect(36,42,6,20,color(255,255,255));
         hint(58,46,1,0,cream,"{START}");
     }
+    {   /* the right stick moves the camera: shown for a few seconds at the start of each stage */
+        static int hint_level=-1,hint_frames;
+        if(g->level!=hint_level){hint_level=g->level;hint_frames=420;}
+        if(!paused && !menu && hint_frames>0){hint_frames--;hint(320,426,1,1,cream,"ANALÓGICO DIREITO: ZOOM E CAMERA");}
+    }
     /* Power-up visor (the original's power-up bar): the stage's own power-up and the shop power-ups chosen before the stage, each as a
        coloured disc with its label; grey while it cannot be used. King Sling is always on, Bird Quake / Power Potion / Shockwave on L2
        (once), the Homing Hat on R2 in flight (once), Double Score and the extra bird for the whole stage. */
@@ -814,6 +819,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             hint(200,250,1,0,cream,"{PAD} MIRA   {X} LANÇAR");
             hint(200,270,1,0,cream,"{Q} SEGURAR: AJUSTE FINO");
             hint(200,290,1,0,cream,"{X} NO AR: HABILIDADE   {SELECT} FASES");
+            hint(200,310,1,0,cream,"ANALÓGICO DIREITO: ZOOM E CAMERA");
             text(200,330,1,color(135,192,181),"VERSAO " GAME_VERSION " / PLAYSTATION 2");
             mc_status(200,350,color(135,192,181));
         } else if(paused){
@@ -824,6 +830,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             hint(90,180,1,0,cream,"{Q} SEGURAR: AJUSTE FINO");
             hint(90,200,1,0,cream,"{X} NO AR: HABILIDADE DO PÁSSARO");
             hint(90,220,1,0,cream,"{T} REINICIAR   {SELECT} FASES");
+            hint(90,260,1,0,cream,"ANALÓGICO DIREITO: ZOOM E CAMERA");
             hint(90,240,1,0,cream,"{R3} SOM   {START} CONTINUAR");
             text(90,278,1,color(135,192,181),"VERSAO " GAME_VERSION " / PLAYSTATION 2");
             text(90,298,1,color(135,192,181),audio_status());
@@ -1204,6 +1211,12 @@ int main(int argc,char **argv)
             }
             if (buttons & (PAD_UP|PAD_DOWN)) vertical=((buttons&PAD_UP)?1:0)-((buttons&PAD_DOWN)?1:0);
             if (buttons & (PAD_RIGHT|PAD_LEFT)) horizontal=((buttons&PAD_RIGHT)?1:0)-((buttons&PAD_LEFT)?1:0);
+            /* Right stick: up zooms in, down zooms out, left/right shift the view. */
+            if((status.mode>>4)==7){
+                int bx=(int)status.rjoy_h-128,by=(int)status.rjoy_v-128;
+                if(abs(by)>24)game_camera_user(&g,powf(1.8f,-((by>0?by-24:by+24)/104.0f)*frame_seconds),0);
+                if(abs(bx)>24)game_camera_user(&g,1.0f,-((bx>0?bx-24:bx+24)/104.0f)*320.0f*frame_seconds);
+            }
             float precision=(buttons&PAD_SQUARE)?0.25f:1.0f;
             if(g.state==AIMING && (horizontal!=0 || vertical!=0))audio_play(SFX_STRETCH);
             game_aim(&g,vertical*29.97f*precision*frame_seconds,horizontal*89.91f*precision*frame_seconds);

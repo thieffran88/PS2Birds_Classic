@@ -732,6 +732,7 @@ int game_load_level(Game *g,int index) {
      if((g->shop_mask&SHOP_EXTRA_BIRD) && l->birds>0 && p->extra_count<16){p->extra_types[p->extra_count++]=g->shop_bird;g->birds++;}}
     /* Camera: the stage's right edge (the Classic stages are fitted to the screen, so they never scroll). */
     g->base_view_x=l->view_x;g->base_sling_x=g->sling_x;g->cam_x=0;g->cam_max=0;
+    g->base_view_y=l->view_y;g->base_scale=l->view_scale;g->base_sling_y=g->sling_y;g->user_zoom=1;g->user_pan=0;
     bool waved=false;for(int i=0;i<l->count;i++)if(OBJECT_WAVE(l->objects[i].flags))waved=true;
     /* Egg Defender: only the vehicles' pigs are goals (scene pigs, e.g. the opening scene's king, are not). */
     for(int i=0;i<l->count;i++){if(l->objects[i].kind==4 && !l->objects[i].spawn_of && (!waved || OBJECT_WAVE(l->objects[i].flags))){g->pig_alive++;if(sound_family(l->objects[i].definition)==4)g->monkey_goals++;}if(l->objects[i].kind!=3 && l->objects[i].kind!=4 && !(l->objects[i].flags&(OBJECT_GUN_BUBBLE|OBJECT_CANNON_BALL)))g->block_alive++;}
@@ -1488,8 +1489,20 @@ static void tick(Game *g) {
         else g->state=LOST;
     }
 }
+void game_camera_user(Game *g,float zoom_factor,float pan_pixels){
+    g->user_zoom=fminf(fmaxf(g->user_zoom*zoom_factor,0.6f),3.0f);
+    g->user_pan=fminf(fmaxf(g->user_pan+pan_pixels,-900.0f),900.0f);
+}
+/* The player's camera on top of the stage's: every screen position maps S' = c + (S - c) * zoom (+ pan in x), c on the ground line so the ground stays put. */
+static void apply_user_camera(Game *g){
+    const float z=g->user_zoom,cx=320,cy=g->ground_y;
+    g->view_scale=g->base_scale*z;
+    g->view_x=cx+(g->base_view_x-g->cam_x-cx)*z+g->user_pan;g->view_y=cy+(g->base_view_y-cy)*z;
+    g->sling_x=cx+(g->base_sling_x-g->cam_x-cx)*z+g->user_pan;g->sling_y=cy+(g->base_sling_y-cy)*z;
+    if(g->state==AIMING){g->x=g->sling_x;g->y=g->sling_y;}
+}
 void game_camera(Game *g,float seconds){
-    if(g->cam_max<=0)return;
+    if(g->cam_max<=0){apply_user_camera(g);return;}
     float want=g->cam_x;
     if(g->state==AIMING)want=0;
     else{GameBird b;float far_x=-1e9f;
@@ -1501,6 +1514,7 @@ void game_camera(Game *g,float seconds){
     if(g->state==AIMING){g->x-=delta;}
     for(int i=0;i<GAME_POPUPS;i++)g->popups[i].x-=delta;
     g->explosion_x-=delta;
+    apply_user_camera(g);
 }
 void game_update(Game *g,float seconds) {
     g->events=0;
