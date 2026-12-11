@@ -31,6 +31,8 @@ PARTICLES+=[f'BLACK_ELECTRO_TOP_{i}' for i in (1,2,3,4,5)]   # showFlame of the 
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
 FX_POTIONS=['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
     ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']
+FX_POTIONS+=[f'BLACK_FLAME_TOP_{i}' for i in (1,2,3,4,5,6)]   # lab Bunsen burner flame (blocks.lua BUNSEN_BURNER.flame); most burner levels also have vials
+
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.

@@ -14,11 +14,12 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
       UI_ELECTRO=71,UI_COUNT=76,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
       UI_POTION_BROKEN=76,UI_POTION_BLACK=78,UI_POTION_BLUE=82,UI_POTION_ORANGE=86,UI_POTION_EXPA=90,UI_POTION_MULTI=93,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
-      UI_AMBER=95,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
-      UI_AMETHYST=98,   /* AMETHYST_PARTICLE_1-4 */
-      UI_BAT=102,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_ELECTRIC=105,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_TOTAL=111};
+      UI_FLAME=95,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
+      UI_AMBER=101,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_AMETHYST=104,   /* AMETHYST_PARTICLE_1-4 */
+      UI_BAT=108,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
+      UI_ELECTRIC=111,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_TOTAL=117};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */
