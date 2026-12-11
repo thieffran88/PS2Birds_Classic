@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.5"
+#define GAME_VERSION "1.8.6"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -645,6 +645,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             else if(pp->kind==POPUP_PIECE){
                 int base=m==2?UI_LIGHT:m==5?UI_ROCK:UI_WOOD,kinds=m==2?5:3;
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
+                else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}   /* amberBreak.lua */
                 for(int i=0;i<6;i++)SPAWN(base+rand()%kinds,pp->x,pp->y,160,0.9f,0.9f);
             }
         }
@@ -687,7 +688,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             if(part[i].life<=0)continue;
             if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_POTION_BLACK?-8.0f:300.0f)*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite>=UI_POTION_BROKEN && part[i].sprite<UI_AMBER?5.0f:1.0f)*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_AMETHYST?1.5f:part[i].sprite>=UI_POTION_BROKEN && part[i].sprite<UI_AMBER?6.25f:1.0f))*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
