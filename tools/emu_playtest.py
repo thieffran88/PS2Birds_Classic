@@ -14,7 +14,7 @@ import argparse,json,os,re,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
 import make_iso,build_campaign
-FILES=['SPRITES.BIN','SOUNDS.BIN','MUSIC.BIN','UI.BIN','FONT.BIN','MENU.BIN','THEMES.BIN','CUTSCENE.BIN','CAMPAIGN.BIN']
+FILES=['SPRITES.BIN','SOUNDS.BIN','MUSIC.BIN','UI.BIN','UI_FX.BIN','FONT.BIN','MENU.BIN','THEMES.BIN','CUTSCENE.BIN','CAMPAIGN.BIN']
 DISC={'classic':'SLUS_000.10','rio':'SLUS_000.11'}
 def episode_levels(campaign):
     """(1-based stage number, title) of the first stage of each episode: the title without its trailing number."""

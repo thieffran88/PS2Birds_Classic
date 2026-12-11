@@ -1,4 +1,4 @@
-/* Interface and particle sprites from UI.BIN (tools/extract_ui.py): one 256 x 512 PSMT8 page with a
+/* Interface and particle sprites from UI.BIN (tools/extract_ui.py): one 128 x 960 PSMT8 page with a
    256-colour CT32 palette, kept in the VRAM left over by the stage texture slots. */
 #ifndef PS2BIRDS_UI_H
 #define PS2BIRDS_UI_H
@@ -12,14 +12,20 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_CLOUD=58,       /* EXPLOSION_CLOUD_1-6 (explosionBuff), stored at 0.35 */
       UI_SCORE_10K_ORANGE=64,UI_SCORE_10K_PINK=65,   /* 10K_ORANGE (the globe bird) and 10K_PINK, stored after the clouds */
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
+      UI_COUNT=71,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
       UI_POTION_BROKEN=71,UI_POTION_BLACK=73,UI_POTION_BLUE=77,UI_POTION_ORANGE=81,UI_POTION_EXPA=85,UI_POTION_MULTI=88,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
       UI_AMBER=90,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
       UI_AMETHYST=93,   /* AMETHYST_PARTICLE_1-4 */
       UI_BAT=97,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_COUNT=100};
+      UI_TOTAL=100};
+#define UI_FX_NONE (-1)
+#define UI_FX_POTIONS 0   /* AB_POTION_* */
+#define UI_FX_GEMS 1      /* AMBER, AMETHYST, BAT */
 void ui_set_data_path(const char *path);
 int ui_init(GSGLOBAL *gs);   /* 0 without UI.BIN or VRAM: the screens fall back to text */
 int ui_ready(void);
+/* Loads one effect pack of UI_FX.BIN (128 x 128) into its fixed VRAM region; the sprites of the other pack are not drawn. */
+void ui_fx_select(int pack);
 /* Centred at (x,y); rgba 0x80808080 is the original colour. */
 void ui_draw(GSGLOBAL *gs,int id,float x,float y,float scale,unsigned int rgba);
 /* Rotated (radians) about its centre. */

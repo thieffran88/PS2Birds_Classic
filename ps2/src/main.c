@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.7"
+#define GAME_VERSION "1.9.0"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -689,7 +689,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             if(part[i].life<=0)continue;
             if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_BAT?2.5f:part[i].sprite>=UI_AMETHYST?1.5f:part[i].sprite>=UI_POTION_BROKEN && part[i].sprite<UI_AMBER?7.5f:1.0f))*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
@@ -697,14 +697,14 @@ static void render(const Game *g, int connected, int paused,int menu)
     for(int k=0;k<GAME_POPUPS && font_ready();k++){
         const GamePopup *pp=&g->popups[k];float sc=game_popup_scale(pp);if(sc<=0)continue;
         if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=1 && ((pp->material>>8)&255)<=5 && ui_ready()){   /* the block's own score sprite instead of the number */
-            ui_draw(gs,UI_SCORE_1K_BLUE+((pp->material>>8)&255)-1,pp->x,pp->y,sc*0.9f*(0.75f/0.45f),0x80808080);continue;
+            ui_draw(gs,UI_SCORE_1K_BLUE+((pp->material>>8)&255)-1,pp->x,pp->y,sc*0.9f*(0.75f/0.4f),0x80808080);continue;
         }
         if(pp->kind!=POPUP_PIECE && ui_ready()){
             static const int ten_k[11]={0,1,2,3,4,4,5,0,0,0,3};
             int id=pp->kind==POPUP_PIG?UI_SCORE_5K:UI_SCORE_10K+(pp->material>=0 && pp->material<11?ten_k[pp->material]:0);
             if(pp->kind!=POPUP_PIG && pp->material==BIRD_PUFFER_TYPE)id=UI_SCORE_10K_ORANGE;   /* blocks.lua: the globe bird's score sprite is 10K_ORANGE */
             else if(pp->kind!=POPUP_PIG && pp->material==BIRD_PINK_TYPE)id=UI_SCORE_10K_PINK;
-            ui_draw(gs,id,pp->x,pp->y,sc*0.9f*(0.75f/0.45f),0x80808080);continue;   /* stored at 0.45 instead of 0.75 (extract_ui.SCORE_SCALE) */
+            ui_draw(gs,id,pp->x,pp->y,sc*0.9f*(0.75f/0.4f),0x80808080);continue;   /* stored at 0.4 instead of 0.75 (extract_ui.SCORE_SCALE) */
         }
         char num[16];snprintf(num,sizeof(num),"%d",pp->score);
         font_draw(gs,FONT_SCORE,pp->x,pp->y-font_line(FONT_SCORE,1.8f*sc)/2,1.8f*sc,FONT_CENTER,pp->kind==POPUP_PIG?0x80208030u:pp->kind==POPUP_BIRD?0x80303080u:0x80808080u,num);
@@ -986,6 +986,15 @@ static void find_data_dir(void)
         if(can_open(extra[i])){snprintf(data_dir,sizeof(data_dir),"%s",extra[i]);printf("PS2Birds: data found in '%s'\n",data_dir);return;}
     }
 }
+/* UI_FX.BIN: the effect pack a level needs (vials, or the amber/amethyst/pumpkin bats); one per level. */
+static void ui_fx_for_level(const Game *g){
+    int pack=UI_FX_NONE;GameObject o;
+    for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
+        if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
+        if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
+    }
+    ui_fx_select(pack);
+}
 int main(int argc,char **argv)
 {
     SifInitRpc(0);
@@ -1088,7 +1097,7 @@ int main(int argc,char **argv)
             ap_frames++;
             if(ap_stage==0 && ap_frames>=240){
                 cutscene_stop();cutscene_time=-1;boot_splash=3;g.unlocked=game_level_count();
-                if(game_load_level(&g,ap_level-1)){menu=0;paused=0;ap_stage=1;ap_t=0;printf("AUTOPLAY start level %d (%s) targets %d birds %d\n",ap_level,game_level_script(ap_level-1),g.pig_alive,g.birds);}
+                if(game_load_level(&g,ap_level-1)){ui_fx_for_level(&g);menu=0;paused=0;ap_stage=1;ap_t=0;printf("AUTOPLAY start level %d (%s) targets %d birds %d\n",ap_level,game_level_script(ap_level-1),g.pig_alive,g.birds);}
                 else{printf("AUTOPLAY FAIL could not load level %d\n",ap_level);printf("AUTOPLAY DONE\n");ap_on=0;}
             }else if(ap_stage==1){
                 ap_t+=frame_seconds;
@@ -1181,7 +1190,7 @@ int main(int argc,char **argv)
                     else if(shop_row<3){g.shop_mask^=shop_row==0?SHOP_DOUBLE:shop_row==1?SHOP_EXTRA_BIRD:SHOP_HOMING;audio_play(SFX_MENU_MOVE);}
                     else if(keys&MENU_KEY_OK){
                         int lv=shop_open-1;shop_open=0;
-                        if(game_load_level(&g,lv)){menu=0;paused=0;audio_play(SFX_MENU_CONFIRM);if(episode_intro(g.level,g.highscores))audio_play(SFX_START);}
+                        if(game_load_level(&g,lv)){ui_fx_for_level(&g);menu=0;paused=0;audio_play(SFX_MENU_CONFIRM);if(episode_intro(g.level,g.highscores))audio_play(SFX_START);}
                     }
                 }
                 old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;

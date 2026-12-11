@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interface sprites for UI.BIN, one 128 x 1024 page of 8-bit indices with a shared 256-colour
+"""Interface sprites for UI.BIN, one 128 x 960 page of 8-bit indices with a shared 256-colour
 palette (PSMT8 + CT32 CLUT), kept in VRAM next to the stage texture banks:
   - level end (level_end.lua): BIG_STAR_*, NEW_HIGHSCORE_BADGE, BUTTON_MENU/RESTART/NEXTLEVEL,
     LEVEL_FAILED_PIG; pause (PausePage.lua): BUTTON_RESUME, BUTTON_SFX, BUTTON_OFF;
@@ -14,7 +14,7 @@ import argparse,json,struct,zipfile
 from pathlib import Path
 from game_profiles import decode_payload
 from extract_sprites import decode_png_frame
-SCALE=0.4;PAGE=128;PAGE_H=1024;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.75;SCORE_SCALE=0.45   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
+SCALE=0.4;PAGE=128;PAGE_H=960;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.75;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
 # Order = identifiers in ps2/src/ui.h.
 UI=[('STAR_1','MENU_GRADIENTS_1','BIG_STAR_1'),('STAR_2','MENU_GRADIENTS_1','BIG_STAR_2'),('STAR_3','MENU_GRADIENTS_1','BIG_STAR_3'),
     ('NEW_HIGHSCORE','MENU_ELEMENTS_1_1','NEW_HIGHSCORE_BADGE'),('MENU','BUTTONS_SHEET_1_1','BUTTON_MENU'),
@@ -26,11 +26,13 @@ FEATHERS=['RED','BLUE','YELLOW','BLACK','GREEN','BIGBROTHER','BOOMERANG']
 PARTICLES=[f'WOOD_PARTICLE_{i}' for i in (1,2,3)]+[f'LIGHT_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'ROCK_PARTICLE_{i}' for i in (1,2,3)]+\
     [f'{c}_FEATHER_{i}' for c in FEATHERS for i in (1,2,3)]+[f'SMOKE_BUFF_{i}' for i in (1,2,3)]+\
     ['5K_GREEN','10K_RED','10K_BLUE','10K_YELLOW','10K_BLACK','10K_WHITE','10K_BOOMERANG']+\
-    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK','1K_BLUE','1K_ORANGE','1K_PINK','3K_GREENPIN_SCORE','3K_ORANGE']+\
-    ['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
-    ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']+['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
+    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK','1K_BLUE','1K_ORANGE','1K_PINK','3K_GREENPIN_SCORE','3K_ORANGE']
+# Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
+FX_POTIONS=['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
+    ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']
+FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
-CLOUD_SCALE=0.35
+CLOUD_SCALE=0.3
 def scale(rgba,w,h,f):
     """Area-average resample (alpha-weighted colour) to round(w*f) x round(h*f).
     The weights of each output column and row are computed once (same values, same order of the sums, so the
@@ -116,20 +118,30 @@ def extract(apk,out):
             f=frames[name]
             rgba=decode_png_frame(z.read(base+'.png'),f) if base+'.png' in z.namelist() else decode_pvr_frame(z.read(base+'.pvr'),f)
             rgba,w,h=scale(rgba,f['frame']['w'],f['frame']['h'],SCALE);sprites.append((ident,w,h,rgba))
+        def load(name):
+            rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name);return rgba,w,h
         for name in PARTICLES:
-            rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else POTION_SCALE if name.startswith('AB_POTION') else BAT_SCALE if name.startswith('BAT_') else GEM_SCALE if name.startswith('AMETHYST') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=load(name)
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+        fx=[]
+        for group in (FX_POTIONS,FX_GEMS):
+            full=[(n,)+load(n) for n in group];f=FX_DESIGN
+            while True:   # the largest scale at which the whole pack fits 128 x 128
+                items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]
+                if pack_page(items,FX_SIZE,FX_SIZE) is not None:break
+                f-=0.05
+            fx.append((group,items,f))
+    write_fx(fx,out.with_name('UI_FX.BIN'))
     return write_ui(sprites,[i for i,_,_ in UI]+PARTICLES,out)
-def write_ui(sprites,names,out):
-    """sprites: (name, w, h, RGBA with alpha 0..128); names: the order of ui.h. Shared with the Rio's extractor."""
-    # Shelf packing, tallest first, 1-pixel gutter.
-    page=bytearray(PAGE*PAGE_H*4);place={};x=y=shelf=0
+def pack_page(sprites,page_h,page_w=PAGE):
+    """Shelf packing (tallest first, 1-pixel gutter) and a shared 256-colour palette. Returns None when it does not fit,
+    else (place, indices, clut words, used rows, colours)."""
+    page=bytearray(page_w*page_h*4);place={};x=y=shelf=0
     for ident,w,h,rgba in sorted(sprites,key=lambda s:-s[2]):
-        if x+w>PAGE:x=0;y+=shelf+1;shelf=0
-        if y+h>PAGE_H:raise ValueError('UI sprites do not fit the 128 x 1024 page')
-        for r in range(h):page[((y+r)*PAGE+x)*4:((y+r)*PAGE+x+w)*4]=rgba[r*w*4:(r+1)*w*4]
+        if x+w>page_w:x=0;y+=shelf+1;shelf=0
+        if y+h>page_h or w>page_w:return None
+        for r in range(h):page[((y+r)*page_w+x)*4:((y+r)*page_w+x+w)*4]=rgba[r*w*4:(r+1)*w*4]
         place[ident]=(x,y,w,h);x+=w+1;shelf=max(shelf,h)
-    # 255 colours + transparent (index 0); colours quantised to 5 bits first to keep the table small.
     colours={}
     for i in range(0,len(page),4):
         if page[i+3]>=4:
@@ -143,10 +155,25 @@ def write_ui(sprites,names,out):
     clut=[0]*256
     for i,(r,g,b,a) in enumerate(palette):
         clut[clut_slot(i)]=0 if a==0 else min(255,r*4+2)|(min(255,g*4+2)<<8)|(min(255,b*4+2)<<16)|(min(128,a*4)<<24)
+    return place,idx,clut,y+shelf,len(colours)
+def write_fx(fx,out):
+    """UI_FX.BIN: "PBFX", version 1, packs, sprites, then per pack (first id, count, zoom*256 to draw at the design size, 0),
+    (x,y,w,h) u16 per sprite, padding to 64, and per pack a CT32 palette plus 128 x 128 indices. Ids start after the core ones."""
+    first=len(UI)+len(PARTICLES);head=struct.pack('<4s3I',b'PBFX',1,len(fx),sum(len(g) for g,_,_ in fx));body=b'';rects=b''
+    for group,items,f in fx:
+        place,idx,clut,rows,_=pack_page(items,FX_SIZE,FX_SIZE)
+        head+=struct.pack('<4H',first,len(group),round(FX_DESIGN/f*256),0);first+=len(group)
+        rects+=b''.join(struct.pack('<4H',*place[n]) for n in group);body+=struct.pack('<256I',*clut)+idx
+    head+=rects;head+=bytes((-len(head))%64);Path(out).write_bytes(head+body)
+def write_ui(sprites,names,out):
+    """sprites: (name, w, h, RGBA with alpha 0..128); names: the order of ui.h. Shared with the Rio's extractor."""
+    r=pack_page(sprites,PAGE_H)
+    if r is None:raise ValueError('UI sprites do not fit the 128 x %d page'%PAGE_H)
+    place,idx,clut,y,ncol=r;shelf=0
     head=struct.pack('<4s4I',b'PBUI',2,len(names),PAGE,PAGE_H)+b''.join(struct.pack('<4H',*place[i]) for i in names)
     head+=bytes((-len(head))%64)
     Path(out).write_bytes(head+struct.pack('<256I',*clut)+idx)
-    return {'sprites':len(names),'colours':len(colours),'used_rows':y+shelf}
+    return {'sprites':len(names),'colours':ncol,'used_rows':y}
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('apk',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
     print(extract(a.apk,a.output))

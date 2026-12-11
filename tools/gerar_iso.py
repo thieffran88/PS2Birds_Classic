@@ -60,7 +60,7 @@ def generate(apk_path,out_dir,ffmpeg=None,log=print,dev=False,progress=None):
             etapa(i);t0=time.time();fn(*args);log(f'    ok ({time.time()-t0:.0f} s)')
         parte(3,extract_ui.extract,apk_path,assets/'UI.BIN');parte(4,extract_font.extract,apk_path,assets/'FONT.BIN');parte(5,extract_menu.extract,apk_path,assets/'MENU.BIN')
         parte(6,extract_themes.extract,apk_path,assets/'THEMES.BIN');parte(7,extract_cutscene.extract,apk_path,assets/'CUTSCENE.BIN')
-        for name in ['SOUNDS.BIN','MUSIC.BIN','UI.BIN','FONT.BIN','MENU.BIN','THEMES.BIN','CUTSCENE.BIN']:
+        for name in ['SOUNDS.BIN','MUSIC.BIN','UI.BIN','UI_FX.BIN','FONT.BIN','MENU.BIN','THEMES.BIN','CUTSCENE.BIN']:
             if Path(assets/name).resolve()!=Path(out_dir/name).resolve():shutil.copyfile(assets/name,out_dir/name)
 
 def main():
@@ -101,7 +101,7 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix='ps2birds-data-') as data:
             data=Path(data);generate(a.apk,data,a.ffmpeg,progress=prog,log=prog.write)
-            files=[data/'SPRITES.BIN',data/'SOUNDS.BIN',data/'MUSIC.BIN',data/'UI.BIN',data/'FONT.BIN',data/'MENU.BIN',data/'THEMES.BIN',data/'CUTSCENE.BIN',data/'CAMPAIGN.BIN']
+            files=[data/'SPRITES.BIN',data/'SOUNDS.BIN',data/'MUSIC.BIN',data/'UI.BIN',data/'UI_FX.BIN',data/'FONT.BIN',data/'MENU.BIN',data/'THEMES.BIN',data/'CUTSCENE.BIN',data/'CAMPAIGN.BIN']
             import make_iso
             prog.step(8);a.saida.parent.mkdir(parents=True,exist_ok=True)
             make_iso.write_with_pycdlib(Path(elf).read_bytes(),a.saida.resolve(),files,disc_id)

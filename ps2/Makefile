@@ -18,7 +18,7 @@ EE_LIBS = -lgskit -ldmakit -lpad -lmc -lpatches -lm
 .PHONY: all clean test iso
 # The ELF holds no original data. The data files are made from the APK (tools/gerar_iso.py);
 # a developer checkout regenerates ps2/assets with that tool and packs them here.
-DATA = build/SPRITES.BIN build/SOUNDS.BIN build/MUSIC.BIN build/UI.BIN build/FONT.BIN build/MENU.BIN build/THEMES.BIN build/CAMPAIGN.BIN
+DATA = build/SPRITES.BIN build/SOUNDS.BIN build/MUSIC.BIN build/UI.BIN build/UI_FX.BIN build/FONT.BIN build/MENU.BIN build/THEMES.BIN build/CAMPAIGN.BIN
 all: $(EE_BIN) $(DATA)
 
 build/%.o: src/%.c src/game.h src/level_config.h src/campaign_types.h
@@ -83,6 +83,10 @@ build/FONT.BIN: assets/FONT.BIN
 	cp $< $@
 
 build/UI.BIN: assets/UI.BIN
+	@mkdir -p build
+	cp $< $@
+
+build/UI_FX.BIN: assets/UI_FX.BIN
 	@mkdir -p build
 	cp $< $@
 
@@ -224,5 +228,5 @@ joint-test: $(HOST_BOX2D_OBJS)
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/joint_test.cpp build/host/game_joint.o $(HOST_BOX2D_OBJS) -lm -o build/joint_test
 	./build/joint_test
 
-assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/MUSIC.BIN assets/UI.BIN assets/FONT.BIN assets/MENU.BIN assets/THEMES.BIN assets/manifest.json assets/sprites.rgba assets/save.icn:
+assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/MUSIC.BIN assets/UI.BIN assets/UI_FX.BIN assets/FONT.BIN assets/MENU.BIN assets/THEMES.BIN assets/manifest.json assets/sprites.rgba assets/save.icn:
 	@echo "Dados ausentes: gere-os a partir do APK com  python3 ../tools/gerar_iso.py CAMINHO/DO/APK --dev"; exit 1
