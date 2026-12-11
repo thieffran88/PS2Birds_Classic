@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.1"
+#define GAME_VERSION "1.8.2"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -675,7 +675,9 @@ static void render(const Game *g, int connected, int paused,int menu)
         if(pp->kind!=POPUP_PIECE && ui_ready()){
             static const int ten_k[11]={0,1,2,3,4,4,5,0,0,0,3};
             int id=pp->kind==POPUP_PIG?UI_SCORE_5K:UI_SCORE_10K+(pp->material>=0 && pp->material<11?ten_k[pp->material]:0);
-            ui_draw(gs,id,pp->x,pp->y,sc*0.9f,0x80808080);continue;
+            if(pp->kind!=POPUP_PIG && pp->material==BIRD_PUFFER_TYPE)id=UI_SCORE_10K_ORANGE;   /* blocks.lua: the globe bird's score sprite is 10K_ORANGE */
+            else if(pp->kind!=POPUP_PIG && pp->material==BIRD_PINK_TYPE)id=UI_SCORE_10K_PINK;
+            ui_draw(gs,id,pp->x,pp->y,sc*0.9f*(0.75f/0.45f),0x80808080);continue;   /* stored at 0.45 instead of 0.75 (extract_ui.SCORE_SCALE) */
         }
         char num[16];snprintf(num,sizeof(num),"%d",pp->score);
         font_draw(gs,FONT_SCORE,pp->x,pp->y-font_line(FONT_SCORE,1.8f*sc)/2,1.8f*sc,FONT_CENTER,pp->kind==POPUP_PIG?0x80208030u:pp->kind==POPUP_BIRD?0x80303080u:0x80808080u,num);

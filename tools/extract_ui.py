@@ -14,7 +14,7 @@ import argparse,json,struct,zipfile
 from pathlib import Path
 from game_profiles import decode_payload
 from extract_sprites import decode_png_frame
-SCALE=0.4;PAGE=128;PAGE_H=1024;PARTICLE_SCALE=0.75
+SCALE=0.4;PAGE=128;PAGE_H=1024;PARTICLE_SCALE=0.75;SCORE_SCALE=0.45   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
 # Order = identifiers in ps2/src/ui.h.
 UI=[('STAR_1','MENU_GRADIENTS_1','BIG_STAR_1'),('STAR_2','MENU_GRADIENTS_1','BIG_STAR_2'),('STAR_3','MENU_GRADIENTS_1','BIG_STAR_3'),
     ('NEW_HIGHSCORE','MENU_ELEMENTS_1_1','NEW_HIGHSCORE_BADGE'),('MENU','BUTTONS_SHEET_1_1','BUTTON_MENU'),
@@ -26,7 +26,7 @@ FEATHERS=['RED','BLUE','YELLOW','BLACK','GREEN','BIGBROTHER','BOOMERANG']
 PARTICLES=[f'WOOD_PARTICLE_{i}' for i in (1,2,3)]+[f'LIGHT_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'ROCK_PARTICLE_{i}' for i in (1,2,3)]+\
     [f'{c}_FEATHER_{i}' for c in FEATHERS for i in (1,2,3)]+[f'SMOKE_BUFF_{i}' for i in (1,2,3)]+\
     ['5K_GREEN','10K_RED','10K_BLUE','10K_YELLOW','10K_BLACK','10K_WHITE','10K_BOOMERANG']+\
-    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]
+    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK']
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.35
 def scale(rgba,w,h,f):
@@ -116,7 +116,7 @@ def extract(apk,out):
             rgba,w,h=scale(rgba,f['frame']['w'],f['frame']['h'],SCALE);sprites.append((ident,w,h,rgba))
         for name in PARTICLES:
             rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
     return write_ui(sprites,[i for i,_,_ in UI]+PARTICLES,out)
 def write_ui(sprites,names,out):
     """sprites: (name, w, h, RGBA with alpha 0..128); names: the order of ui.h. Shared with the Rio's extractor."""
