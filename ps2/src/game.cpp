@@ -194,6 +194,9 @@ static unsigned family_hit_event(int fam){
     if(fam==1)return GAME_EVENT_HIT_BONE;
     return 0;
 }
+/* Egg Defender checkpoint (EggDefender.lua createCheckPoint / restartFromCheckPoint): when a wave after the first arrives the wave number and the
+   counters are stored; restarting from it reloads the stage without the earlier waves. */
+static int cp_level=-1,cp_wave,cp_pigs,cp_birds,cp_score,cp_blocks,s_start_wave,s_restoring;
 struct Physics;
 /* One Egg Defender wave's vehicle and its translated controller (egg_vehicles.cpp). */
 struct EggVehicle {
@@ -230,7 +233,7 @@ struct Physics: b2ContactListener {
     float bomb_fuse,blast_life,blast_radius;
     float chain_delay[MAX_LEVEL_OBJECTS];
     b2Vec2 blast_position;
-    b2Contact *damage_contacts[MAX_LEVEL_OBJECTS*2];b2Vec2 damage_va[MAX_LEVEL_OBJECTS*2],damage_vb[MAX_LEVEL_OBJECTS*2];int damage_contact_count;unsigned hit_events;int cannon_flag;b2Vec2 cannon_at;
+    b2Contact *damage_contacts[MAX_LEVEL_OBJECTS*2];b2Vec2 damage_va[MAX_LEVEL_OBJECTS*2],damage_vb[MAX_LEVEL_OBJECTS*2];int damage_contact_count;unsigned hit_events;int cp_new;int cannon_flag;b2Vec2 cannon_at;
     /* Static scenery the launched bird overlapped at spawn; ignored until they separate. */
     b2Body *spawn_ignore[8];int spawn_ignore_count;
     b2Body *floor_body;
@@ -256,9 +259,9 @@ struct Physics: b2ContactListener {
     EggVehicle vehicles[16];
     Physics(const CampaignLevel *l):world(b2Vec2(0,l->gravity)),level(l),bird(NULL),age(0),quiet_time(0),has_launched(false),special_used(false),bird_collided(false),boomerang_active(false),boomerang_x_force(0),boomerang_y_force(0),boomerang_spin(0),puffer_state(0),puffer_timer(0),puffer_auto(-1),puffer_direction(0),puffer_seed(12345u),pink_timer(-1),bird_bubble(0),pink_hover(false),bird_type(BIRD_RED_TYPE) {
         forced_type=-1;rocket_timer=-1;blu_timer=-1;blu_clock=0;blu_dir=0;blu_fx=0;blu_dir_set=false;egg=NULL;egg_collided=false;bomb_requested=detonated=false;bomb_fuse=-1;blast_life=0;blast_radius=0;blast_position.SetZero();
-        damage_contact_count=0;hit_events=0;
+        damage_contact_count=0;hit_events=0;cp_new=0;
         spawn_ignore_count=0;split[0]=split[1]=NULL;split_collided[0]=split_collided[1]=false;
-        memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(piece_damage,0,sizeof(piece_damage));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
+        memset(chain_delay,0,sizeof(chain_delay));memset(bird_hit,0,sizeof(bird_hit));bird_pre_velocity.SetZero();memset(disturbed,0,sizeof(disturbed));memset(bodies,0,sizeof(bodies)); memset(impact,0,sizeof(impact));memset(piece_damage,0,sizeof(piece_damage));memset(force_of,0,sizeof(force_of));memset(thrust,0,sizeof(thrust));memset(thrust_clock,0,sizeof(thrust_clock));memset(thrust_off,0,sizeof(thrust_off));memset(bubble_timer,0,sizeof(bubble_timer));memset(vial_wait,0,sizeof(vial_wait));memset(gun_timer,0,sizeof(gun_timer));memset(gun_bubble_grow,0,sizeof(gun_bubble_grow));memset(gun_bubble_life,0,sizeof(gun_bubble_life));memset(is_gun,0,sizeof(is_gun));gun_seed=12345u;memset(vial_pop,0,sizeof(vial_pop));memset(vial_kind,0,sizeof(vial_kind));memset(vial_shield,0,sizeof(vial_shield));memset(bubble_float,0,sizeof(bubble_float));shock_time=-1;shock_center.SetZero();extra_count=0;pending_birds=0;pending_pigs=0;quake_time=0;homing_on=false;homing_used=false;quake_used=false;trapped_by=-1;current_wave=s_start_wave>1?s_start_wave-1:1;last_wave=1;egg_mode=false;potion_armed=false;potion_used=false;shock_bonus=false;shock_used=false;potion_scale=1;memset(extra_types,0,sizeof(extra_types));memset(shock_hit,0,sizeof(shock_hit));memset(electrocute,0,sizeof(electrocute));
         world.SetContactListener(this);destruction.owner=this;world.SetDestructionListener(&destruction);
         /* The Ground object of the stage data spans the whole level; stages place pieces up to
            x=825, so the floor is FLOOR_HALF_WIDTH wide on each side of the origin. */
@@ -275,6 +278,7 @@ struct Physics: b2ContactListener {
             if(o.spawn_of && (o.flags&OBJECT_GUN_BUBBLE))is_gun[o.spawn_of-1]=true;
             if(o.spawn_of)continue; /* released later by release_spawns() */
             if(OBJECT_WAVE(o.flags))egg_mode=true;
+            if(s_start_wave>1 && (int)OBJECT_WAVE(o.flags)>=1 && (int)OBJECT_WAVE(o.flags)<s_start_wave)continue;   /* restarting from a checkpoint: those waves are over */
             if(OBJECT_WAVE(o.flags)>1){if((int)OBJECT_WAVE(o.flags)>last_wave)last_wave=OBJECT_WAVE(o.flags);continue;} /* Egg Defender: arrives with its wave */
             create_body(i,o.x,o.y,o.angle);
         }
@@ -303,6 +307,7 @@ struct Physics: b2ContactListener {
             if(fresh)create_joint(j);
         }
         vehicle_start(current_wave);
+        if(current_wave>=2)cp_new=1;
     }
     /* ---- Egg Defender (phase 2): vehicles, pigs and the egg ---- */
     int piece(int wave,const char *name)const{
@@ -341,7 +346,7 @@ struct Physics: b2ContactListener {
         }
         if(egg_i>=0)for(b2Fixture *f=bodies[egg_i]->GetFixtureList();f;f=f->GetNext()){b2Filter fl=f->GetFilterData();fl.categoryBits=EGG_CATEGORY;f->SetFilterData(fl);}
         for(int i=0;i<level->count;i++)if(bodies[i] && OBJECT_WAVE(level->objects[i].flags))vehicle_filter(i);
-        vehicle_start(1);
+        if(s_start_wave<=1)vehicle_start(1);
     }
     /* collider_types.egg: the egg does not stop the vehicles (they drive up to it to take it). */
     void vehicle_filter(int i){for(b2Fixture *f=bodies[i]->GetFixtureList();f;f=f->GetNext()){b2Filter fl=f->GetFilterData();fl.maskBits&=(uint16)~EGG_CATEGORY;f->SetFilterData(fl);}}
@@ -730,6 +735,7 @@ const char *game_level_script(int index){return index>=0 && index<(int)CAMPAIGN_
 int game_load_level(Game *g,int index) {
     if(index<0 || index>=(int)CAMPAIGN_COUNT || index>=g->unlocked)return 0;
     int unlocked=g->unlocked,shop_mask=g->shop_mask,shop_bird=g->shop_bird,best[MAX_CAMPAIGN_LEVELS];memcpy(best,g->highscores,sizeof(best));
+    if(!s_restoring)cp_level=-1;
     game_destroy(g);memset(g,0,sizeof(*g));g->level=index;g->unlocked=unlocked;g->shop_mask=shop_mask;g->shop_bird=shop_bird;memcpy(g->highscores,best,sizeof(best));
     if(!campaign_objects(index))return 0;
     const CampaignLevel *l=&campaign_levels[index];g->physics=new Physics(l);
@@ -749,6 +755,16 @@ int game_load_level(Game *g,int index) {
     return 1;
 }
 void game_reset(Game *g){game_load_level(g,g->level);}
+int game_checkpoint_available(const Game *g){return cp_level==g->level && cp_wave>=2;}
+int game_restart_checkpoint(Game *g){
+    if(!game_checkpoint_available(g))return 0;
+    const int level=g->level,wave=cp_wave,pigs=cp_pigs,birds=cp_birds,score=cp_score,blocks=cp_blocks;
+    s_start_wave=wave;s_restoring=1;int ok=game_load_level(g,level);s_start_wave=0;s_restoring=0;
+    if(!ok)return 0;
+    cp_level=level;cp_wave=wave;cp_pigs=pigs;cp_birds=birds;cp_score=score;cp_blocks=blocks;
+    g->pig_alive=pigs;g->birds=birds;g->score=score;g->block_alive=blocks;
+    return 1;
+}
 int game_next_level(Game *g){return g->state==WON?game_load_level(g,g->level+1):0;}
 void game_aim(Game *g,float a,float p) {
     if(g->state!=AIMING)return;
@@ -1347,7 +1363,8 @@ static void tick(Game *g) {
         }
         if(p->red_fly){if(p->bird_collided)p->red_fly=false;else p->bird->ApplyForceToCenter(b2Vec2(0,-p->level->gravity*p->bird->GetMass()),true);}
     }
-    p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;if(p->cannon_flag){p->cannon_flag=0;g->cannon_seq++;g->cannon_x=g->view_x+p->cannon_at.x*g->view_scale;g->cannon_y=g->view_y+p->cannon_at.y*g->view_scale;}
+    p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;if(p->cp_new){p->cp_new=0;cp_level=g->level;cp_wave=p->current_wave;cp_pigs=g->pig_alive;cp_birds=g->birds;cp_score=g->score;cp_blocks=g->block_alive;g->cp_seq++;}
+    if(p->cannon_flag){p->cannon_flag=0;g->cannon_seq++;g->cannon_x=g->view_x+p->cannon_at.x*g->view_scale;g->cannon_y=g->view_y+p->cannon_at.y*g->view_scale;}
     /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
        jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
     if(g->state==AIMING){

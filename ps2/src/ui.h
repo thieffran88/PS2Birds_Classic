@@ -23,10 +23,12 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_AMETHYST=122,   /* AMETHYST_PARTICLE_1-4 */
       UI_BAT=126,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
       UI_ELECTRIC=129,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_TOTAL=135};
+      UI_FLAG=135,UI_FLAG_EFFECT=136,   /* CHECKPOINT_FLAG, CHECKPOINT_FLAG_EFFECT */
+      UI_TOTAL=137};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */
+#define UI_FX_FLAG 3      /* checkpoint notice */
 #define UI_FX_GEMS 1      /* AMBER, AMETHYST, BAT */
 void ui_set_data_path(const char *path);
 int ui_init(GSGLOBAL *gs);   /* 0 without UI.BIN or VRAM: the screens fall back to text */

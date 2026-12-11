@@ -269,7 +269,7 @@ typedef struct {
     float x,y,vx,vy,angle,power,flight_time,cooldown,accumulator;
     int birds,score,pig_alive,block_alive,monkey_goals;   /* monkey_goals: how many of the goals are monkeys (Rio: they make idle sounds) */
     unsigned int events;
-    int homing_seq,cannon_seq;float cannon_x,cannon_y;   /* the last cannon shot: counter and screen position of the muzzle */int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
+    int homing_seq,cannon_seq,cp_seq;float cannon_x,cannon_y;   /* the last cannon shot: counter and screen position of the muzzle */int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
     float explosion_x,explosion_y; /* screen position of the last GAME_EVENT_EXPLOSION */
     int level,unlocked,highscores[MAX_CAMPAIGN_LEVELS];
     float view_x,view_y,view_scale,pixels,ground_y,gravity,sling_x,sling_y;
@@ -295,6 +295,8 @@ int game_special(Game *game);
 int game_special_available(const Game *game);
 void game_force_bird_type(Game *game,int type);   /* host tests: the bird on the slingshot becomes that type (Rio birds) */
 int game_queue_type(const Game *game,int offset);
+int game_checkpoint_available(const Game *game);   /* Egg Defender: a checkpoint of a later wave is stored for this stage */
+int game_restart_checkpoint(Game *game);          /* reload the stage at that wave; 0 when there is none */
 /* 1 while the flying bird is trapped inside a pig vehicle's sucker. */
 int game_bird_trapped(const Game *game);
 /* Power-up of the current stage (POWERUP_*), and whether it can still be used (Bird Quake: once). */

@@ -40,6 +40,7 @@ FX_POTIONS+=[f'BP_BUBBLE_PARTICLE_{i}' for i in (1,2,3,4,5)]   # the bubble gun'
 
 FX_POTIONS+=['CANNON_PARTICLE_1','CANNON_PARTICLE_2','CANNON_PARTICLE_3']   # cannonShotExplosion (Egg Defender cannons); those levels always load this pack
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
+FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
 FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.3
@@ -134,7 +135,7 @@ def extract(apk,out):
             rgba,w,h=load(name)
             rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE')) else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
-        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC):
+        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
                 items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]

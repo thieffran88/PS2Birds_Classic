@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.7"
+#define GAME_VERSION "1.9.8"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -723,6 +723,17 @@ static void render(const Game *g, int connected, int paused,int menu)
             }
         }
         #undef SPAWN
+        {   /* EggDefenderScoreHud.lua: CHECKPOINT_FLAG with CHECKPOINT_FLAG_EFFECT when a checkpoint is created (a wave after the first arrives) */
+            static int last_cp;static float cp_t;
+            if(g->cp_seq<last_cp)last_cp=g->cp_seq;
+            if(cp_t>0){
+                if(!paused)cp_t-=1.0f/60;
+                float t=3.0f-cp_t,e=t<0.5f?t/0.5f:1.0f,bounce=e<1?1.0f+0.25f*sinf(e*3.14159f):1.0f;unsigned a=(unsigned)(0x80*(cp_t<0.8f?cp_t/0.8f:1));
+                ui_draw_rotated(gs,UI_FLAG_EFFECT,320,96,0.75f*(0.6f+0.5f*e),t*0.8f,0x00808080u|(a<<24));
+                ui_draw(gs,UI_FLAG,320,96,0.55f*bounce,0x00808080u|(a<<24));
+                if(cp_t<=0)ui_fx_for_level(g);
+            }
+        }
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
             if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
@@ -847,7 +858,10 @@ static void render(const Game *g, int connected, int paused,int menu)
             rect(150,150,340,250,dark);
             text(178,160,2,gold,"NÍVEL NÃO CONCLUÍDO!");
             ui_draw(gs,UI_FAILED_PIG,320,250,1.0f,0x80808080);
-            {static const int id[2]={UI_MENU,UI_RESTART};static const char *const label[2]={"MENU","REINICIAR"};
+            if(game_checkpoint_available(g)){   /* RESTART_CHECKPOINT (EggDefenderLevelEnd.lua): back to the wave of the last checkpoint */
+                static const int id[3]={UI_MENU,UI_RESTART,UI_RESUME};static const char *const label[3]={"MENU","REINICIAR","CHECKPOINT"};
+                static const float x[3]={230,320,410};end_buttons(id,label,3,x,322);
+            }else{static const int id[2]={UI_MENU,UI_RESTART};static const char *const label[2]={"MENU","REINICIAR"};
              static const float x[2]={270,370};end_buttons(id,label,2,x,322);}
             hint(320,378,1,1,cream,"{PADLR} ESCOLHER   {X} CONFIRMAR");
         } else if(!paused && g->state==WON){
@@ -1266,7 +1280,7 @@ int main(int argc,char **argv)
         }
         if((g.state==WON && won_wait<=0) || g.state==LOST){
             /* The win/lose pop-up works like the menus: the d-pad chooses, X confirms (O: menu). */
-            int n=g.state==WON?3:2;
+            int n=g.state==WON?3:game_checkpoint_available(&g)?3:2;
             if(pressed & (PAD_LEFT|PAD_UP)){end_choice=(end_choice+n-1)%n;audio_play(SFX_MENU_MOVE);}
             if(pressed & (PAD_RIGHT|PAD_DOWN)){end_choice=(end_choice+1)%n;audio_play(SFX_MENU_MOVE);}
             int choose=(pressed & PAD_CROSS)?end_choice:(pressed & PAD_CIRCLE)?0:-1;
@@ -1274,6 +1288,7 @@ int main(int argc,char **argv)
                 if(g.state==WON && world_pending){world_complete(world_pending-1,g.highscores);world_pending=0;}
                 if(choose==0){menu=1;paused=0;menu_open(&menu_state,g.level);audio_play(SFX_MENU_BACK);}
                 else if(choose==1){game_reset(&g);paused=0;audio_play(SFX_START);}
+                else if(g.state==LOST){if(game_restart_checkpoint(&g)){paused=0;audio_play(SFX_START);ui_fx_for_level(&g);}}
                 else{if(!game_next_level(&g)){menu=1;menu_open(&menu_state,g.level);audio_play(SFX_MENU_BACK);}else{audio_play(SFX_START);intro_pending=g.level+1;}paused=0;}
                 old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
             }
