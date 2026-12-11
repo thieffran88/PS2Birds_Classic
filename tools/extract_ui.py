@@ -27,6 +27,7 @@ PARTICLES=[f'WOOD_PARTICLE_{i}' for i in (1,2,3)]+[f'LIGHT_PARTICLE_{i}' for i i
     [f'{c}_FEATHER_{i}' for c in FEATHERS for i in (1,2,3)]+[f'SMOKE_BUFF_{i}' for i in (1,2,3)]+\
     ['5K_GREEN','10K_RED','10K_BLUE','10K_YELLOW','10K_BLACK','10K_WHITE','10K_BOOMERANG']+\
     [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK','1K_BLUE','1K_ORANGE','1K_PINK','3K_GREENPIN_SCORE','3K_ORANGE']
+PARTICLES+=[f'BLACK_ELECTRO_TOP_{i}' for i in (1,2,3,4,5)]   # showFlame of the Short Fuse bird (BlackBirdAbility.lua / blocks.lua electricity), stored at 0.5
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
 FX_POTIONS=['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
     ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']
@@ -122,7 +123,7 @@ def extract(apk,out):
             rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name);return rgba,w,h
         for name in PARTICLES:
             rgba,w,h=load(name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
         for group in (FX_POTIONS,FX_GEMS):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
