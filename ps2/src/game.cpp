@@ -1462,7 +1462,7 @@ static void tick(Game *g) {
                 if(f && f->blast_radius>0)radial_blast(g,where,f->blast_radius,f->blast_force,f->damage_radius,f->damage);
                 else radial_blast(g,where,TNT_BLAST_RADIUS,TNT_BLAST_FORCE,TNT_DAMAGE_RADIUS,TNT_BLAST_DAMAGE);}
             if(o.flags&(OBJECT_GUN_BUBBLE|OBJECT_CANNON_BALL)){}
-            else if(o.kind==4 && p->is_goal(i)){g->pig_alive--;{int pts=o.score>=0?(int)o.score:5000;g->score+=pts;popup_at(g,where,pts,POPUP_PIG,4);}g->events|=GAME_EVENT_PIG|(sound_family(o.definition)==4?GAME_EVENT_MONKEY:0);}else {g->block_alive--;int earned=o.score>=0?(int)o.score:o.kind==OBJECT_KIND_FRAGILE?FRAGILE_DESTROYED_SCORE:o.kind==OBJECT_KIND_FRAGILE_GROUND?0:500;   /* getScoreToAddForBreaking: the piece's destroyedScoreInc, else 500 */if(g->shop_mask&SHOP_DOUBLE)earned*=2;g->score+=earned;popup_at(g,where,earned,POPUP_PIECE,score_icon(o.definition));{const unsigned fe=family_destroyed_event(sound_family(o.definition));g->events|=fe?fe:(unsigned)(o.kind==1?GAME_EVENT_WOOD:o.kind==2?GAME_EVENT_GLASS:o.kind==5?GAME_EVENT_STONE:GAME_EVENT_EXTRA);}}
+            else if(o.kind==4 && p->is_goal(i)){g->pig_alive--;{int pts=o.score>=0?(int)o.score:5000;g->score+=pts;popup_at(g,where,pts,POPUP_PIG,4);}g->events|=GAME_EVENT_PIG|(sound_family(o.definition)==4?GAME_EVENT_MONKEY:0);}else {g->block_alive--;if(p->force_of[i] && p->force_of[i]->vial){g->vial_seq++;g->vial_type=p->force_of[i]->vial;g->vial_x=g->view_x+where.x*g->view_scale;g->vial_y=g->view_y+where.y*g->view_scale;}int earned=o.score>=0?(int)o.score:o.kind==OBJECT_KIND_FRAGILE?FRAGILE_DESTROYED_SCORE:o.kind==OBJECT_KIND_FRAGILE_GROUND?0:500;   /* getScoreToAddForBreaking: the piece's destroyedScoreInc, else 500 */if(g->shop_mask&SHOP_DOUBLE)earned*=2;g->score+=earned;popup_at(g,where,earned,POPUP_PIECE,score_icon(o.definition));{const unsigned fe=family_destroyed_event(sound_family(o.definition));g->events|=fe?fe:(unsigned)(o.kind==1?GAME_EVENT_WOOD:o.kind==2?GAME_EVENT_GLASS:o.kind==5?GAME_EVENT_STONE:GAME_EVENT_EXTRA);}}
         }
     }
     g->pig_alive+=p->pending_pigs;p->pending_pigs=0;
@@ -1571,7 +1571,7 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     const Physics *p=static_cast<const Physics*>(g->physics);
     if(index<0 || index>=p->level->count || !out)return 0;
     const CampaignObject &o=p->level->objects[index];
-    b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);
+    b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);out->vial=p->vial_kind[index];
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;

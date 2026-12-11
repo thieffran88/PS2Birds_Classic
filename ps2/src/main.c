@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.3"
+#define GAME_VERSION "1.8.4"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -659,13 +659,34 @@ static void render(const Game *g, int connected, int paused,int menu)
         for(int i=game_projectile_count(g);i<16;i++)prev_hit[i]=0;
         /* explosionBuff: clouds EXPLOSION_CLOUD_1-6 spread from the blast, growing as they fade. */
         if((g->events&GAME_EVENT_EXPLOSION) && g->explosion_x>-200 && g->explosion_x<840 && g->explosion_y>-200 && g->explosion_y<650)for(int i=0;i<8;i++)SPAWN(UI_CLOUD+rand()%6,g->explosion_x,g->explosion_y,70,2.2f,0.8f);
+        /* VialEffects.lua: a broken vial scatters AB_POTION_BROKEN1/2 glass (vialGlassBuff) and a coloured smoke puff (vial*SmokeBuff); the pigs it marked
+           keep puffing that smoke (orange: vialOrangeSmokeBuff, pink: vialBlackSmokeBuff) with a top buff (EXPA / SKULL-like ring) until they pop. */
+        {
+            static int last_vial;static float aura;
+            if(g->vial_seq!=last_vial){
+                last_vial=g->vial_seq;
+                const int smoke=g->vial_type==VIAL_ORANGE?UI_POTION_ORANGE:g->vial_type==VIAL_PINK?UI_POTION_BLACK:UI_POTION_BLUE;
+                for(int i=0;i<10;i++)SPAWN(UI_POTION_BROKEN+rand()%2,g->vial_x,g->vial_y,200,0.9f,0.9f);
+                for(int i=0;i<6;i++)SPAWN(smoke+rand()%4,g->vial_x,g->vial_y,30,1.2f,1.6f);
+            }
+            aura+=1.0f/60;
+            if(aura>=0.25f && !paused && !menu){
+                aura=0;
+                for(int i=0;i<game_object_count(g);i++){
+                    GameObject o;if(!game_get_object(g,i,&o) || !o.alive || !o.vial)continue;
+                    const int smoke=o.vial==VIAL_ORANGE?UI_POTION_ORANGE:UI_POTION_BLACK;
+                    SPAWN(smoke+rand()%4,o.x,o.y,20,1.0f,1.6f);
+                    SPAWN(UI_POTION_EXPA+rand()%3,o.x,o.y-o.height*0.5f,12,0.8f,1.2f);
+                }
+            }
+        }
         #undef SPAWN
         const float dt=1.0f/60;
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;part[i].vy+=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
+            if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_POTION_BLACK?-8.0f:300.0f)*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite>=UI_POTION_BROKEN?3.75f:1.0f)*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left

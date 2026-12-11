@@ -269,6 +269,7 @@ typedef struct {
     float x,y,vx,vy,angle,power,flight_time,cooldown,accumulator;
     int birds,score,pig_alive,block_alive,monkey_goals;   /* monkey_goals: how many of the goals are monkeys (Rio: they make idle sounds) */
     unsigned int events;
+    int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
     float explosion_x,explosion_y; /* screen position of the last GAME_EVENT_EXPLOSION */
     int level,unlocked,highscores[MAX_CAMPAIGN_LEVELS];
     float view_x,view_y,view_scale,pixels,ground_y,gravity,sling_x,sling_y;
@@ -280,7 +281,7 @@ typedef struct {
     void *physics;
 } Game;
 /* anim (Rio monkeys): 0 standing, 1 getting up (speed 3 to 5), 2 slipping (5 to 20), 3 slipping fatally (20 and more); other speeds per definition. */
-typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; int anim; } GameObject;
+typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; int anim; int vial; } GameObject;   /* vial: a pig marked by a broken vial (VIAL_*), 0 none */
 /* Initialize once before reset; destroy releases the Box2D world. */
 void game_init(Game *game);
 void game_destroy(Game *game);
