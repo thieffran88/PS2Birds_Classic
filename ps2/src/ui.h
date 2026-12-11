@@ -13,7 +13,8 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_SCORE_10K_ORANGE=64,UI_SCORE_10K_PINK=65,   /* 10K_ORANGE (the globe bird) and 10K_PINK, stored after the clouds */
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
       UI_POTION_BROKEN=71,UI_POTION_BLACK=73,UI_POTION_BLUE=77,UI_POTION_ORANGE=81,UI_POTION_EXPA=85,UI_POTION_MULTI=88,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
-      UI_COUNT=90};
+      UI_AMBER=90,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_COUNT=93};
 void ui_set_data_path(const char *path);
 int ui_init(GSGLOBAL *gs);   /* 0 without UI.BIN or VRAM: the screens fall back to text */
 int ui_ready(void);
