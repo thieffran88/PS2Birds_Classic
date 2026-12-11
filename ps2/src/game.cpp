@@ -1364,6 +1364,7 @@ static void tick(Game *g) {
         if(p->red_fly){if(p->bird_collided)p->red_fly=false;else p->bird->ApplyForceToCenter(b2Vec2(0,-p->level->gravity*p->bird->GetMass()),true);}
     }
     p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;if(p->cp_new){p->cp_new=0;cp_level=g->level;cp_wave=p->current_wave;cp_pigs=g->pig_alive;cp_birds=g->birds;cp_score=g->score;cp_blocks=g->block_alive;g->cp_seq++;}
+    g->quake_on=p->quake_time>0;
     if(p->cannon_flag){p->cannon_flag=0;g->cannon_seq++;g->cannon_x=g->view_x+p->cannon_at.x*g->view_scale;g->cannon_y=g->view_y+p->cannon_at.y*g->view_scale;}
     /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
        jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
@@ -1433,6 +1434,7 @@ static void tick(Game *g) {
     }
     if(p->egg && p->egg_collided){
         radial_blast(g,p->egg->GetPosition(),EGG_BLAST_RADIUS,EGG_BLAST_FORCE,EGG_DAMAGE_RADIUS,EGG_BLAST_DAMAGE);
+        {b2Vec2 e=p->egg->GetPosition();g->egg_seq++;g->egg_x=g->view_x+e.x*g->view_scale;g->egg_y=g->view_y+e.y*g->view_scale;}
         p->world.DestroyBody(p->egg);p->egg=NULL;p->egg_collided=false;g->flight_time=0;
     }
     for(int i=0;i<p->level->count;i++) {

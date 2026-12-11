@@ -21,7 +21,7 @@ void ui_set_data_path(const char *p){if(p){strncpy(path,p,sizeof(path)-1);path[s
     if(s)strcpy(s+1,"UI_FX.BIN");else strcpy(fx_path,"UI_FX.BIN");}}
 int ui_ready(void){return ready;}
 int ui_init(GSGLOBAL *gs){
-    /* UI.BIN: "PBUI", version 2, count, width 128, height 976, (x,y,w,h) u16 per sprite, padding to
+    /* UI.BIN: "PBUI", version 2, count, width 128, height 1024, (x,y,w,h) u16 per sprite, padding to
        64, 256 CT32 palette entries (CSM1 order), then the 8-bit indices. Same 128 KiB as the former
        CT16 page; the palette takes the 8 KiB VRAM block that was left. */
     int fd=open(path,O_RDONLY);if(fd<0)return 0;
@@ -30,7 +30,7 @@ int ui_init(GSGLOBAL *gs){
     long done=0;while(data && done<n){int r=(int)read(fd,data+done,(size_t)(n-done));if(r<=0)break;done+=r;}
     close(fd);
     unsigned w=data && done==n?rd32(data+12):0,h=data && done==n?rd32(data+16):0,head=(20+8*UI_COUNT+63)/64*64;
-    int ok=data && done==n && !memcmp(data,"PBUI",4) && rd32(data+4)==2 && rd32(data+8)==UI_COUNT && w==128 && h==976 && (unsigned long)n==head+1024+w*h;
+    int ok=data && done==n && !memcmp(data,"PBUI",4) && rd32(data+4)==2 && rd32(data+8)==UI_COUNT && w==128 && h==1024 && (unsigned long)n==head+1024+w*h;
     for(int i=0;ok && i<UI_COUNT;i++)for(int k=0;k<4;k++)rects[i][k]=(unsigned short)(data[20+8*i+2*k]|(data[21+8*i+2*k]<<8));
     if(ok){
         memcpy(clut,data+head,1024);
@@ -44,11 +44,10 @@ int ui_init(GSGLOBAL *gs){
            then the palette as a 16 x 16 CT32 image; each transfer finishes before the next. The page
            is one GS page wide so the rows of the transfer and of the texture use the same layout. */
         unsigned char *pixels=data+head+1024;FlushCache(0);
-        for(int band=0;band<7;band++){
+        for(int band=0;band<8;band++){
             gsKit_texture_send((u32*)(pixels+band*128*128),128,128,page.Vram+band*2*8192,GS_PSM_T8,2,GS_CLUT_TEXTURE);
             dmaKit_wait_fast();
         }
-        gsKit_texture_send((u32*)(pixels+7*128*128),128,80,page.Vram+7*2*8192,GS_PSM_T8,2,GS_CLUT_TEXTURE);dmaKit_wait_fast();
         gsKit_texture_send(clut,16,16,page.VramClut,GS_PSM_CT32,1,GS_CLUT_PALLETE);dmaKit_wait_fast();
         page.Clut=clut;
     }
