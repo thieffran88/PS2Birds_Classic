@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.6"
+#define GAME_VERSION "1.8.7"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -645,8 +645,9 @@ static void render(const Game *g, int connected, int paused,int menu)
             else if(pp->kind==POPUP_PIECE){
                 int base=m==2?UI_LIGHT:m==5?UI_ROCK:UI_WOOD,kinds=m==2?5:3;
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
-                else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}   /* amberBreak.lua */
-                for(int i=0;i<6;i++)SPAWN(base+rand()%kinds,pp->x,pp->y,160,0.9f,0.9f);
+                else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
+                else if(((pp->material>>16)&255)==3){for(int i=0;i<5;i++){SPAWN(UI_BAT,pp->x,pp->y,60,1.0f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vy=-60-rand()%60;part[_l].angle=0;part[_l].spin=0;}}base=-1;}      /* batBuff.lua: bats fly up */   /* amberBreak.lua */
+                if(base>=0)for(int i=0;i<6;i++)SPAWN(base+rand()%kinds,pp->x,pp->y,160,0.9f,0.9f);
             }
         }
         for(int i=0;i<game_projectile_count(g) && i<16;i++){
@@ -686,9 +687,9 @@ static void render(const Game *g, int connected, int paused,int menu)
         const float dt=1.0f/60;
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_POTION_BLACK?-8.0f:300.0f)*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
+            if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_AMETHYST?1.5f:part[i].sprite>=UI_POTION_BROKEN && part[i].sprite<UI_AMBER?6.25f:1.0f))*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_BAT?2.5f:part[i].sprite>=UI_AMETHYST?1.5f:part[i].sprite>=UI_POTION_BROKEN && part[i].sprite<UI_AMBER?7.5f:1.0f))*((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||part[i].sprite>=UI_CLOUD?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
