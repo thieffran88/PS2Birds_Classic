@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.1"
+#define GAME_VERSION "1.9.2"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -177,6 +177,8 @@ __attribute__((noinline)) static void mc_status(float x,float y,u64 col){
 static unsigned int visual_frame;
 static int monkeys_laugh;   /* unused since the Rio left (kept so the ELF stays identical) */
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
+static void ui_fx_for_level(const Game *g);
+static int elec_on,elec_loaded;   /* the electricity pack is in VRAM while a Short Fuse bird burns */
 static void bird(float x,float y,float radius,int type,float angle,int collided,float fuse,int special_used)
 {
     /* GlobeBird: puffed sprite is stored at half resolution; fuse carries the puffed size (0..1). */
@@ -185,8 +187,11 @@ static void bird(float x,float y,float radius,int type,float angle,int collided,
     sprite_draw(gs,id,x,y,(render_scale/render_pixels)*(radius/6.0f),angle);
     /* showFlame (BlackBirdAbility.lua, blocks.lua electricity): once its fuse is lit the Short Fuse bird crackles; one of the five
        BLACK_ELECTRO_TOP sprites on top of it, changed every few frames. Stored at 0.5, drawn at the size of the bird sprite. */
-    if(type==BIRD_SHOCK_TYPE && collided){static unsigned tick;tick++;
-        ui_draw(gs,UI_ELECTRO+(int)((tick/4+(tick*7)%3)%5),x,y-radius*1.6f,2.0f*(radius/6.0f),0x80808080);}
+    if(type==BIRD_SHOCK_TYPE && collided){static unsigned tick;static int set,frame;
+        if(tick++%4==0){set=rand()%2;frame=rand()%(set?6:5);}   /* electricitySpriteSet 1 (TOP, above) or 2 (BUGALOO, over the bird) */
+        elec_on=1;ui_fx_select(UI_FX_ELECTRIC);
+        if(set)ui_draw_rotated(gs,UI_ELECTRIC+frame,x,y,0.9f*(radius/6.0f),(frame*1.3f+tick/4)*0.5f,0x80808080);
+        else ui_draw(gs,UI_ELECTRO+frame,x,y-radius*1.6f,2.0f*(radius/6.0f),0x80808080);}
 }
 static void pig(const GameObject *o)
 {
@@ -622,6 +627,8 @@ static void render(const Game *g, int connected, int paused,int menu)
     for(int i=0;i<game_projectile_count(g);i++){
         GameBird projectile;if(game_get_projectile(g,i,&projectile))bird(projectile.x,projectile.y,6*projectile.scale,projectile.type,projectile.angle,projectile.collided,projectile.fuse,projectile.special_used);
     }
+    if(elec_loaded && !elec_on){ui_fx_for_level(g);elec_loaded=0;}else if(elec_on)elec_loaded=1;   /* back to the level's own pack once the fuse is gone */
+    elec_on=0;
     GameBlast blast;
     if(game_get_blast(g,&blast)){
         float t=1-blast.life/BLACK_VISUAL_SECONDS,r=blast.radius*(0.2f+0.8f*t);

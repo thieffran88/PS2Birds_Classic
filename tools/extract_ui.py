@@ -31,6 +31,7 @@ PARTICLES+=[f'BLACK_ELECTRO_TOP_{i}' for i in (1,2,3,4,5)]   # showFlame of the 
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
 FX_POTIONS=['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
     ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']
+FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.3
@@ -125,7 +126,7 @@ def extract(apk,out):
             rgba,w,h=load(name)
             rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
-        for group in (FX_POTIONS,FX_GEMS):
+        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
                 items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]

@@ -17,9 +17,11 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_AMBER=95,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
       UI_AMETHYST=98,   /* AMETHYST_PARTICLE_1-4 */
       UI_BAT=102,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_TOTAL=105};
+      UI_ELECTRIC=105,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_TOTAL=111};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
+#define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */
 #define UI_FX_GEMS 1      /* AMBER, AMETHYST, BAT */
 void ui_set_data_path(const char *path);
 int ui_init(GSGLOBAL *gs);   /* 0 without UI.BIN or VRAM: the screens fall back to text */
