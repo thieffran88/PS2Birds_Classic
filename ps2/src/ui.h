@@ -12,15 +12,16 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_CLOUD=58,       /* EXPLOSION_CLOUD_1-6 (explosionBuff), stored at 0.35 */
       UI_SCORE_10K_ORANGE=64,UI_SCORE_10K_PINK=65,   /* 10K_ORANGE (the globe bird) and 10K_PINK, stored after the clouds */
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
-      UI_ELECTRO=71,UI_COUNT=76,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
-      UI_POTION_BROKEN=76,UI_POTION_BLACK=78,UI_POTION_BLUE=82,UI_POTION_ORANGE=86,UI_POTION_EXPA=90,UI_POTION_MULTI=93,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
-      UI_FLAME=95,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
-      UI_BUBBLE=101,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
-      UI_AMBER=106,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
-      UI_AMETHYST=109,   /* AMETHYST_PARTICLE_1-4 */
-      UI_BAT=113,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_ELECTRIC=116,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_TOTAL=122};
+      UI_ELECTRO=71,UI_PUFF=76,   /* BUBBLE_PARTICLE1-5 (powerPotionExplosion, superSeedActivationBurst) */
+      UI_COUNT=81,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
+      UI_POTION_BROKEN=81,UI_POTION_BLACK=83,UI_POTION_BLUE=87,UI_POTION_ORANGE=91,UI_POTION_EXPA=95,UI_POTION_MULTI=98,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
+      UI_FLAME=100,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
+      UI_BUBBLE=106,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
+      UI_AMBER=111,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_AMETHYST=114,   /* AMETHYST_PARTICLE_1-4 */
+      UI_BAT=118,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
+      UI_ELECTRIC=121,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_TOTAL=127};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */

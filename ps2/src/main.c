@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.4"
+#define GAME_VERSION "1.9.5"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -654,12 +654,12 @@ static void render(const Game *g, int connected, int paused,int menu)
        pig, feathers of the bird's colour on its first impact. Drawn only: they do not touch the
        physics. A fresh popup (time 0) marks a destruction this frame. */
     {
-        enum {PARTICLES=128};
-        static struct {float x,y,vx,vy,angle,spin,life,max,scale;int sprite;} part[PARTICLES];static int next;
+        enum {PARTICLES=192};
+        static struct {float x,y,vx,vy,angle,spin,life,max,scale;int sprite,kind;} part[PARTICLES];static int next;   /* kind: 0 plain, 1 Power Potion bubble (powerPotionExplosion), 2 rising seed bubble (superSeedActivationBurst) */
         static int prev_hit[16];
         #define SPAWN(spr,px,py,sp,sc,lf) do{int _i=next;next=(next+1)%PARTICLES;float _a=(rand()%628)/100.0f,_v=(sp)*(0.4f+(rand()%60)/100.0f);\
             part[_i].x=(px);part[_i].y=(py);part[_i].vx=cosf(_a)*_v;part[_i].vy=sinf(_a)*_v-(sp)*0.5f;part[_i].angle=_a;\
-            part[_i].spin=((rand()%200)-100)/20.0f;part[_i].life=part[_i].max=(lf);part[_i].scale=(sc);part[_i].sprite=(spr);}while(0)
+            part[_i].spin=((rand()%200)-100)/20.0f;part[_i].life=part[_i].max=(lf);part[_i].scale=(sc);part[_i].sprite=(spr);part[_i].kind=0;}while(0)
         for(int k=0;k<GAME_POPUPS;k++){
             const GamePopup *pp=&g->popups[k];if(pp->time!=0 || pp->life<=0)continue;
             int m=pp->kind==POPUP_PIECE?pp->material&255:pp->material;
@@ -705,13 +705,23 @@ static void render(const Game *g, int connected, int paused,int menu)
                 }
             }
         }
-        #undef SPAWN
         const float dt=1.0f/60;
+        {   /* Powerup_SuperSeed.lua (the Power Potion bird) -> powerPotionExplosion x40; Powerup_HomingHat.lua -> superSeedActivationBurst x5;
+               BUBBLE_PARTICLE1-5 animate over the particle's life, scale begin -> end, no gravity (the seed burst rises, gravityY -300) */
+            static int pot_on,last_homing=-1;GameBird b;const float k=render_scale/render_pixels/0.75f;
+            if(game_projectile_count(g)>0 && game_get_projectile(g,0,&b)){
+                if(b.scale>1.001f && !pot_on){pot_on=1;for(int n=0;n<40;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(1.2f+(rand()%30)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=1;}}
+                if(b.scale<=1.001f)pot_on=0;
+                if(last_homing>=0 && g->homing_seq!=last_homing)for(int n=0;n<5;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(0.4f+(rand()%20)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=2;}
+            }else pot_on=0;
+            last_homing=g->homing_seq;
+        }
+        #undef SPAWN
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}
+            if(!paused && !menu){part[i].life-=dt;if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].sprite=UI_PUFF+(int)((1-part[i].life/part[i].max)*4.99f);}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left

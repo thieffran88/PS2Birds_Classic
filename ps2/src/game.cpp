@@ -1539,7 +1539,7 @@ void game_update(Game *g,float seconds) {
 }
 int game_bird_trapped(const Game *g){return static_cast<const Physics*>(g->physics)->trapped_by>=0;}
 int game_homing_available(const Game *g){const Physics *p=static_cast<const Physics*>(g->physics);return (g->shop_mask&SHOP_HOMING) && !p->homing_used && g->state==FLYING && p->bird && !p->bird_collided;}
-int game_use_homing(Game *g){if(!game_homing_available(g))return 0;Physics *p=static_cast<Physics*>(g->physics);p->homing_used=true;p->homing_on=true;return 1;}
+int game_use_homing(Game *g){if(!game_homing_available(g))return 0;Physics *p=static_cast<Physics*>(g->physics);p->homing_used=true;p->homing_on=true;g->homing_seq++;return 1;}
 int game_powerup(const Game *g){return static_cast<const Physics*>(g->physics)->level->powerup;}
 int game_powerup_available(const Game *g){const Physics *p=static_cast<const Physics*>(g->physics);
     if(p->level->powerup==POWERUP_BIRD_QUAKE)return !p->quake_used && (g->state==AIMING||g->state==FLYING);

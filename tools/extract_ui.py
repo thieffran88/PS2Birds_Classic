@@ -14,7 +14,7 @@ import argparse,json,struct,zipfile
 from pathlib import Path
 from game_profiles import decode_payload
 from extract_sprites import decode_png_frame
-SCALE=0.4;PAGE=128;PAGE_H=960;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.75;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
+SCALE=0.4;PAGE=128;PAGE_H=976;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.75;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
 # Order = identifiers in ps2/src/ui.h.
 UI=[('STAR_1','MENU_GRADIENTS_1','BIG_STAR_1'),('STAR_2','MENU_GRADIENTS_1','BIG_STAR_2'),('STAR_3','MENU_GRADIENTS_1','BIG_STAR_3'),
     ('NEW_HIGHSCORE','MENU_ELEMENTS_1_1','NEW_HIGHSCORE_BADGE'),('MENU','BUTTONS_SHEET_1_1','BUTTON_MENU'),
@@ -28,6 +28,7 @@ PARTICLES=[f'WOOD_PARTICLE_{i}' for i in (1,2,3)]+[f'LIGHT_PARTICLE_{i}' for i i
     ['5K_GREEN','10K_RED','10K_BLUE','10K_YELLOW','10K_BLACK','10K_WHITE','10K_BOOMERANG']+\
     [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK','1K_BLUE','1K_ORANGE','1K_PINK','3K_GREENPIN_SCORE','3K_ORANGE']
 PARTICLES+=[f'BLACK_ELECTRO_TOP_{i}' for i in (1,2,3,4,5)]   # showFlame of the Short Fuse bird (BlackBirdAbility.lua / blocks.lua electricity), stored at 0.5
+PARTICLES+=[f'BUBBLE_PARTICLE{i}' for i in (1,2,3,4,5)]   # powerPotionExplosion / superSeedActivationBurst bubbles
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
 FX_POTIONS=['AB_POTION_BROKEN1','AB_POTION_BROKEN2']+[f'AB_POTION_SMOKE_{c}_{i}' for c in ('BLACK','BLUE','ORANGE') for i in (1,2,3,4)]+\
     ['AB_POTION_SMOKE_EXPA_1','AB_POTION_SMOKE_EXPA_3','AB_POTION_SMOKE_EXPA_5','AB_POTION_SMOKE_MULTI_1','AB_POTION_SMOKE_MULTI_4']
@@ -128,7 +129,7 @@ def extract(apk,out):
             rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name);return rgba,w,h
         for name in PARTICLES:
             rgba,w,h=load(name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if name[0].isdigit() else 0.6 if name.startswith('BUBBLE_PARTICLE') else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
         for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
