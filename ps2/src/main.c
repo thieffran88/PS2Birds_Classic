@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.3"
+#define GAME_VERSION "1.9.4"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -278,6 +278,9 @@ static int ground_mask(const GameObject *o)
 static void block_unflipped_(const GameObject *o);
 static void block_unflipped(const GameObject *o)
 {
+    if(o->grow>0 && !strncmp(o->definition,"BP_BUBBLE",9)){   /* growing at the muzzle: frames 1-5, then the whole bubble */
+        int f=(int)(o->grow*5);if(f>4)f=4;
+        ui_draw_rotated(gs,UI_BUBBLE+f,o->x,o->y,render_scale/render_pixels/0.75f,o->angle,0x80808080);return;}
     block_unflipped_(o);
     if(!strcmp(o->definition,"BUNSEN_BURNER")){float fy=0.8f*render_scale,sn=sinf(o->angle),cs=cosf(o->angle);   /* blocks.lua flame: 6 BLACK_FLAME_TOP frames 1.6 m above */
         ui_draw(gs,UI_FLAME+(int)((visual_frame/5+(unsigned)(o->x*0.1f))%6),o->x+sn*fy,o->y-cs*fy,2.2f*render_scale/render_pixels,0x80808080);}
@@ -1010,9 +1013,10 @@ static void ui_fx_for_level(const Game *g){
     int pack=UI_FX_NONE;GameObject o;
     for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
-        if(!strcmp(o.definition,"BUNSEN_BURNER") && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
+        if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
+    if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */
     ui_fx_select(pack);
 }
 int main(int argc,char **argv)

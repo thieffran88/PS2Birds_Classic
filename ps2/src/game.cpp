@@ -1573,7 +1573,7 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     const Physics *p=static_cast<const Physics*>(g->physics);
     if(index<0 || index>=p->level->count || !out)return 0;
     const CampaignObject &o=p->level->objects[index];
-    b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);out->vial=p->vial_kind[index];
+    b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);out->vial=p->vial_kind[index];out->grow=p->gun_bubble_grow[index]>0?1-p->gun_bubble_grow[index]/BUBBLE_GUN_GROW:0;
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;

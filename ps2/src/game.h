@@ -281,7 +281,7 @@ typedef struct {
     void *physics;
 } Game;
 /* anim (Rio monkeys): 0 standing, 1 getting up (speed 3 to 5), 2 slipping (5 to 20), 3 slipping fatally (20 and more); other speeds per definition. */
-typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; int anim; int vial; } GameObject;   /* vial: a pig marked by a broken vial (VIAL_*), 0 none */
+typedef struct { float x,y,width,height,angle,health; int kind,alive; const char *definition; int mirror; int anim; int vial; float grow; } GameObject;   /* vial: a pig marked by a broken vial (VIAL_*), 0 none */
 /* Initialize once before reset; destroy releases the Box2D world. */
 void game_init(Game *game);
 void game_destroy(Game *game);
