@@ -26,7 +26,7 @@ FEATHERS=['RED','BLUE','YELLOW','BLACK','GREEN','BIGBROTHER','BOOMERANG']
 PARTICLES=[f'WOOD_PARTICLE_{i}' for i in (1,2,3)]+[f'LIGHT_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'ROCK_PARTICLE_{i}' for i in (1,2,3)]+\
     [f'{c}_FEATHER_{i}' for c in FEATHERS for i in (1,2,3)]+[f'SMOKE_BUFF_{i}' for i in (1,2,3)]+\
     ['5K_GREEN','10K_RED','10K_BLUE','10K_YELLOW','10K_BLACK','10K_WHITE','10K_BOOMERANG']+\
-    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK']
+    [f'P_STAR_{i}' for i in (1,2,3,4,5)]+[f'EXPLOSION_CLOUD_{i}' for i in (1,2,3,4,5,6)]+['10K_ORANGE','10K_PINK','1K_BLUE','1K_ORANGE','1K_PINK','3K_GREENPIN_SCORE','3K_ORANGE']
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.35
 def scale(rgba,w,h,f):

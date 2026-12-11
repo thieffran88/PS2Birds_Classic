@@ -148,6 +148,14 @@ static int campaign_objects(int index){return index>=0 && index<(int)CAMPAIGN_CO
 
 static float clamp(float v,float lo,float hi) { return v<lo?lo:v>hi?hi:v; }
 static void popup_at(Game *g,b2Vec2 where,int score,int kind,int material);
+/* blocks.lua: some blocks name a score sprite (1K_BLUE crystals, 1K_ORANGE mushrooms, 1K_PINK flowers, 3K_GREENPIN_SCORE toxic barrels,
+   3K_ORANGE pumpkin) that replaces the number of their floating score. Returns 1..5, 0: none. */
+static int score_icon(const char *d){
+    static const char *const names[][3]={{"BLUE_CRYSTAL_1","BLUE_CRYSTAL_2"},{"ORANGE_MUSHROOM_1","ORANGE_MUSHROOM_2"},{"PINK_FLOWER_1","PINK_FLOWER_2"},{"NUCLEAR_WASTE1","NUCLEAR_WASTE2"},{"SCORE_PUMPKIN",""}};
+    if(!d)return 0;
+    for(int i=0;i<5;i++)for(int j=0;j<2;j++)if(names[i][j][0] && !strcmp(d,names[i][j]))return i+1;
+    return 0;
+}
 /* The red bird's body. The Classic values are 0.75 / 0.25; the Rio's red bird (birds.lua, RedBird) is a
    little bigger and bouncier: radius 0.85, restitution 0.43 (make GAME=rio). */
 #define RED_RADIUS 0.75f
@@ -1454,7 +1462,7 @@ static void tick(Game *g) {
                 if(f && f->blast_radius>0)radial_blast(g,where,f->blast_radius,f->blast_force,f->damage_radius,f->damage);
                 else radial_blast(g,where,TNT_BLAST_RADIUS,TNT_BLAST_FORCE,TNT_DAMAGE_RADIUS,TNT_BLAST_DAMAGE);}
             if(o.flags&(OBJECT_GUN_BUBBLE|OBJECT_CANNON_BALL)){}
-            else if(o.kind==4 && p->is_goal(i)){g->pig_alive--;{int pts=o.score>=0?(int)o.score:5000;g->score+=pts;popup_at(g,where,pts,POPUP_PIG,4);}g->events|=GAME_EVENT_PIG|(sound_family(o.definition)==4?GAME_EVENT_MONKEY:0);}else {g->block_alive--;int earned=o.score>=0?(int)o.score:o.kind==OBJECT_KIND_FRAGILE?FRAGILE_DESTROYED_SCORE:o.kind==OBJECT_KIND_FRAGILE_GROUND?0:500;   /* getScoreToAddForBreaking: the piece's destroyedScoreInc, else 500 */if(g->shop_mask&SHOP_DOUBLE)earned*=2;g->score+=earned;popup_at(g,where,earned,POPUP_PIECE,o.kind);{const unsigned fe=family_destroyed_event(sound_family(o.definition));g->events|=fe?fe:(unsigned)(o.kind==1?GAME_EVENT_WOOD:o.kind==2?GAME_EVENT_GLASS:o.kind==5?GAME_EVENT_STONE:GAME_EVENT_EXTRA);}}
+            else if(o.kind==4 && p->is_goal(i)){g->pig_alive--;{int pts=o.score>=0?(int)o.score:5000;g->score+=pts;popup_at(g,where,pts,POPUP_PIG,4);}g->events|=GAME_EVENT_PIG|(sound_family(o.definition)==4?GAME_EVENT_MONKEY:0);}else {g->block_alive--;int earned=o.score>=0?(int)o.score:o.kind==OBJECT_KIND_FRAGILE?FRAGILE_DESTROYED_SCORE:o.kind==OBJECT_KIND_FRAGILE_GROUND?0:500;   /* getScoreToAddForBreaking: the piece's destroyedScoreInc, else 500 */if(g->shop_mask&SHOP_DOUBLE)earned*=2;g->score+=earned;popup_at(g,where,earned,POPUP_PIECE,score_icon(o.definition));{const unsigned fe=family_destroyed_event(sound_family(o.definition));g->events|=fe?fe:(unsigned)(o.kind==1?GAME_EVENT_WOOD:o.kind==2?GAME_EVENT_GLASS:o.kind==5?GAME_EVENT_STONE:GAME_EVENT_EXTRA);}}
         }
     }
     g->pig_alive+=p->pending_pigs;p->pending_pigs=0;

@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.8.2"
+#define GAME_VERSION "1.8.3"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -672,6 +672,9 @@ static void render(const Game *g, int connected, int paused,int menu)
        (10K_<bird>) with the original score sprites. */
     for(int k=0;k<GAME_POPUPS && font_ready();k++){
         const GamePopup *pp=&g->popups[k];float sc=game_popup_scale(pp);if(sc<=0)continue;
+        if(pp->kind==POPUP_PIECE && pp->material>=1 && pp->material<=5 && ui_ready()){   /* the block's own score sprite instead of the number */
+            ui_draw(gs,UI_SCORE_1K_BLUE+pp->material-1,pp->x,pp->y,sc*0.9f*(0.75f/0.45f),0x80808080);continue;
+        }
         if(pp->kind!=POPUP_PIECE && ui_ready()){
             static const int ten_k[11]={0,1,2,3,4,4,5,0,0,0,3};
             int id=pp->kind==POPUP_PIG?UI_SCORE_5K:UI_SCORE_10K+(pp->material>=0 && pp->material<11?ten_k[pp->material]:0);

@@ -263,7 +263,7 @@ typedef enum { AIMING, FLYING, WON, LOST } GameState;
    scale 1). Screen coordinates; time grows until life. */
 enum {POPUP_PIECE=0,POPUP_PIG=1,POPUP_BIRD=2};
 #define GAME_POPUPS 24
-/* material: the piece's kind (1 wood, 2 glass, 5 stone...) or 4 for a pig; the bird type for POPUP_BIRD. */
+/* material: the piece's kind (1 wood, 2 glass, 5 stone...) or 4 for a pig (POPUP_PIECE: the score sprite of the block, see score_icon); the bird type for POPUP_BIRD. */
 typedef struct {float x,y,time,life,scale;int score,kind,material;} GamePopup;
 typedef struct {
     float x,y,vx,vy,angle,power,flight_time,cooldown,accumulator;
