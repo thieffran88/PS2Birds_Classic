@@ -14,15 +14,16 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
       UI_ELECTRO=71,UI_PUFF=76,   /* BUBBLE_PARTICLE1-5 (powerPotionExplosion, superSeedActivationBurst) */
       UI_BURP=81,   /* BURP_BUBBLE_1-4 (powerPotionBubbles) */
-      UI_COUNT=85,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
-      UI_POTION_BROKEN=85,UI_POTION_BLACK=87,UI_POTION_BLUE=91,UI_POTION_ORANGE=95,UI_POTION_EXPA=99,UI_POTION_MULTI=102,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
-      UI_FLAME=104,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
-      UI_BUBBLE=110,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
-      UI_AMBER=115,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
-      UI_AMETHYST=118,   /* AMETHYST_PARTICLE_1-4 */
-      UI_BAT=122,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_ELECTRIC=125,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_TOTAL=131};
+      UI_SCORE_CAKE=85,   /* CAKE_SCORE_1 */
+      UI_COUNT=86,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
+      UI_POTION_BROKEN=86,UI_POTION_BLACK=88,UI_POTION_BLUE=92,UI_POTION_ORANGE=96,UI_POTION_EXPA=100,UI_POTION_MULTI=103,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
+      UI_FLAME=105,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
+      UI_BUBBLE=111,UI_CANNON=116   /* CANNON_PARTICLE_1-3 (cannonShotExplosion) */,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
+      UI_AMBER=119,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_AMETHYST=122,   /* AMETHYST_PARTICLE_1-4 */
+      UI_BAT=126,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
+      UI_ELECTRIC=129,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_TOTAL=135};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */

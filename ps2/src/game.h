@@ -269,7 +269,7 @@ typedef struct {
     float x,y,vx,vy,angle,power,flight_time,cooldown,accumulator;
     int birds,score,pig_alive,block_alive,monkey_goals;   /* monkey_goals: how many of the goals are monkeys (Rio: they make idle sounds) */
     unsigned int events;
-    int homing_seq;int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
+    int homing_seq,cannon_seq;float cannon_x,cannon_y;   /* the last cannon shot: counter and screen position of the muzzle */int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
     float explosion_x,explosion_y; /* screen position of the last GAME_EVENT_EXPLOSION */
     int level,unlocked,highscores[MAX_CAMPAIGN_LEVELS];
     float view_x,view_y,view_scale,pixels,ground_y,gravity,sling_x,sling_y;

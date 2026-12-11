@@ -149,13 +149,13 @@ static int campaign_objects(int index){return index>=0 && index<(int)CAMPAIGN_CO
 static float clamp(float v,float lo,float hi) { return v<lo?lo:v>hi?hi:v; }
 static void popup_at(Game *g,b2Vec2 where,int score,int kind,int material);
 /* blocks.lua: some blocks name a score sprite (1K_BLUE crystals, 1K_ORANGE mushrooms, 1K_PINK flowers, 3K_GREENPIN_SCORE toxic barrels,
-   3K_ORANGE pumpkin) that replaces the number of their floating score. Returns 1..5, 0: none. */
+   3K_ORANGE pumpkin) that replaces the number of their floating score. Returns 1..6 (6: the birthday cake), 0: none. */
 /* blocks.lua materials with their own break particles: amber (amberBreak.lua: AMBER_PARTICLE_1-3), amethyst (amethystBreak.lua: AMETHYST_PARTICLE_1-4), the pumpkin (batBuff.lua: BAT_FRAME_1-3). 1: amber, 2: amethyst, 3: pumpkin */
 static int break_frag(const char *d){return !d?0:!strcmp(d,"ExtraAmber")?1:!strcmp(d,"ExtraAmethyst")?2:!strcmp(d,"SCORE_PUMPKIN")?3:0;}
 static int score_icon(const char *d){
-    static const char *const names[][3]={{"BLUE_CRYSTAL_1","BLUE_CRYSTAL_2"},{"ORANGE_MUSHROOM_1","ORANGE_MUSHROOM_2"},{"PINK_FLOWER_1","PINK_FLOWER_2"},{"NUCLEAR_WASTE1","NUCLEAR_WASTE2"},{"SCORE_PUMPKIN",""}};
+    static const char *const names[][3]={{"BLUE_CRYSTAL_1","BLUE_CRYSTAL_2"},{"ORANGE_MUSHROOM_1","ORANGE_MUSHROOM_2"},{"PINK_FLOWER_1","PINK_FLOWER_2"},{"NUCLEAR_WASTE1","NUCLEAR_WASTE2"},{"SCORE_PUMPKIN",""},{"BirthdayCake_1",""}};
     if(!d)return 0;
-    for(int i=0;i<5;i++)for(int j=0;j<2;j++)if(names[i][j][0] && !strcmp(d,names[i][j]))return i+1;
+    for(int i=0;i<6;i++)for(int j=0;j<2;j++)if(names[i][j][0] && !strcmp(d,names[i][j]))return i+1;
     return 0;
 }
 /* The red bird's body. The Classic values are 0.75 / 0.25; the Rio's red bird (birds.lua, RedBird) is a
@@ -230,7 +230,7 @@ struct Physics: b2ContactListener {
     float bomb_fuse,blast_life,blast_radius;
     float chain_delay[MAX_LEVEL_OBJECTS];
     b2Vec2 blast_position;
-    b2Contact *damage_contacts[MAX_LEVEL_OBJECTS*2];b2Vec2 damage_va[MAX_LEVEL_OBJECTS*2],damage_vb[MAX_LEVEL_OBJECTS*2];int damage_contact_count;unsigned hit_events;
+    b2Contact *damage_contacts[MAX_LEVEL_OBJECTS*2];b2Vec2 damage_va[MAX_LEVEL_OBJECTS*2],damage_vb[MAX_LEVEL_OBJECTS*2];int damage_contact_count;unsigned hit_events;int cannon_flag;b2Vec2 cannon_at;
     /* Static scenery the launched bird overlapped at spawn; ignored until they separate. */
     b2Body *spawn_ignore[8];int spawn_ignore_count;
     b2Body *floor_body;
@@ -417,7 +417,7 @@ struct Physics: b2ContactListener {
             for(b2Fixture *f=bodies[c]->GetFixtureList();f;f=f->GetNext()){b2Filter fl=f->GetFilterData();fl.groupIndex=(int16)(-1-c);f->SetFilterData(fl);}
             bodies[ball]->ApplyLinearImpulseToCenter(CANNON_FORCE*dir,true);
             bodies[c]->ApplyLinearImpulseToCenter((-CANNON_FORCE*CANNON_RECOIL)*dir,true);
-            cannon_shots[c]--;hit_events|=GAME_EVENT_CANNON;
+            cannon_shots[c]--;hit_events|=GAME_EVENT_CANNON;cannon_flag=1;cannon_at=at;
         }
         for(int j=0;j<level->count;j++)if(bodies[j] && (level->objects[j].flags&OBJECT_CANNON_BALL)){
             b2Vec2 at=bodies[j]->GetPosition();
@@ -1347,7 +1347,7 @@ static void tick(Game *g) {
         }
         if(p->red_fly){if(p->bird_collided)p->red_fly=false;else p->bird->ApplyForceToCenter(b2Vec2(0,-p->level->gravity*p->bird->GetMass()),true);}
     }
-    p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;
+    p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;if(p->cannon_flag){p->cannon_flag=0;g->cannon_seq++;g->cannon_x=g->view_x+p->cannon_at.x*g->view_scale;g->cannon_y=g->view_y+p->cannon_at.y*g->view_scale;}
     /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
        jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
     if(g->state==AIMING){

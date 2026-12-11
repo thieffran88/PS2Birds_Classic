@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.6"
+#define GAME_VERSION "1.9.7"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -716,13 +716,18 @@ static void render(const Game *g, int connected, int paused,int menu)
                 if(last_homing>=0 && g->homing_seq!=last_homing)for(int n=0;n<5;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(0.4f+(rand()%20)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=2;}
             }else pot_on=0;
             last_homing=g->homing_seq;
+            {   /* cannonShotExplosion (EggDefenderGadget_Cannon.lua): CANNON_PARTICLE_3, 2, 1 at the muzzle when a cannon fires */
+                static int last_cannon=-1;
+                if(last_cannon>=0 && g->cannon_seq!=last_cannon && g->cannon_x>-100 && g->cannon_x<740)for(int n=0;n<2;n++){SPAWN(UI_CANNON+2,g->cannon_x,g->cannon_y,0,k*(0.7f+0.3f*n),0.46f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].kind=4;}
+                last_cannon=g->cannon_seq;
+            }
         }
         #undef SPAWN
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
+            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
@@ -730,7 +735,7 @@ static void render(const Game *g, int connected, int paused,int menu)
     for(int k=0;k<GAME_POPUPS && font_ready();k++){
         const GamePopup *pp=&g->popups[k];float sc=game_popup_scale(pp);if(sc<=0)continue;
         if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=1 && ((pp->material>>8)&255)<=5 && ui_ready()){   /* the block's own score sprite instead of the number */
-            ui_draw(gs,UI_SCORE_1K_BLUE+((pp->material>>8)&255)-1,pp->x,pp->y,sc*0.9f*(0.75f/0.4f),0x80808080);continue;
+            ui_draw(gs,((pp->material>>8)&255)==6?UI_SCORE_CAKE:UI_SCORE_1K_BLUE+((pp->material>>8)&255)-1,pp->x,pp->y,sc*0.9f*(0.75f/0.4f),0x80808080);continue;
         }
         if(pp->kind!=POPUP_PIECE && ui_ready()){
             static const int ten_k[11]={0,1,2,3,4,4,5,0,0,0,3};
