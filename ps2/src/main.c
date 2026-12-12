@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.15"
+#define GAME_VERSION "1.9.16"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -787,7 +787,7 @@ static void render(const Game *g, int connected, int paused,int menu)
     for(int k=0;k<GAME_POPUPS && font_ready();k++){
         const GamePopup *pp=&g->popups[k];float sc=game_popup_scale(pp);if(sc<=0)continue;
         if((g->shop_mask&SHOP_DOUBLE) && pp->kind==POPUP_PIECE && ui_ready())ui_draw(gs,UI_DOUBLE,pp->x+18,pp->y-14,sc*0.9f*(0.75f/0.4f),0x80808080);   /* Powerup_DoubleScore: doubleScoreSprite beside the score */
-        if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=7 && ((pp->material>>8)&255)<=14 && ui_ready() && ui_width(UI_FSCORE+((pp->material>>8)&255)-7)>0){   /* FLOWER_n_SCORE_1 (pack UI_FX_FSCORE) */
+        if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=7 && ((pp->material>>8)&255)<=18 && ui_ready() && ui_width(UI_FSCORE+((pp->material>>8)&255)-7)>0){   /* FLOWER_n_SCORE_1 (pack UI_FX_FSCORE) */
             ui_draw(gs,UI_FSCORE+((pp->material>>8)&255)-7,pp->x,pp->y,sc*0.9f,0x80808080);continue;
         }
         if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=1 && ((pp->material>>8)&255)<=6 && ui_ready()){   /* the block's own score sprite instead of the number */
@@ -1089,7 +1089,7 @@ static void ui_fx_for_level(const Game *g){
     for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
         if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
-        if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
+        if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */

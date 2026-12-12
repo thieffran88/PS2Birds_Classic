@@ -159,6 +159,9 @@ static int score_icon(const char *d){
     /* FLOWER_n_SCORE_1 (FLOWER2-7 blocks; DINO_SCORE_FRUIT_RED uses FLOWER_1_SCORE_1, DINO_SCORE_NECKLACE FLOWER_7_SCORE_bone): icons 7..14 */
     static const char *const flower[]={"DINO_SCORE_FRUIT_RED","FLOWER2","FLOWER3","FLOWER4","FLOWER5","FLOWER6","FLOWER7","DINO_SCORE_NECKLACE"};
     for(int i=0;i<8;i++)if(!strcmp(d,flower[i]))return 7+i;
+    /* GIFT_SCORE_BLUE (DINO_SCORE_FRUIT_BLUE), GIFT_SCORE_RED (XMAS_GIFT1), GIFT_SCORE_WHITE (XMAS_GIFT3), GOLDPOT_SCORE_1 (MONEY_POT): icons 15..18 */
+    static const char *const gift[]={"DINO_SCORE_FRUIT_BLUE","XMAS_GIFT1","XMAS_GIFT3","MONEY_POT"};
+    for(int i=0;i<4;i++)if(!strcmp(d,gift[i]))return 15+i;
     return 0;
 }
 /* The red bird's body. The Classic values are 0.75 / 0.25; the Rio's red bird (birds.lua, RedBird) is a
