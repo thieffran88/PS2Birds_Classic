@@ -151,7 +151,7 @@ static void popup_at(Game *g,b2Vec2 where,int score,int kind,int material);
 /* blocks.lua: some blocks name a score sprite (1K_BLUE crystals, 1K_ORANGE mushrooms, 1K_PINK flowers, 3K_GREENPIN_SCORE toxic barrels,
    3K_ORANGE pumpkin) that replaces the number of their floating score. Returns 1..6 (6: the birthday cake), 0: none. */
 /* blocks.lua materials with their own break particles: amber (amberBreak.lua: AMBER_PARTICLE_1-3), amethyst (amethystBreak.lua: AMETHYST_PARTICLE_1-4), the pumpkin (batBuff.lua: BAT_FRAME_1-3). 1: amber, 2: amethyst, 3: pumpkin */
-static int break_frag(const char *d){return !d?0:!strcmp(d,"ExtraAmber")?1:!strcmp(d,"ExtraAmethyst")?2:!strcmp(d,"SCORE_PUMPKIN")?3:!strcmp(d,"FlowerBlue")?4:!strcmp(d,"FlowerRed")?5:!strcmp(d,"BirthdayCake_1")?6:!strcmp(d,"BirthdayCake_2")?7:!strcmp(d,"BirthdayCake_3")?8:0;}
+static int break_frag(const char *d){return !d?0:!strcmp(d,"ExtraAmber")?1:!strcmp(d,"ExtraAmethyst")?2:!strcmp(d,"SCORE_PUMPKIN")?3:!strcmp(d,"FlowerBlue")?4:!strcmp(d,"FlowerRed")?5:!strcmp(d,"BirthdayCake_1")?6:!strcmp(d,"BirthdayCake_2")?7:!strcmp(d,"BirthdayCake_3")?8:(!strcmp(d,"TREASURE_CHEST")||!strcmp(d,"MONEY_POT")||!strncmp(d,"MONEY_COINS",11))?9:0;}
 static int score_icon(const char *d){
     static const char *const names[][3]={{"BLUE_CRYSTAL_1","BLUE_CRYSTAL_2"},{"ORANGE_MUSHROOM_1","ORANGE_MUSHROOM_2"},{"PINK_FLOWER_1","PINK_FLOWER_2"},{"NUCLEAR_WASTE1","NUCLEAR_WASTE2"},{"SCORE_PUMPKIN",""},{"BirthdayCake_1",""}};
     if(!d)return 0;
@@ -1600,7 +1600,7 @@ int game_get_object(const Game *g,int index,GameObject *out) {
     if(index<0 || index>=p->level->count || !out)return 0;
     const CampaignObject &o=p->level->objects[index];
     b2Body *body=p->bodies[index];memset(out,0,sizeof(*out));out->alive=body!=NULL;out->kind=o.kind;out->definition=o.definition;out->mirror=o.flags&(OBJECT_MIRROR_X|OBJECT_MIRROR_Y);out->vial=p->vial_kind[index];out->grow=p->gun_bubble_grow[index]>0?1-p->gun_bubble_grow[index]/BUBBLE_GUN_GROW:0;
-    out->anim=(p->cannon_timer[index]>=0 && !strcmp(o.definition,"BP_CANNON"))?1:(o.kind==4 && p->electrocute[index]>0)?2:0;   /* the fuse is burning */
+    out->anim=(p->cannon_timer[index]>=0 && !strcmp(o.definition,"BP_CANNON"))?1:(o.kind==4 && p->electrocute[index]>0)?2:(p->bubble_timer[index]>0 && body)?3:0;   /* the fuse is burning */
     out->width=o.width*g->view_scale;out->height=o.height*g->view_scale;out->health=p->health[index]/o.strength;
     if(body){out->x=g->view_x+body->GetPosition().x*g->view_scale;out->y=g->view_y+body->GetPosition().y*g->view_scale;out->angle=body->GetAngle();}
     return 1;

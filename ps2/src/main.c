@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.22"
+#define GAME_VERSION "1.9.23"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -692,6 +692,7 @@ static void render(const Game *g, int connected, int paused,int menu)
                         SPAWN(spr,pp->x,pp->y,0,1.0f,0.7f);{int _l=(next+PARTICLES-1)%PARTICLES;float an=(-135+rand()%90)*0.01745329f,v=(75+rand()%135)*0.62f;part[_l].vx=cosf(an)*v;part[_l].vy=sinf(an)*v;part[_l].spin=(rand()%100-50)/10.0f;}}
                     base=-1;}
                 else if(((pp->material>>16)&255)==6){base=UI_CHOCO;kinds=4;}
+                else if(((pp->material>>16)&255)==9){for(int i=0;i<8;i++)SPAWN(UI_COIN+rand()%5,pp->x,pp->y,170,1.5f,1.2f);base=-1;}   /* moneyBuff / goldPotBuff: P_COIN_1-5 */
                 else if(((pp->material>>16)&255)==7){base=UI_PINK;kinds=3;}   /* cake2Break.lua */
                 else if(((pp->material>>16)&255)==8){base=UI_MINT;kinds=3;}   /* cake3Break.lua */   /* cake1Break.lua: PARTICLE_CHOCO_1-4 */
                 if(base>=0)for(int i=0;i<6;i++)SPAWN(base+rand()%kinds,pp->x,pp->y,160,0.9f,0.9f);
@@ -747,8 +748,17 @@ static void render(const Game *g, int connected, int paused,int menu)
             }else pot_on=0;
             last_homing=g->homing_seq;
             {   /* draw the Power Potion trail / transformation animations (pack UI_FX_PPOT is in VRAM only while they last) */
-                int live=0;for(int i=0;i<24;i++)if(pt_life[i]>0){live=1;break;}
+                static unsigned char bub_prev[1024];static float pop_x[8],pop_y[8],pop_t[8];static int pop_n;int bub_now=0;
+                for(int i=0;i<game_object_count(g) && i<1024;i++){GameObject o;if(!game_get_object(g,i,&o))continue;
+                    int on=o.alive && o.anim==3;if(on)bub_now=1;
+                    if(!on && bub_prev[i] && o.alive && !paused){pop_x[pop_n%8]=o.x;pop_y[pop_n%8]=o.y;pop_t[pop_n%8]=0.3f;pop_n++;}   /* bubblePop (P_BUBBLE_POP_1-3) */
+                    bub_prev[i]=(unsigned char)on;}
+                int live=bub_now;for(int i=0;i<24;i++)if(pt_life[i]>0){live=1;break;}for(int i=0;i<8;i++)if(pop_t[i]>0)live=1;
                 if(live){ui_fx_select(UI_FX_PPOT);pt_loaded=1;
+                    for(int i=0;i<game_object_count(g) && i<1024;i++)if(bub_prev[i]){GameObject o;if(!game_get_object(g,i,&o))continue;   /* bubbles.lua drawIngameBubbles: P_BIRDBUBBLE_1-3 around what floats in a bubble */
+                        float d=(o.width>o.height?o.width:o.height)*1.3f/(62*0.75f);if(d<0.6f)d=0.6f;if(d>3.5f)d=3.5f;
+                        ui_draw(gs,UI_BBL+i%3,o.x,o.y,d,0x80808080);}
+                    for(int i=0;i<8;i++)if(pop_t[i]>0){int fr=(int)((1-pop_t[i]/0.3f)*3);if(fr>2)fr=2;ui_draw(gs,UI_BPOP+fr,pop_x[i],pop_y[i],1.0f,0x80808080);if(!paused && !menu)pop_t[i]-=dt;}
                     for(int i=0;i<24;i++)if(pt_life[i]>0){
                         float t=pt_life[i]/0.5f;int fr=pt_kind[i]?(int)((1-t)*2):(int)((1-t)*3);if(fr>(pt_kind[i]?1:2))fr=pt_kind[i]?1:2;
                         float sc=pt_kind[i]?k*(0.2f+0.8f*(1-t))*0.9f:k*(0.45f*t+0.12f*(1-t))*1.6f;
@@ -1122,7 +1132,7 @@ static void ui_fx_for_level(const Game *g){
     for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
         if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
-        if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13)) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
+        if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13) || !strcmp(o.definition,"TREASURE_CHEST") || !strncmp(o.definition,"MONEY_COINS",11)) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */
