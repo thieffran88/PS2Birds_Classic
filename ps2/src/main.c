@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.23"
+#define GAME_VERSION "1.9.24"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -178,6 +178,7 @@ static unsigned int visual_frame;
 static int monkeys_laugh;   /* unused since the Rio left (kept so the ELF stays identical) */
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
 static void ui_fx_for_level(const Game *g);
+static int confetti_mask(const char *script);
 static int act_seq;   /* power-up activations (L2 / R2): powerupBurst sparks + powerupBuff smoke */
 static int lt_on,lt_loaded;   /* LIGHTNING_EXPLOSION_* (burst pack) shown on electrocuted pigs */
 static int elec_on,elec_loaded;   /* the electricity pack is in VRAM while a Short Fuse bird burns */
@@ -747,6 +748,15 @@ static void render(const Game *g, int connected, int paused,int menu)
                 if(last_homing>=0 && g->homing_seq!=last_homing)for(int n=0;n<5;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(0.4f+(rand()%20)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=2;}
             }else pot_on=0;
             last_homing=g->homing_seq;
+            {   /* confettis* (levelParticles of the Birdday 2 levels): P_CONFETTI_*_1-3 drift over the stage */
+                static float cf_x[40],cf_y[40],cf_vx[40],cf_vy[40],cf_a[40],cf_s[40],cf_life[40];static int cf_spr[40],cf_n;static float cf_t;
+                int mask=confetti_mask(game_level_script(g->level));
+                if(mask && !paused && !menu){cf_t-=dt;
+                    if(cf_t<=0){cf_t=0.2f;int col;do col=rand()%3;while(!(mask&(1<<col)));int j=cf_n++%40;
+                        cf_x[j]=300+rand()%420;cf_y[j]=-10;cf_vx[j]=-(40+rand()%80);cf_vy[j]=35+rand()%50;cf_a[j]=(rand()%628)/100.0f;cf_s[j]=(rand()%160-80)/10.0f;cf_life[j]=9;cf_spr[j]=UI_CONF+col*3+rand()%3;}
+                    for(int j=0;j<40;j++)if(cf_life[j]>0){cf_life[j]-=dt;cf_x[j]+=cf_vx[j]*dt+sinf(cf_life[j]*3+j)*0.6f;cf_y[j]+=cf_vy[j]*dt;cf_a[j]+=cf_s[j]*dt;}}
+                if(mask){ui_fx_select(UI_FX_FSCORE);for(int j=0;j<40;j++)if(cf_life[j]>0 && cf_y[j]<500 && cf_x[j]>-20)ui_draw_rotated(gs,cf_spr[j],cf_x[j],cf_y[j],1.0f,cf_a[j],0x80808080);}
+            }
             {   /* draw the Power Potion trail / transformation animations (pack UI_FX_PPOT is in VRAM only while they last) */
                 static unsigned char bub_prev[1024];static float pop_x[8],pop_y[8],pop_t[8];static int pop_n;int bub_now=0;
                 for(int i=0;i<game_object_count(g) && i<1024;i++){GameObject o;if(!game_get_object(g,i,&o))continue;
@@ -1127,6 +1137,13 @@ static void find_data_dir(void)
     }
 }
 /* UI_FX.BIN: the effect pack a level needs (vials, or the amber/amethyst/pumpkin bats); one per level. */
+/* levelParticles of the Birdday 2 / Golden Egg levels: confettisBlue/Green/Silver and their mixes (bit 0 blue, 1 green, 2 silver). */
+static int confetti_mask(const char *script){
+    static const struct {const char *name;int mask;} t[]={{"H552",1},{"H555",6},{"H556",3},{"H560",5},{"H561",4},{"H564",1},{"H565",2},{"H566",7},{"H567",6},{"H800",6},{"H801",5},{"H802",3},{"H804",4},{"H806",2},{"H900",1},{"GE_24",4}};
+    if(!script)return 0;
+    for(unsigned i=0;i<sizeof(t)/sizeof(t[0]);i++){const char *q=strstr(script,t[i].name);if(q && !q[strlen(t[i].name)])return t[i].mask;}
+    return 0;
+}
 static void ui_fx_for_level(const Game *g){
     int pack=UI_FX_NONE;GameObject o;
     for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
@@ -1135,6 +1152,7 @@ static void ui_fx_for_level(const Game *g){
         if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13) || !strcmp(o.definition,"TREASURE_CHEST") || !strncmp(o.definition,"MONEY_COINS",11)) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
+    if(pack==UI_FX_NONE && confetti_mask(game_level_script(g->level)))pack=UI_FX_FSCORE;   /* confettis* level particles */
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */
     ui_fx_select(pack);
 }
