@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.21"
+#define GAME_VERSION "1.9.22"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -735,14 +735,27 @@ static void render(const Game *g, int connected, int paused,int menu)
         const float dt=1.0f/60;
         {   /* Powerup_SuperSeed.lua (the Power Potion bird) -> powerPotionExplosion x40; Powerup_HomingHat.lua -> superSeedActivationBurst x5;
                BUBBLE_PARTICLE1-5 animate over the particle's life, scale begin -> end, no gravity (the seed burst rises, gravityY -300) */
-            static int pot_on,last_homing=-1;GameBird b;const float k=render_scale/render_pixels/0.75f;
+            static int pot_on,last_homing=-1;GameBird b;static float pt_x[24],pt_y[24],pt_life[24];static int pt_kind[24],pt_n,pt_loaded;const float k=render_scale/render_pixels/0.75f;
             if(game_projectile_count(g)>0 && game_get_projectile(g,0,&b)){
                 if(b.scale>1.001f && !paused && !menu && rand()%4==0){SPAWN(UI_BURP,b.x+(rand()%100-50)*0.3f*k*0.75f,b.y+(rand()%100-50)*0.3f*k*0.75f,0,k*(0.1f+(rand()%20)/100.0f),1.2f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%20-10)*0.5f;part[l].vy=-(30+rand()%10)*0.5f;part[l].kind=3;}   /* powerPotionBubbles: rising bubbles on the Power Potion bird */
-                if(b.scale>1.001f && !pot_on){pot_on=1;for(int n=0;n<40;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(1.2f+(rand()%30)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=1;}}
+                if(b.scale>1.001f && !pot_on){pot_on=1;pt_x[pt_n%24]=b.x;pt_y[pt_n%24]=b.y;pt_life[pt_n%24]=0.5f;pt_kind[pt_n%24]=1;pt_n++;for(int n=0;n<40;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(1.2f+(rand()%30)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=1;}}
+                if(b.scale>1.001f && !paused && !menu){   /* powerPotionTrail (SEQUENCE_1-3 animated trail) and superSeedActivation (TRANSFORMATION_1-2) */
+                    static float tr_t;tr_t-=dt;if(tr_t<=0){tr_t=0.05f;pt_x[pt_n%24]=b.x;pt_y[pt_n%24]=b.y;pt_life[pt_n%24]=0.5f;pt_kind[pt_n%24]=0;pt_n++;}
+                }
                 if(b.scale<=1.001f)pot_on=0;
                 if(last_homing>=0 && g->homing_seq!=last_homing)for(int n=0;n<5;n++){SPAWN(UI_PUFF,b.x,b.y,0,k*(0.4f+(rand()%20)/100.0f),0.8f);int l=(next+PARTICLES-1)%PARTICLES;float a=(-230+(rand()%280))*0.01745329f,v=(130+rand()%80)*0.5f;part[l].vx=cosf(a)*v;part[l].vy=sinf(a)*v;part[l].kind=2;}
             }else pot_on=0;
             last_homing=g->homing_seq;
+            {   /* draw the Power Potion trail / transformation animations (pack UI_FX_PPOT is in VRAM only while they last) */
+                int live=0;for(int i=0;i<24;i++)if(pt_life[i]>0){live=1;break;}
+                if(live){ui_fx_select(UI_FX_PPOT);pt_loaded=1;
+                    for(int i=0;i<24;i++)if(pt_life[i]>0){
+                        float t=pt_life[i]/0.5f;int fr=pt_kind[i]?(int)((1-t)*2):(int)((1-t)*3);if(fr>(pt_kind[i]?1:2))fr=pt_kind[i]?1:2;
+                        float sc=pt_kind[i]?k*(0.2f+0.8f*(1-t))*0.9f:k*(0.45f*t+0.12f*(1-t))*1.6f;
+                        ui_draw(gs,(pt_kind[i]?UI_PTRANS:UI_PSEQ)+fr,pt_x[i],pt_y[i],sc,((unsigned)(0x80*(t<0.3f?t/0.3f:1))<<24)|0x00808080u);
+                        if(!paused && !menu)pt_life[i]-=dt;}
+                }else if(pt_loaded){ui_fx_for_level(g);pt_loaded=0;}
+            }
             {   /* cannonShotExplosion (EggDefenderGadget_Cannon.lua): CANNON_PARTICLE_3, 2, 1 at the muzzle when a cannon fires */
                 static int last_cannon=-1;
                 if(last_cannon>=0 && g->cannon_seq!=last_cannon && g->cannon_x>-100 && g->cannon_x<740)for(int n=0;n<2;n++){SPAWN(UI_CANNON+2,g->cannon_x,g->cannon_y,0,k*(0.7f+0.3f*n),0.46f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].kind=4;}
