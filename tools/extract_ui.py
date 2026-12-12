@@ -34,6 +34,7 @@ PARTICLES+=['CAKE_SCORE_1']   # BirthdayCake_1's score sprite (blocks.lua), stor
 PARTICLES+=['DOUBLE_SCORE_1','DROP_SMALL','EGG_SHELL_1','EGG_SHELL_2','EGG_SHELL_3']   # Powerup_DoubleScore popup, dropBuff (CRACK drip), quake_smoke (Bird Quake), eggShells (white bird egg)
 PARTICLES+=['EXPLOSION','EXPLOSION_PARTICLE1']   # explosion.lua flash (stored 0.3) and powerupBurst spark (0.4)
 PARTICLES+=['FEATHER_PARTICLE%d'%i for i in (1,2,3,4,5,6)]+['ORANGE_FEATHER_%d'%i for i in (1,2,3)]+['PINK_FEATHER_%d'%i for i in (1,2,3)]+['PARTICLE_SLINGDOT']   # orangeBuff (globe bird feathers); redBirdPissed / redBirdPissedTrail (Egg Defender red bird charge)
+FX_KSLING=['POWERUP_SEQUENCE_%d'%i for i in range(1,10)]+['POP_PIG']   # superSlingActivation animation (King Sling), POP_PIG (Egg Defender level failed)
 FX_FSCORE=['FLOWER_%d_SCORE_1'%i for i in (1,2,3,4,5,6,7)]+['FLOWER_7_SCORE_bone','GIFT_SCORE_BLUE','GIFT_SCORE_RED','GIFT_SCORE_WHITE','GOLDPOT_SCORE_1']+['PARTICLE_CHOCO_%d'%i for i in (1,2,3,4)]+['PARTICLE_PINK_%d'%i for i in (1,2,3)]+['PARTICLE_MINT_%d'%i for i in (1,2,3)]   # block score sprites (blocks.lua flowers, Dino fruit/necklace); loaded in levels with those blocks
 FX_BURST=['EXPLOSION_SEQUENCE2_%d'%i for i in (1,2,3,4,5)]+['LIGHTNING_EXPLOSION_0','LIGHTNING_EXPLOSION_1']   # powerupBuff smoke animation at a power-up activation
 FX_QUAKE=['EARTHQUAKE_SMOKE']   # quake_smoke (Bird Quake); loaded while the quake runs
@@ -144,7 +145,7 @@ def extract(apk,out):
             rgba,w,h=load(name)
             rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.3 if name=='EXPLOSION' else 0.4 if name=='EXPLOSION_PARTICLE1' else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else 0.2 if name=='PARTICLE_SLINGDOT' else 0.5 if name.startswith('PINK_FEATHER') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
-        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST,FX_FSCORE):
+        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST,FX_FSCORE,FX_KSLING):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
                 items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]

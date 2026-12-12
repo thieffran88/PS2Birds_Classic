@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.20"
+#define GAME_VERSION "1.9.21"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -760,6 +760,10 @@ static void render(const Game *g, int connected, int paused,int menu)
                  if(act_seq!=last_act){last_act=act_seq;burst_hold=1.2f;if(game_powerup(g)==POWERUP_SHOCKWAVE)shock_intro=0.75f;
                     for(int n=0;n<40;n++){float an=(rand()%628)/100.0f,v=(125+rand()%375)*0.6f;SPAWN(UI_SPARK,g->x,g->y,0,1.56f*(0.5f+(rand()%150)/100.0f),1.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=cosf(an)*v;part[l].vy=sinf(an)*v;part[l].spin=(rand()%160-80)/10.0f;}
                     SPAWN(UI_SEQ,g->x,g->y,0,2.08f,0.72f);{int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=0;}}
+                 {static int ks_level=-1;static float ks_t;   /* Powerup_KingSling.lua: superSlingActivation (POWERUP_SEQUENCE_1-9) at the slingshot when the stage starts */
+                  if(g->level!=ks_level){ks_level=g->level;ks_t=game_powerup(g)==POWERUP_KING_SLING?1.0f:0;}
+                  if(ks_t>0 && !paused && !menu){ui_fx_select(UI_FX_KSLING);int fr=(int)((1.0f-ks_t)*9.0f);if(fr>8)fr=8;
+                     ui_draw(gs,UI_KSEQ+fr,g->sling_x,g->sling_y-30,1.3f,0x80808080);ks_t-=dt;if(ks_t<=0)ui_fx_for_level(g);}}
                  if(shock_intro>0 && !paused){   /* Powerup_Shockwave.lua drawShockwavePowerUpIntro: LIGHTNING_EXPLOSION_1 pulses over the slingshot for 0.75 s */
     float k=1.0f-shock_intro/0.75f;if(ui_width(UI_LTNG+1)>0)ui_draw_rotated(gs,UI_LTNG+1,g->x,g->y,1.3f*sinf(3.14159f*k),k*1.2f,0x80808080);shock_intro-=dt;}
  if(burst_hold>0 && !paused){if(!bl){ui_fx_select(UI_FX_BURST);bl=1;}burst_hold-=dt;if(burst_hold<=0){ui_fx_for_level(g);bl=0;}}}
@@ -917,6 +921,8 @@ static void render(const Game *g, int connected, int paused,int menu)
             rect(150,150,340,250,dark);
             text(178,160,2,gold,"NÍVEL NÃO CONCLUÍDO!");
             ui_draw(gs,UI_FAILED_PIG,320,250,1.0f,0x80808080);
+            {static int pop_f;static clock_t pop_last;clock_t now=clock();if(now-pop_last>CLOCKS_PER_SEC/8)pop_f=0;pop_last=now;pop_f++;   /* EggDefenderLevelEnd.lua popImage: POP_PIG bursts next to the pig */
+             if(g->level>=715 && g->level<=744){ui_fx_select(UI_FX_KSLING);if(pop_f<45 && ui_width(UI_POP)>0)ui_draw_rotated(gs,UI_POP,385,215,1.3f*sinf(3.14159f*pop_f/45.0f),0.05f,0x80808080);}}
             if(game_checkpoint_available(g)){   /* RESTART_CHECKPOINT (EggDefenderLevelEnd.lua): back to the wave of the last checkpoint */
                 static const int id[3]={UI_MENU,UI_RESTART,UI_RESUME};static const char *const label[3]={"MENU","REINICIAR","CHECKPOINT"};
                 static const float x[3]={230,320,410};end_buttons(id,label,3,x,322);

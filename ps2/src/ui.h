@@ -31,12 +31,14 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_SEQ=186,   /* EXPLOSION_SEQUENCE2_1-5 */
       UI_LTNG=191,   /* LIGHTNING_EXPLOSION_0, _1 (burst pack) */
       UI_FSCORE=193,UI_CHOCO=205,UI_PINK=209,UI_MINT=212,   /* FLOWER_1-7_SCORE_1, FLOWER_7_SCORE_bone, 192: GIFT_SCORE_BLUE/RED/WHITE, GOLDPOT_SCORE_1, 201: PARTICLE_CHOCO_1-4 (cake1Break), 205: PARTICLE_PINK_1-3 (cake2Break), 208: PARTICLE_MINT_1-3 (cake3Break) */
-      UI_TOTAL=215};
+      UI_KSEQ=215,UI_POP=224,   /* POWERUP_SEQUENCE_1-9, POP_PIG */
+      UI_TOTAL=225};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */
 #define UI_FX_QUAKE 5     /* EARTHQUAKE_SMOKE while Bird Quake runs */
 #define UI_FX_BURST 6     /* power-up activation smoke */
+#define UI_FX_KSLING 8    /* King Sling activation, POP_PIG */
 #define UI_FX_FSCORE 7    /* flower block score sprites */
 #define UI_FX_GIFT 4      /* episode card gift wrap burst */
 #define UI_FX_FLAG 3      /* checkpoint notice */
