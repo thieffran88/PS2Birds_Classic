@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.19"
+#define GAME_VERSION "1.9.20"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -647,7 +647,8 @@ static void render(const Game *g, int connected, int paused,int menu)
             float x,y; game_preview(g,i*0.1f,&x,&y);
             if (y>render_ground-3 || x>620) break;
             /* Dark ring and a bigger bright centre: the plain cream dot vanished on light skies. */
-            disk(x,y,4.2f,color(24,30,48));disk(x,y,2.9f,color(255,252,228));
+            if(ui_ready() && ui_width(UI_DOT)>0){disk(x,y,3.4f,color(24,30,48));ui_draw(gs,UI_DOT,x,y,1.0f,0x80808080);}   /* Slingshot.lua dotSpriteName PARTICLE_SLINGDOT */
+            else{disk(x,y,4.2f,color(24,30,48));disk(x,y,2.9f,color(255,252,228));}
         }
     }
     for(int i=0;i<game_projectile_count(g);i++){
@@ -699,9 +700,10 @@ static void render(const Game *g, int connected, int paused,int menu)
         for(int i=0;i<game_projectile_count(g) && i<16;i++){
             GameBird b;if(!game_get_projectile(g,i,&b))continue;
             if(b.collided && !prev_hit[i]){
-                static const int feather[11]={0,1,2,3,-1,-1,6,5,0,0,-2};   /* -2: the globe bird's ORANGE_FEATHER_1-3 (orangeBuff) */
+                static const int feather[11]={0,1,2,3,-1,-1,6,5,0,-3,-2};   /* -2: the globe bird's ORANGE_FEATHER_1-3 (orangeBuff) */
                 int f=b.type>=0 && b.type<11?feather[b.type]:0;
-                if(f==-2)for(int j=0;j<6;j++)SPAWN(UI_OFEATHER+rand()%3,b.x,b.y,120,0.8f,1.2f);
+                if(f==-3)for(int j=0;j<6;j++)SPAWN(UI_PFEATHER+rand()%3,b.x,b.y,120,0.8f,1.2f);   /* pinkBuff: PINK_FEATHER_1-3 */
+                else if(f==-2)for(int j=0;j<6;j++)SPAWN(UI_OFEATHER+rand()%3,b.x,b.y,120,0.8f,1.2f);
                 else if(f>=0)for(int j=0;j<6;j++)SPAWN(UI_FEATHER+f*3+rand()%3,b.x,b.y,120,0.8f,1.2f);
             }
             prev_hit[i]=b.collided;
