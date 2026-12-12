@@ -269,6 +269,7 @@ typedef struct {
     float x,y,vx,vy,angle,power,flight_time,cooldown,accumulator;
     int birds,score,pig_alive,block_alive,monkey_goals;   /* monkey_goals: how many of the goals are monkeys (Rio: they make idle sounds) */
     unsigned int events;
+    int red_seq,red_on;float red_x,red_y;   /* Egg Defender red bird: launches and its position while it charges */
     int egg_seq,quake_on;float egg_x,egg_y;   /* the last white-bird egg burst and whether Bird Quake is running */
     int homing_seq,cannon_seq,cp_seq;float cannon_x,cannon_y;   /* the last cannon shot: counter and screen position of the muzzle */int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
     float explosion_x,explosion_y; /* screen position of the last GAME_EVENT_EXPLOSION */

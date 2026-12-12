@@ -33,6 +33,7 @@ PARTICLES+=[f'BURP_BUBBLE_{i}' for i in (1,2,3,4)]   # powerPotionBubbles: the P
 PARTICLES+=['CAKE_SCORE_1']   # BirthdayCake_1's score sprite (blocks.lua), stored at SCORE_SCALE
 PARTICLES+=['DOUBLE_SCORE_1','DROP_SMALL','EGG_SHELL_1','EGG_SHELL_2','EGG_SHELL_3']   # Powerup_DoubleScore popup, dropBuff (CRACK drip), quake_smoke (Bird Quake), eggShells (white bird egg)
 PARTICLES+=['EXPLOSION','EXPLOSION_PARTICLE1']   # explosion.lua flash (stored 0.3) and powerupBurst spark (0.4)
+PARTICLES+=['FEATHER_PARTICLE%d'%i for i in (1,2,3,4,5,6)]   # redBirdPissed / redBirdPissedTrail (Egg Defender red bird charge)
 FX_BURST=['EXPLOSION_SEQUENCE2_%d'%i for i in (1,2,3,4,5)]   # powerupBuff smoke animation at a power-up activation
 FX_QUAKE=['EARTHQUAKE_SMOKE']   # quake_smoke (Bird Quake); loaded while the quake runs
 FX_GIFT=['GIFT_WRAP_PAPER_%d'%i for i in (1,2,3,4,5,6)]+['EPISODE_CARD_GIFT_WRAP_RIBBON_1','EPISODE_CARD_GIFT_WRAP_RIBBON2']+['EPISODE_CARD_GIFT_WRAP_RIBBON_%d'%i for i in range(3,12)]   # giftBoxUnwrapBuff (Birdday episode card); loaded while the card bursts

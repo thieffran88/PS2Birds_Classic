@@ -14,20 +14,20 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_SCORE_1K_BLUE=66,UI_SCORE_1K_ORANGE=67,UI_SCORE_1K_PINK=68,UI_SCORE_3K_GREEN=69,UI_SCORE_3K_ORANGE=70,   /* blocks.lua block score sprites */
       UI_ELECTRO=71,UI_PUFF=76,   /* BUBBLE_PARTICLE1-5 (powerPotionExplosion, superSeedActivationBurst) */
       UI_BURP=81,   /* BURP_BUBBLE_1-4 (powerPotionBubbles) */
-      UI_SCORE_CAKE=85,UI_DOUBLE=86,UI_DROP=87,UI_SHELL=88,UI_FLASH=91,UI_SPARK=92,   /* DOUBLE_SCORE_1, DROP_SMALL, EARTHQUAKE_SMOKE, EGG_SHELL_1-3 */   /* CAKE_SCORE_1 */
-      UI_COUNT=93,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
-      UI_POTION_BROKEN=93,UI_POTION_BLACK=95,UI_POTION_BLUE=99,UI_POTION_ORANGE=103,UI_POTION_EXPA=107,UI_POTION_MULTI=110,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
-      UI_FLAME=112,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
-      UI_BUBBLE=118,UI_CANNON=123   /* CANNON_PARTICLE_1-3 (cannonShotExplosion) */,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
-      UI_AMBER=126,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
-      UI_AMETHYST=129,   /* AMETHYST_PARTICLE_1-4 */
-      UI_BAT=133,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_ELECTRIC=136,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_FLAG=142,UI_FLAG_EFFECT=143,   /* CHECKPOINT_FLAG, CHECKPOINT_FLAG_EFFECT */
-      UI_PAPER=144,UI_RIBBON=150,   /* GIFT_WRAP_PAPER_1-6, EPISODE_CARD_GIFT_WRAP_RIBBON (1,2,3-11) */
-      UI_QSMOKE=161,   /* EARTHQUAKE_SMOKE, own pack */
-      UI_SEQ=162,   /* EXPLOSION_SEQUENCE2_1-5 */
-      UI_TOTAL=167};
+      UI_SCORE_CAKE=85,UI_DOUBLE=86,UI_DROP=87,UI_SHELL=88,UI_FLASH=91,UI_SPARK=92,UI_RFEATHER=93,   /* DOUBLE_SCORE_1, DROP_SMALL, EARTHQUAKE_SMOKE, EGG_SHELL_1-3 */   /* CAKE_SCORE_1 */
+      UI_COUNT=99,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
+      UI_POTION_BROKEN=99,UI_POTION_BLACK=101,UI_POTION_BLUE=105,UI_POTION_ORANGE=109,UI_POTION_EXPA=113,UI_POTION_MULTI=116,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
+      UI_FLAME=118,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
+      UI_BUBBLE=124,UI_CANNON=129   /* CANNON_PARTICLE_1-3 (cannonShotExplosion) */,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
+      UI_AMBER=132,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_AMETHYST=135,   /* AMETHYST_PARTICLE_1-4 */
+      UI_BAT=139,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
+      UI_ELECTRIC=142,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_FLAG=148,UI_FLAG_EFFECT=149,   /* CHECKPOINT_FLAG, CHECKPOINT_FLAG_EFFECT */
+      UI_PAPER=150,UI_RIBBON=156,   /* GIFT_WRAP_PAPER_1-6, EPISODE_CARD_GIFT_WRAP_RIBBON (1,2,3-11) */
+      UI_QSMOKE=167,   /* EARTHQUAKE_SMOKE, own pack */
+      UI_SEQ=168,   /* EXPLOSION_SEQUENCE2_1-5 */
+      UI_TOTAL=173};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */

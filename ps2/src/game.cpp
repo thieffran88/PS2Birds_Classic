@@ -1357,7 +1357,7 @@ static void tick(Game *g) {
             float k=1-p->red_delay/RED_SPECIAL_DELAY;step=dt*fmaxf(0.02f,1-k*(2-k));
             if((p->red_delay-=dt)<=0){
                 b2Vec2 d=p->red_aim-p->bird->GetPosition();if(d.Normalize()<0.01f)d.Set(1,0);
-                p->bird->SetLinearVelocity(RED_SPECIAL_SPEED*d);p->red_fly=true;
+                p->bird->SetLinearVelocity(RED_SPECIAL_SPEED*d);p->red_fly=true;g->red_seq++;
                 if(p->red_target>=0 && p->bodies[p->red_target])red_notify(p,p->red_target,true);
             }
         }
@@ -1365,6 +1365,7 @@ static void tick(Game *g) {
     }
     p->age+=dt;p->damage_contact_count=0;p->world.Step(step,8,3);g->events|=p->hit_events;p->hit_events=0;if(p->cp_new){p->cp_new=0;cp_level=g->level;cp_wave=p->current_wave;cp_pigs=g->pig_alive;cp_birds=g->birds;cp_score=g->score;cp_blocks=g->block_alive;g->cp_seq++;}
     g->quake_on=p->quake_time>0;
+    g->red_on=p->red_fly && p->bird;if(g->red_on){b2Vec2 b=p->bird->GetPosition();g->red_x=g->view_x+b.x*g->view_scale;g->red_y=g->view_y+b.y*g->view_scale;}
     if(p->cannon_flag){p->cannon_flag=0;g->cannon_seq++;g->cannon_x=g->view_x+p->cannon_at.x*g->view_scale;g->cannon_y=g->view_y+p->cannon_at.y*g->view_scale;}
     /* A stage whose pieces are all at rest for a second is put to sleep as a whole. Box2D does it by itself, but a heavy contraption of
        jointed pieces (Rio Timber Tumble 20) never meets its sleep test and its 100 awake bodies cost every step; a touch wakes them again. */
