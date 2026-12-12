@@ -58,6 +58,7 @@ def compose(z,frames,compo,name,factor):
                 p=((oy-y0+r)*W+ox-x0+c)*4;b=out[p+3]
                 for k in range(3):out[p+k]=round((s[q+k]*a+out[p+k]*(255-a))/255) if b else s[q+k]
                 out[p+3]=min(255,a+b*(255-a)//255)
+    if tile*2<W:tile=W   # a composite of scattered elements (no wide base sprite): its own width is the period, not its first sprite's
     return out,W,H,y0,x0,tile
 _STATE={}
 def _init(apk):
