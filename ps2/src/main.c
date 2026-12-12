@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.10"
+#define GAME_VERSION "1.9.11"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -178,6 +178,7 @@ static unsigned int visual_frame;
 static int monkeys_laugh;   /* unused since the Rio left (kept so the ELF stays identical) */
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
 static void ui_fx_for_level(const Game *g);
+static int act_seq;   /* power-up activations (L2 / R2): powerupBurst sparks + powerupBuff smoke */
 static int elec_on,elec_loaded;   /* the electricity pack is in VRAM while a Short Fuse bird burns */
 static void bird(float x,float y,float radius,int type,float angle,int collided,float fuse,int special_used)
 {
@@ -693,7 +694,7 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         for(int i=game_projectile_count(g);i<16;i++)prev_hit[i]=0;
         /* explosionBuff: clouds EXPLOSION_CLOUD_1-6 spread from the blast, growing as they fade. */
-        if((g->events&GAME_EVENT_EXPLOSION) && g->explosion_x>-200 && g->explosion_x<840 && g->explosion_y>-200 && g->explosion_y<650)for(int i=0;i<8;i++)SPAWN(UI_CLOUD+rand()%6,g->explosion_x,g->explosion_y,70,2.2f,0.8f);
+        if((g->events&GAME_EVENT_EXPLOSION) && g->explosion_x>-200 && g->explosion_x<840 && g->explosion_y>-200 && g->explosion_y<650)for(int i=0;i<8;i++)SPAWN(UI_CLOUD+rand()%6,g->explosion_x,g->explosion_y,70,2.2f,0.8f);{SPAWN(UI_FLASH,g->explosion_x,g->explosion_y,0,5.2f,0.25f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=11.0f;}   /* particles/explosion.lua */
         /* VialEffects.lua: a broken vial scatters AB_POTION_BROKEN1/2 glass (vialGlassBuff) and a coloured smoke puff (vial*SmokeBuff); the pigs it marked
            keep puffing that smoke (orange: vialOrangeSmokeBuff, pink: vialBlackSmokeBuff) with a top buff (EXPA / SKULL-like ring) until they pop. */
         {
@@ -734,6 +735,12 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         {   /* EggDefenderScoreHud.lua: CHECKPOINT_FLAG with CHECKPOINT_FLAG_EFFECT when a checkpoint is created (a wave after the first arrives) */
             {   /* eggShells (white bird egg burst), quake_smoke (Bird Quake), dropBuff (ambient drip of the CRACK blocks), Powerup_DoubleScore popup sprite */
+                {static int last_act=-1;static float burst_hold;static int bl;
+                 if(last_act<0 || act_seq<last_act)last_act=act_seq;
+                 if(act_seq!=last_act){last_act=act_seq;burst_hold=1.2f;
+                    for(int n=0;n<40;n++){float an=(rand()%628)/100.0f,v=(125+rand()%375)*0.6f;SPAWN(UI_SPARK,g->x,g->y,0,1.56f*(0.5f+(rand()%150)/100.0f),1.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=cosf(an)*v;part[l].vy=sinf(an)*v;part[l].spin=(rand()%160-80)/10.0f;}
+                    SPAWN(UI_SEQ,g->x,g->y,0,2.08f,0.72f);{int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=0;}}
+                 if(burst_hold>0 && !paused){if(!bl){ui_fx_select(UI_FX_BURST);bl=1;}burst_hold-=dt;if(burst_hold<=0){ui_fx_for_level(g);bl=0;}}}
                 static int last_egg=-1;static float quake_t,drip_t[64];
                 if(last_egg<0 || g->egg_seq<last_egg)last_egg=g->egg_seq;
                 if(g->egg_seq!=last_egg){last_egg=g->egg_seq;for(int n=0;n<6;n++){SPAWN(UI_SHELL+rand()%3,g->egg_x,g->egg_y,0,1.0f,1.5f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%120-60)*0.8f;part[l].vy=(rand()%120-60)*0.8f;part[l].spin=(rand()%80-40)/10.0f;}}
@@ -757,9 +764,10 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
+            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5)?-10.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
+            if(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5){int fr=(int)((1-part[i].life/part[i].max)*5);part[i].sprite=UI_SEQ+(fr>4?4:fr);}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite==UI_FLASH?t:part[i].sprite==UI_SPARK?(0.2f+0.8f*t):1.0f)*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
@@ -1229,8 +1237,8 @@ int main(int argc,char **argv)
         if ((state==PAD_STATE_DISCONN || state==PAD_STATE_ERROR) && previously_connected) paused=1;
         if(pressed & PAD_R3){audio_toggle();music_set_enabled(!strcmp(audio_status(),"SOM LIGADO"));}
         if(pressed & PAD_L1)save_mc_request();
-        if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g))audio_play(SFX_EXPLOSION);
-        if(!menu && !paused && (pressed & PAD_R2) && game_use_homing(&g))audio_play(SFX_EXPLOSION);
+        if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
+        if(!menu && !paused && (pressed & PAD_R2) && game_use_homing(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(pressed & PAD_SELECT){menu=!menu;menu_open(&menu_state,g.level);audio_play(menu?SFX_MENU_MOVE:SFX_MENU_BACK);}
         if(menu){
             unsigned keys=((pressed&PAD_UP)?MENU_KEY_UP:0)|((pressed&PAD_DOWN)?MENU_KEY_DOWN:0)|((pressed&PAD_LEFT)?MENU_KEY_LEFT:0)|((pressed&PAD_RIGHT)?MENU_KEY_RIGHT:0)

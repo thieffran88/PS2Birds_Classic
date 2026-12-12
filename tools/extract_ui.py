@@ -32,6 +32,8 @@ PARTICLES+=[f'BUBBLE_PARTICLE{i}' for i in (1,2,3,4,5)]   # powerPotionExplosion
 PARTICLES+=[f'BURP_BUBBLE_{i}' for i in (1,2,3,4)]   # powerPotionBubbles: the Power Potion bird's rising bubbles
 PARTICLES+=['CAKE_SCORE_1']   # BirthdayCake_1's score sprite (blocks.lua), stored at SCORE_SCALE
 PARTICLES+=['DOUBLE_SCORE_1','DROP_SMALL','EGG_SHELL_1','EGG_SHELL_2','EGG_SHELL_3']   # Powerup_DoubleScore popup, dropBuff (CRACK drip), quake_smoke (Bird Quake), eggShells (white bird egg)
+PARTICLES+=['EXPLOSION','EXPLOSION_PARTICLE1']   # explosion.lua flash (stored 0.3) and powerupBurst spark (0.4)
+FX_BURST=['EXPLOSION_SEQUENCE2_%d'%i for i in (1,2,3,4,5)]   # powerupBuff smoke animation at a power-up activation
 FX_QUAKE=['EARTHQUAKE_SMOKE']   # quake_smoke (Bird Quake); loaded while the quake runs
 FX_GIFT=['GIFT_WRAP_PAPER_%d'%i for i in (1,2,3,4,5,6)]+['EPISODE_CARD_GIFT_WRAP_RIBBON_1','EPISODE_CARD_GIFT_WRAP_RIBBON2']+['EPISODE_CARD_GIFT_WRAP_RIBBON_%d'%i for i in range(3,12)]   # giftBoxUnwrapBuff (Birdday episode card); loaded while the card bursts
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
@@ -136,9 +138,9 @@ def extract(apk,out):
             rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name);return rgba,w,h
         for name in PARTICLES:
             rgba,w,h=load(name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.3 if name=='EXPLOSION' else 0.4 if name=='EXPLOSION_PARTICLE1' else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
-        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE):
+        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
                 items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]

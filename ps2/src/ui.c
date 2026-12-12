@@ -11,7 +11,7 @@
 
 static char path[256]="UI.BIN";
 static GSTEXTURE page,fxtex;static int ready,fx_ok,fx_loaded=-2,fx_packs;static unsigned short rects[UI_TOTAL][4];
-static unsigned char *fx_data;static unsigned fx_first[6],fx_count[6],fx_zoom[6],fx_off;   /* UI_FX.BIN in memory: per pack first id, count, zoom*256 */
+static unsigned char *fx_data;static unsigned fx_first[7],fx_count[7],fx_zoom[7],fx_off;   /* UI_FX.BIN in memory: per pack first id, count, zoom*256 */
 static unsigned fxclut[256] __attribute__((aligned(64)));
 static char fx_path[256]="UI_FX.BIN";
 static unsigned clut[256] __attribute__((aligned(64)));
@@ -65,7 +65,7 @@ int ui_init(GSGLOBAL *gs){
             close(fd2);
             unsigned np=fx_data && got==m?rd32(fx_data+8):0,ns=fx_data && got==m?rd32(fx_data+12):0;
             unsigned hd=(16+8*np+8*ns+63)/64*64;
-            if(fx_data && got==m && !memcmp(fx_data,"PBFX",4) && rd32(fx_data+4)==1 && np>=1 && np<=6 && ns==UI_TOTAL-UI_COUNT && (unsigned long)m==hd+np*(1024+128*128)){
+            if(fx_data && got==m && !memcmp(fx_data,"PBFX",4) && rd32(fx_data+4)==1 && np>=1 && np<=7 && ns==UI_TOTAL-UI_COUNT && (unsigned long)m==hd+np*(1024+128*128)){
                 for(unsigned p=0;p<np;p++){fx_first[p]=rd32(fx_data+16+8*p)|0;fx_count[p]=(fx_first[p]>>16)&0xFFFF;fx_zoom[p]=(unsigned)(fx_data[16+8*p+4]|(fx_data[16+8*p+5]<<8));fx_first[p]&=0xFFFF;}
                 for(unsigned i=0;i<ns;i++)for(int k=0;k<4;k++)rects[UI_COUNT+i][k]=(unsigned short)(fx_data[16+8*np+8*i+2*k]|(fx_data[17+8*np+8*i+2*k]<<8));
                 fx_packs=(int)np;fx_off=hd;fx_ok=1;
