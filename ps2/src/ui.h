@@ -18,21 +18,23 @@ enum {UI_STAR_1,UI_STAR_2,UI_STAR_3,UI_NEW_HIGHSCORE,UI_MENU,UI_RESTART,UI_NEXT,
       UI_COUNT=99,   /* core sprites (UI.BIN, always in VRAM); the ids from here on are the effect packs of UI_FX.BIN */
       UI_POTION_BROKEN=99,UI_POTION_BLACK=101,UI_POTION_BLUE=105,UI_POTION_ORANGE=109,UI_POTION_EXPA=113,UI_POTION_MULTI=116,   /* AB_POTION_*: vial glass (2), smoke (4 each) and top buffs */
       UI_FLAME=118,   /* BLACK_FLAME_TOP_1-6 (Bunsen burner), in the potions pack */
-      UI_BUBBLE=124,UI_CANNON=129,UI_FPART=132   /* CANNON_PARTICLE_1-3 (cannonShotExplosion) */,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
-      UI_AMBER=139,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
-      UI_AMETHYST=142,   /* AMETHYST_PARTICLE_1-4 */
-      UI_BAT=146,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
-      UI_ELECTRIC=149,   /* ELECTRIC_BUGALOO_1-6 */
-      UI_FLAG=155,UI_FLAG_EFFECT=156,   /* CHECKPOINT_FLAG, CHECKPOINT_FLAG_EFFECT */
-      UI_PAPER=157,UI_RIBBON=163,   /* GIFT_WRAP_PAPER_1-6, EPISODE_CARD_GIFT_WRAP_RIBBON (1,2,3-11) */
-      UI_QSMOKE=174,   /* EARTHQUAKE_SMOKE, own pack */
-      UI_SEQ=175,   /* EXPLOSION_SEQUENCE2_1-5 */
-      UI_TOTAL=180};
+      UI_BUBBLE=124,UI_CANNON=129,UI_PETAL=132,UI_FPART=136   /* CANNON_PARTICLE_1-3 (cannonShotExplosion) */,   /* BP_BUBBLE_PARTICLE_1-5 (growing bubble), in the potions pack */
+      UI_AMBER=143,   /* AMBER_PARTICLE_1-3 (INGAME_BLOCKS_2) */
+      UI_AMETHYST=146,   /* AMETHYST_PARTICLE_1-4 */
+      UI_BAT=150,   /* BAT_FRAME_1-3 (batBuff.lua, animated) */
+      UI_ELECTRIC=153,   /* ELECTRIC_BUGALOO_1-6 */
+      UI_FLAG=159,UI_FLAG_EFFECT=160,   /* CHECKPOINT_FLAG, CHECKPOINT_FLAG_EFFECT */
+      UI_PAPER=161,UI_RIBBON=167,   /* GIFT_WRAP_PAPER_1-6, EPISODE_CARD_GIFT_WRAP_RIBBON (1,2,3-11) */
+      UI_QSMOKE=178,   /* EARTHQUAKE_SMOKE, own pack */
+      UI_SEQ=179,   /* EXPLOSION_SEQUENCE2_1-5 */
+      UI_FSCORE=184,   /* FLOWER_1-7_SCORE_1, FLOWER_7_SCORE_bone */
+      UI_TOTAL=192};
 #define UI_FX_NONE (-1)
 #define UI_FX_POTIONS 0   /* AB_POTION_* */
 #define UI_FX_ELECTRIC 2  /* ELECTRIC_BUGALOO, while a Short Fuse bird burns */
 #define UI_FX_QUAKE 5     /* EARTHQUAKE_SMOKE while Bird Quake runs */
 #define UI_FX_BURST 6     /* power-up activation smoke */
+#define UI_FX_FSCORE 7    /* flower block score sprites */
 #define UI_FX_GIFT 4      /* episode card gift wrap burst */
 #define UI_FX_FLAG 3      /* checkpoint notice */
 #define UI_FX_GEMS 1      /* AMBER, AMETHYST, BAT */

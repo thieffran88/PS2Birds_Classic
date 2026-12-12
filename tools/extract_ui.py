@@ -34,6 +34,7 @@ PARTICLES+=['CAKE_SCORE_1']   # BirthdayCake_1's score sprite (blocks.lua), stor
 PARTICLES+=['DOUBLE_SCORE_1','DROP_SMALL','EGG_SHELL_1','EGG_SHELL_2','EGG_SHELL_3']   # Powerup_DoubleScore popup, dropBuff (CRACK drip), quake_smoke (Bird Quake), eggShells (white bird egg)
 PARTICLES+=['EXPLOSION','EXPLOSION_PARTICLE1']   # explosion.lua flash (stored 0.3) and powerupBurst spark (0.4)
 PARTICLES+=['FEATHER_PARTICLE%d'%i for i in (1,2,3,4,5,6)]   # redBirdPissed / redBirdPissedTrail (Egg Defender red bird charge)
+FX_FSCORE=['FLOWER_%d_SCORE_1'%i for i in (1,2,3,4,5,6,7)]+['FLOWER_7_SCORE_bone']   # block score sprites (blocks.lua flowers, Dino fruit/necklace); loaded in levels with those blocks
 FX_BURST=['EXPLOSION_SEQUENCE2_%d'%i for i in (1,2,3,4,5)]   # powerupBuff smoke animation at a power-up activation
 FX_QUAKE=['EARTHQUAKE_SMOKE']   # quake_smoke (Bird Quake); loaded while the quake runs
 FX_GIFT=['GIFT_WRAP_PAPER_%d'%i for i in (1,2,3,4,5,6)]+['EPISODE_CARD_GIFT_WRAP_RIBBON_1','EPISODE_CARD_GIFT_WRAP_RIBBON2']+['EPISODE_CARD_GIFT_WRAP_RIBBON_%d'%i for i in range(3,12)]   # giftBoxUnwrapBuff (Birdday episode card); loaded while the card bursts
@@ -45,6 +46,7 @@ FX_POTIONS+=[f'BLACK_FLAME_TOP_{i}' for i in (1,2,3,4,5,6)]   # lab Bunsen burne
 FX_POTIONS+=[f'BP_BUBBLE_PARTICLE_{i}' for i in (1,2,3,4,5)]   # the bubble gun's bubble growing at the muzzle (EggDefenderGadget_BubbleGun.lua + blocks.lua BP_BUBBLE)
 
 FX_POTIONS+=['CANNON_PARTICLE_1','CANNON_PARTICLE_2','CANNON_PARTICLE_3']   # cannonShotExplosion (Egg Defender cannons); those levels always load this pack
+FX_POTIONS+=['FLOWER_PARTICLE_1','FLOWER_PARTICLE_2','FLOWER_BLUE_PARTICLE','FLOWER_RED_PARTICLE']   # flowerBuffBlue / flowerBuffRed petals (Egg Defender FlowerBlue / FlowerRed blocks)
 FX_POTIONS+=['FLAME_PARTICLE_%d'%i for i in (1,2,3,4,5,6,7)]   # BP_CANNON_FUSE_FLAME (Egg Defender cannon fuse, EggDefenderGadget_Cannon.lua); same pack as the cannon puff
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
@@ -142,7 +144,7 @@ def extract(apk,out):
             rgba,w,h=load(name)
             rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.3 if name=='EXPLOSION' else 0.4 if name=='EXPLOSION_PARTICLE1' else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
-        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST):
+        for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST,FX_FSCORE):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
                 items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f)) for n,rgba,w,h in full]]

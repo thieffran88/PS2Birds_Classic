@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.14"
+#define GAME_VERSION "1.9.15"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -680,6 +680,10 @@ static void render(const Game *g, int connected, int paused,int menu)
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
                 else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
                 else if(((pp->material>>16)&255)==3){for(int i=0;i<5;i++){SPAWN(UI_BAT,pp->x,pp->y,60,1.0f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vy=-60-rand()%60;part[_l].angle=0;part[_l].spin=0;}}base=-1;}      /* batBuff.lua: bats fly up */   /* amberBreak.lua */
+                else if(((pp->material>>16)&255)==4 || ((pp->material>>16)&255)==5){   /* flowerBuffBlue / flowerBuffRed: petals fan upwards */
+                    for(int i=0;i<3;i++){int r3=rand()%3,spr=r3==2?UI_PETAL+(((pp->material>>16)&255)==4?2:3):UI_PETAL+r3;
+                        SPAWN(spr,pp->x,pp->y,0,1.0f,0.7f);{int _l=(next+PARTICLES-1)%PARTICLES;float an=(-135+rand()%90)*0.01745329f,v=(75+rand()%135)*0.62f;part[_l].vx=cosf(an)*v;part[_l].vy=sinf(an)*v;part[_l].spin=(rand()%100-50)/10.0f;}}
+                    base=-1;}
                 if(base>=0)for(int i=0;i<6;i++)SPAWN(base+rand()%kinds,pp->x,pp->y,160,0.9f,0.9f);
             }
         }
@@ -750,7 +754,7 @@ static void render(const Game *g, int connected, int paused,int menu)
                 if(g->egg_seq!=last_egg){last_egg=g->egg_seq;for(int n=0;n<6;n++){SPAWN(UI_SHELL+rand()%3,g->egg_x,g->egg_y,0,1.0f,1.5f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%120-60)*0.8f;part[l].vy=(rand()%120-60)*0.8f;part[l].spin=(rand()%80-40)/10.0f;}}
                 {static float qhold;static int ql;if(g->quake_on)qhold=2.5f;if(qhold>0 && !paused){if(!ql){ui_fx_select(UI_FX_QUAKE);ql=1;}qhold-=dt;if(qhold<=0){ui_fx_for_level(g);ql=0;}}}   /* the smoke lives in its own pack, loaded while the quake runs */
                 if(g->quake_on && !paused && !menu){quake_t-=dt;if(quake_t<=0){quake_t=0.72f;for(int n=0;n<2;n++){SPAWN(UI_QSMOKE,rand()%640,g->ground_y-(rand()%100),0,0.5f+(rand()%30)/100.0f,2.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%40-20);part[l].vy=-(rand()%30);part[l].spin=(rand()%100-50)/10.0f;}}}
-                {static float fl_t;fl_t+=dt;   /* BP_CANNON_FUSE_FLAME: FLAME_PARTICLE_1/4/5 flicker at the breech while the cannon's fuse burns */
+                {static float fl_t;fl_t+=dt;/*TEST*/{static int tf;tf++;if(tf==400)ui_fx_select(UI_FX_FSCORE);if(tf<400)for(int k=0;k<4;k++)ui_draw(gs,UI_PETAL+k,100+k*40,120,2.0f,0x80808080);else for(int k=0;k<8;k++)ui_draw(gs,UI_FSCORE+k,150+(k%4)*110,100+(k/4)*50,0.9f,0x80808080);}   /* BP_CANNON_FUSE_FLAME: FLAME_PARTICLE_1/4/5 flicker at the breech while the cannon's fuse burns */
                  for(int i=0;i<game_object_count(g);i++){GameObject o;if(!game_get_object(g,i,&o) || !o.alive || !o.anim)continue;
                     static const int fr[3]={0,3,4};float c=cosf(o.angle),s=sinf(o.angle);
                     ui_draw(gs,UI_FPART+fr[(int)(fl_t*12+i)%3],o.x+c*o.width*0.42f,o.y+s*o.width*0.42f-o.height*0.35f,0.8f,0x80808080);}}
@@ -772,10 +776,10 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?0.0f:(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5)?-10.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
+            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?0.0f:(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5)?-10.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_FLAME)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
             if(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5){int fr=(int)((1-part[i].life/part[i].max)*5);part[i].sprite=UI_SEQ+(fr>4?4:fr);}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?t:part[i].sprite==UI_FLASH?t:part[i].sprite==UI_SPARK?(0.2f+0.8f*t):1.0f)*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?t:part[i].sprite==UI_FLASH?t:part[i].sprite==UI_SPARK?(0.2f+0.8f*t):1.0f)*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_FLAME))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
@@ -783,7 +787,10 @@ static void render(const Game *g, int connected, int paused,int menu)
     for(int k=0;k<GAME_POPUPS && font_ready();k++){
         const GamePopup *pp=&g->popups[k];float sc=game_popup_scale(pp);if(sc<=0)continue;
         if((g->shop_mask&SHOP_DOUBLE) && pp->kind==POPUP_PIECE && ui_ready())ui_draw(gs,UI_DOUBLE,pp->x+18,pp->y-14,sc*0.9f*(0.75f/0.4f),0x80808080);   /* Powerup_DoubleScore: doubleScoreSprite beside the score */
-        if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=1 && ((pp->material>>8)&255)<=5 && ui_ready()){   /* the block's own score sprite instead of the number */
+        if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=7 && ((pp->material>>8)&255)<=14 && ui_ready() && ui_width(UI_FSCORE+((pp->material>>8)&255)-7)>0){   /* FLOWER_n_SCORE_1 (pack UI_FX_FSCORE) */
+            ui_draw(gs,UI_FSCORE+((pp->material>>8)&255)-7,pp->x,pp->y,sc*0.9f,0x80808080);continue;
+        }
+        if(pp->kind==POPUP_PIECE && ((pp->material>>8)&255)>=1 && ((pp->material>>8)&255)<=6 && ui_ready()){   /* the block's own score sprite instead of the number */
             ui_draw(gs,((pp->material>>8)&255)==6?UI_SCORE_CAKE:UI_SCORE_1K_BLUE+((pp->material>>8)&255)-1,pp->x,pp->y,sc*0.9f*(0.75f/0.4f),0x80808080);continue;
         }
         if(pp->kind!=POPUP_PIECE && ui_ready()){
@@ -1082,6 +1089,7 @@ static void ui_fx_for_level(const Game *g){
     for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
         if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
+        if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */
