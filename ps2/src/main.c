@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.9"
+#define GAME_VERSION "1.9.10"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -540,6 +540,16 @@ static void menu_screens(const Game *g)
             menu_gfx_draw(gs,MG_STARBOX,x,y+78*k,k,0x80808080);
             snprintf(line,sizeof(line),"%d/%d",stars,size*3);font_draw(gs,FONT_BASIC,x,y+80*k,0.75f*k,FONT_CENTER,0x80808080,line);
         }
+        {   /* EpisodeButtonUGC.lua: the Birdday gift-wrapped card bursts into paper and ribbon pieces (giftBoxUnwrapBuff) the first time it is reached */
+            static struct {float x,y,vx,vy,a,s,life,sc;int id;} gp[40];static int gp_done;
+            const char *t=menu_episode_name(m->episode);
+            if(!gp_done && ui_ready() && !strcmp(t,"BIRDDAY") && menu_episode_first(m->episode)<g->unlocked){
+                gp_done=1;for(int i=0;i<40;i++){float an=(rand()%628)/100.0f,v=90+rand()%160;gp[i].x=320;gp[i].y=202;gp[i].vx=cosf(an)*v;gp[i].vy=sinf(an)*v-60;gp[i].a=an;gp[i].s=(rand()%100-50)/10.0f;gp[i].life=1.4f+(rand()%60)/100.0f;gp[i].sc=0.19f*(0.7f+(rand()%70)/100.0f);gp[i].id=UI_PAPER+rand()%17;}ui_fx_select(UI_FX_GIFT);
+            }
+            {int any=0;for(int i=0;i<40;i++)if(gp[i].life>0)any=1;static int was;if(was && !any)ui_fx_select(UI_FX_NONE);was=any;}
+            for(int i=0;i<40;i++){if(gp[i].life<=0)continue;gp[i].life-=1.0f/60;gp[i].vy+=200.0f/60;gp[i].x+=gp[i].vx/60;gp[i].y+=gp[i].vy/60;gp[i].a+=gp[i].s/60;
+                unsigned al=(unsigned)(0x80*(gp[i].life<0.4f?gp[i].life/0.4f:1));ui_draw_rotated(gs,gp[i].id,gp[i].x,gp[i].y,gp[i].sc,gp[i].a,0x00808080u|(al<<24));}
+        }
         if(m->episode>0)menu_gfx_draw(gs,MG_ARROW_LEFT,30,202,1.0f,0x80808080);
         if(m->episode<n-1)menu_gfx_draw(gs,MG_ARROW_RIGHT,610,202,1.0f,0x80808080);
         hint(380,412,1,1,color(255,255,255),"{PADLR} EPISÓDIO   {X} ABRIR   {O} VOLTAR");
@@ -727,6 +737,7 @@ static void render(const Game *g, int connected, int paused,int menu)
                 static int last_egg=-1;static float quake_t,drip_t[64];
                 if(last_egg<0 || g->egg_seq<last_egg)last_egg=g->egg_seq;
                 if(g->egg_seq!=last_egg){last_egg=g->egg_seq;for(int n=0;n<6;n++){SPAWN(UI_SHELL+rand()%3,g->egg_x,g->egg_y,0,1.0f,1.5f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%120-60)*0.8f;part[l].vy=(rand()%120-60)*0.8f;part[l].spin=(rand()%80-40)/10.0f;}}
+                {static float qhold;static int ql;if(g->quake_on)qhold=2.5f;if(qhold>0 && !paused){if(!ql){ui_fx_select(UI_FX_QUAKE);ql=1;}qhold-=dt;if(qhold<=0){ui_fx_for_level(g);ql=0;}}}   /* the smoke lives in its own pack, loaded while the quake runs */
                 if(g->quake_on && !paused && !menu){quake_t-=dt;if(quake_t<=0){quake_t=0.72f;for(int n=0;n<2;n++){SPAWN(UI_QSMOKE,rand()%640,g->ground_y-(rand()%100),0,0.5f+(rand()%30)/100.0f,2.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%40-20);part[l].vy=-(rand()%30);part[l].spin=(rand()%100-50)/10.0f;}}}
                 if(!paused && !menu)for(int i=0;i<game_object_count(g) && i<64;i++){
                     GameObject o;if(!game_get_object(g,i,&o) || !o.alive || !o.definition || strcmp(o.definition,"CRACK"))continue;
@@ -748,7 +759,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             if(part[i].life<=0)continue;
             if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=(part[i].sprite>=UI_BAT?0.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
-            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite==UI_QSMOKE?(0.75f/0.2f)*(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
+            ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_AMBER))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
         }
     }
     /* gamelogic.lua floating scores: pieces in FONT_SCORE; pigs (5K_GREEN) and the birds left
@@ -1148,8 +1159,7 @@ int main(int argc,char **argv)
        (the Rovio logo) is on screen, so the black screen at start is as short as it can be. */
     int late_init=0;
     u32 old_buttons=0;
-    int paused=0, previously_connected=0, analog_requested=0,menu=1;menu_state.screen=MENU_MAIN;menu_state.episode=0;menu_state.level=0;
-    u64 previous_time=GetTimerSystemTime();
+    int paused=0, previously_connected=0, analog_requested=0,menu=1;menu_state.screen=MENU_MAIN;menu_state.episode=0;menu_state.level=0;    u64 previous_time=GetTimerSystemTime();
     for (;;) {
         u64 now=GetTimerSystemTime();u32 elapsed_seconds,elapsed_us;
         TimerBusClock2USec(now-previous_time,&elapsed_seconds,&elapsed_us);previous_time=now;
