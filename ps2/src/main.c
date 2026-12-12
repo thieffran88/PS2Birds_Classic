@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.16"
+#define GAME_VERSION "1.9.17"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -179,6 +179,7 @@ static int monkeys_laugh;   /* unused since the Rio left (kept so the ELF stays 
 static float render_scale,render_pixels,render_ground,render_sling_x,render_sling_y;
 static void ui_fx_for_level(const Game *g);
 static int act_seq;   /* power-up activations (L2 / R2): powerupBurst sparks + powerupBuff smoke */
+static int lt_on,lt_loaded;   /* LIGHTNING_EXPLOSION_* (burst pack) shown on electrocuted pigs */
 static int elec_on,elec_loaded;   /* the electricity pack is in VRAM while a Short Fuse bird burns */
 static void bird(float x,float y,float radius,int type,float angle,int collided,float fuse,int special_used)
 {
@@ -214,6 +215,9 @@ static void pig(const GameObject *o)
     /* The king pig frames are stored at half resolution. */
     float scale=(render_scale/render_pixels)*(!strcmp(set->name,"KingPiglette")?SPRITE_MASK_SCALE:1);
     sprite_draw(gs,id,o->x,o->y,scale,0);
+    /* BlackBirdAbility.lua: an electrocuted pig flickers with LIGHTNING_EXPLOSION_0 (random scale 0.5-2, random angle, redrawn every few frames). */
+    if(o->anim==2){static unsigned lt;lt++;lt_on=1;ui_fx_select(UI_FX_BURST);
+        if(ui_width(UI_LTNG)>0){const float s=0.55f+((lt/3+(unsigned)(o->x*7))%7)*0.16f;ui_draw_rotated(gs,UI_LTNG,o->x,o->y,s,((lt/3)%5)*0.35f,0x80808080);}}
 }
 typedef struct {const char *name;int frames[4];} BlockSprites;
 static const BlockSprites block_sprites[]={
@@ -650,6 +654,8 @@ static void render(const Game *g, int connected, int paused,int menu)
         GameBird projectile;if(game_get_projectile(g,i,&projectile))bird(projectile.x,projectile.y,6*projectile.scale,projectile.type,projectile.angle,projectile.collided,projectile.fuse,projectile.special_used);
     }
     if(elec_loaded && !elec_on){ui_fx_for_level(g);elec_loaded=0;}else if(elec_on)elec_loaded=1;   /* back to the level's own pack once the fuse is gone */
+    if(lt_loaded && !lt_on){ui_fx_for_level(g);lt_loaded=0;}else if(lt_on)lt_loaded=1;
+    lt_on=0;
     elec_on=0;
     GameBlast blast;
     if(game_get_blast(g,&blast)){
@@ -743,19 +749,21 @@ static void render(const Game *g, int connected, int paused,int menu)
                  if(last_red<0 || g->red_seq<last_red)last_red=g->red_seq;
                  if(g->red_seq!=last_red){last_red=g->red_seq;for(int n=0;n<30;n++){float an=(rand()%628)/100.0f,v=(100+rand()%100)*0.625f;SPAWN(UI_RFEATHER+rand()%6,g->red_x,g->red_y,0,1.4f+(rand()%140)/100.0f,0.9f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=cosf(an)*v;part[l].vy=sinf(an)*v;part[l].spin=(rand()%100-50)/10.0f;}}
                  if(g->red_on && !paused){red_t-=dt;if(red_t<=0){red_t=0.1f;SPAWN(UI_RFEATHER+rand()%6,g->red_x,g->red_y,0,1.2f+(rand()%100)/100.0f,0.7f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%40-20);part[l].vy=(rand()%40-20);}}}
-                {static int last_act=-1;static float burst_hold;static int bl;
+                {static int last_act=-1;static float burst_hold;static int bl;static float shock_intro;
                  if(last_act<0 || act_seq<last_act)last_act=act_seq;
-                 if(act_seq!=last_act){last_act=act_seq;burst_hold=1.2f;
+                 if(act_seq!=last_act){last_act=act_seq;burst_hold=1.2f;if(game_powerup(g)==POWERUP_SHOCKWAVE)shock_intro=0.75f;
                     for(int n=0;n<40;n++){float an=(rand()%628)/100.0f,v=(125+rand()%375)*0.6f;SPAWN(UI_SPARK,g->x,g->y,0,1.56f*(0.5f+(rand()%150)/100.0f),1.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=cosf(an)*v;part[l].vy=sinf(an)*v;part[l].spin=(rand()%160-80)/10.0f;}
                     SPAWN(UI_SEQ,g->x,g->y,0,2.08f,0.72f);{int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=0;}}
-                 if(burst_hold>0 && !paused){if(!bl){ui_fx_select(UI_FX_BURST);bl=1;}burst_hold-=dt;if(burst_hold<=0){ui_fx_for_level(g);bl=0;}}}
+                 if(shock_intro>0 && !paused){   /* Powerup_Shockwave.lua drawShockwavePowerUpIntro: LIGHTNING_EXPLOSION_1 pulses over the slingshot for 0.75 s */
+    float k=1.0f-shock_intro/0.75f;if(ui_width(UI_LTNG+1)>0)ui_draw_rotated(gs,UI_LTNG+1,g->x,g->y,1.3f*sinf(3.14159f*k),k*1.2f,0x80808080);shock_intro-=dt;}
+ if(burst_hold>0 && !paused){if(!bl){ui_fx_select(UI_FX_BURST);bl=1;}burst_hold-=dt;if(burst_hold<=0){ui_fx_for_level(g);bl=0;}}}
                 static int last_egg=-1;static float quake_t,drip_t[64];
                 if(last_egg<0 || g->egg_seq<last_egg)last_egg=g->egg_seq;
                 if(g->egg_seq!=last_egg){last_egg=g->egg_seq;for(int n=0;n<6;n++){SPAWN(UI_SHELL+rand()%3,g->egg_x,g->egg_y,0,1.0f,1.5f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%120-60)*0.8f;part[l].vy=(rand()%120-60)*0.8f;part[l].spin=(rand()%80-40)/10.0f;}}
                 {static float qhold;static int ql;if(g->quake_on)qhold=2.5f;if(qhold>0 && !paused){if(!ql){ui_fx_select(UI_FX_QUAKE);ql=1;}qhold-=dt;if(qhold<=0){ui_fx_for_level(g);ql=0;}}}   /* the smoke lives in its own pack, loaded while the quake runs */
                 if(g->quake_on && !paused && !menu){quake_t-=dt;if(quake_t<=0){quake_t=0.72f;for(int n=0;n<2;n++){SPAWN(UI_QSMOKE,rand()%640,g->ground_y-(rand()%100),0,0.5f+(rand()%30)/100.0f,2.0f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=(rand()%40-20);part[l].vy=-(rand()%30);part[l].spin=(rand()%100-50)/10.0f;}}}
                 {static float fl_t;fl_t+=dt;   /* BP_CANNON_FUSE_FLAME: FLAME_PARTICLE_1/4/5 flicker at the breech while the cannon's fuse burns */
-                 for(int i=0;i<game_object_count(g);i++){GameObject o;if(!game_get_object(g,i,&o) || !o.alive || !o.anim)continue;
+                 for(int i=0;i<game_object_count(g);i++){GameObject o;if(!game_get_object(g,i,&o) || !o.alive || o.anim!=1)continue;
                     static const int fr[3]={0,3,4};float c=cosf(o.angle),s=sinf(o.angle);
                     ui_draw(gs,UI_FPART+fr[(int)(fl_t*12+i)%3],o.x+c*o.width*0.42f,o.y+s*o.width*0.42f-o.height*0.35f,0.8f,0x80808080);}}
                 if(!paused && !menu)for(int i=0;i<game_object_count(g) && i<64;i++){
