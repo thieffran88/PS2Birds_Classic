@@ -151,7 +151,7 @@ static void popup_at(Game *g,b2Vec2 where,int score,int kind,int material);
 /* blocks.lua: some blocks name a score sprite (1K_BLUE crystals, 1K_ORANGE mushrooms, 1K_PINK flowers, 3K_GREENPIN_SCORE toxic barrels,
    3K_ORANGE pumpkin) that replaces the number of their floating score. Returns 1..6 (6: the birthday cake), 0: none. */
 /* blocks.lua materials with their own break particles: amber (amberBreak.lua: AMBER_PARTICLE_1-3), amethyst (amethystBreak.lua: AMETHYST_PARTICLE_1-4), the pumpkin (batBuff.lua: BAT_FRAME_1-3). 1: amber, 2: amethyst, 3: pumpkin */
-static int break_frag(const char *d){return !d?0:!strcmp(d,"ExtraAmber")?1:!strcmp(d,"ExtraAmethyst")?2:!strcmp(d,"SCORE_PUMPKIN")?3:!strcmp(d,"FlowerBlue")?4:!strcmp(d,"FlowerRed")?5:0;}
+static int break_frag(const char *d){return !d?0:!strcmp(d,"ExtraAmber")?1:!strcmp(d,"ExtraAmethyst")?2:!strcmp(d,"SCORE_PUMPKIN")?3:!strcmp(d,"FlowerBlue")?4:!strcmp(d,"FlowerRed")?5:!strcmp(d,"BirthdayCake_1")?6:0;}
 static int score_icon(const char *d){
     static const char *const names[][3]={{"BLUE_CRYSTAL_1","BLUE_CRYSTAL_2"},{"ORANGE_MUSHROOM_1","ORANGE_MUSHROOM_2"},{"PINK_FLOWER_1","PINK_FLOWER_2"},{"NUCLEAR_WASTE1","NUCLEAR_WASTE2"},{"SCORE_PUMPKIN",""},{"BirthdayCake_1",""}};
     if(!d)return 0;
