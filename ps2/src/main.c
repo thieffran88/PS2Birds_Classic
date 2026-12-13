@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.26"
+#define GAME_VERSION "1.9.27"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -695,10 +695,14 @@ static void render(const Game *g, int connected, int paused,int menu)
                 else if(((pp->material>>16)&255)==6){base=UI_CHOCO;kinds=4;}
                 else if(((pp->material>>16)&255)==18){   /* treasureChest: gems burst up with the coins (moneyBuff) */
                     for(int i=0;i<8;i++)SPAWN(UI_COIN+rand()%5,pp->x,pp->y,170,1.5f,1.2f);
-                    for(int i=0;i<4;i++){SPAWN(UI_GEM+rand()%3,pp->x,pp->y,0,2.86f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vx=(rand()%50-25)*0.62f;part[_l].vy=-(128+rand()%84)*0.62f;part[_l].spin=(rand()%100-50)/10.0f;}}
+                    for(int i=0;i<6;i++){static const int ch[6]={UI_PLANK,UI_PLANK+1,UI_GEM,UI_GEM+1,UI_GEM+2,UI_PEARL};SPAWN(ch[rand()%6],pp->x,pp->y,0,2.86f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vx=(rand()%50-25)*0.62f;part[_l].vy=-(128+rand()%84)*0.62f;part[_l].spin=(rand()%100-50)/10.0f;}}
                     base=-1;}
-                else if(((pp->material>>16)&255)==19 || ((pp->material>>16)&255)==20){   /* giftRedBuff / giftBlueBuff: P_GIFT_* drift out slowly */
-                    int b2=((pp->material>>16)&255)==19?UI_GIFTR:UI_GIFTB;
+                else if(((pp->material>>16)&255)==22){   /* goldPotBuff: coins and P_POT_1-3 */
+                    for(int i=0;i<8;i++)SPAWN(UI_COIN+rand()%5,pp->x,pp->y,170,1.5f,1.2f);
+                    for(int i=0;i<3;i++){SPAWN(UI_POT+i,pp->x,pp->y,170,2.86f,1.2f);}
+                    base=-1;}
+                else if(((pp->material>>16)&255)>=19 && ((pp->material>>16)&255)<=21){   /* giftRedBuff / giftBlueBuff: P_GIFT_* drift out slowly */
+                    int b2=((pp->material>>16)&255)==19?UI_GIFTR:((pp->material>>16)&255)==20?UI_GIFTB:UI_GIFTW;
                     for(int i=0;i<6;i++){SPAWN(b2+rand()%5,pp->x,pp->y,0,2.86f,1.6f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vx=(rand()%50-25)*0.62f;part[_l].vy=(rand()%50-25)*0.62f;part[_l].spin=(rand()%100-50)/10.0f;}}
                     base=-1;}
                 else if(((pp->material>>16)&255)==9){for(int i=0;i<8;i++)SPAWN(UI_COIN+rand()%5,pp->x,pp->y,170,1.5f,1.2f);base=-1;}   /* moneyBuff / goldPotBuff: P_COIN_1-5 */
