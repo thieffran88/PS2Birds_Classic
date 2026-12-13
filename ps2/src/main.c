@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.40"
+#define GAME_VERSION "1.9.41"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -628,6 +628,25 @@ static void menu_screens(const Game *g)
 /* Hidden golden egg of Poached Eggs 1-8 (level_scripts.lua, Level5): the original reveals it with a double tap on the
    ExtraTreasureChest (or the keys O-P-E-N) and shows the GOLDEN_EGG reward popup. Here Triangle opens the chest and the egg is saved. */
 static float egg_popup;                       /* seconds left of the "golden egg found" banner */
+/* The other hidden eggs (level_scripts.lua: onRemoveBlock -> goldenEggAchieved): destroying the marked piece of the stage gives the egg. */
+static const struct {const char *script,*definition;} egg_hidden[]={
+    {"Level34","ExtraBeachBall"},{"LevelP2_64","ExtraGoldenEgg"},{"LevelP2_67","ExtraGoldenEgg"},{"LevelP3_220","StaticBalloon03"},{"LevelP3_313","ExtraGoldenEgg"},
+    {"LevelP4_440","ExtraGoldenEgg"},{"LevelP4_444","ExtraRubberDuck"},{"LevelP4_478","ExtraGoldenEgg"},{"LevelP5_357","ExtraHolyGrail"},{"LevelP5_650","ExtraGoldenEgg"},
+    {"LevelP5_354","ExtraSuperBowl"},{"LevelP5_364","ExtraGoldenEgg"},{"Level695","ExtraGoldenEgg"},{"Level697","ExtraGoldenEgg"},{"LevelP6_7","ExtraTreasureChest"},
+    {"LevelH564","ExtraGoldenEgg"},{"Level974","ExtraGoldenEgg"}};
+static int egg_hidden_seen_level=-1,egg_hidden_seen;   /* the marked piece was seen standing in this stage */
+/* 1 when the marked piece of this stage has just been destroyed. */
+static int egg_hidden_check(const Game *g){
+    const char *script=game_level_script(g->level),*def=0;
+    if(!script)return 0;
+    for(unsigned i=0;i<sizeof(egg_hidden)/sizeof(egg_hidden[0]);i++)if(!strcmp(egg_hidden[i].script,script)){def=egg_hidden[i].definition;break;}
+    if(!def){egg_hidden_seen_level=-1;return 0;}
+    if(egg_hidden_seen_level!=g->level){egg_hidden_seen_level=g->level;egg_hidden_seen=0;}
+    GameObject o;for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition && !strcmp(o.definition,def)){
+        if(o.alive){egg_hidden_seen=1;return 0;}
+        return egg_hidden_seen;}
+    return 0;
+}
 static int egg_chest_level(const Game *g){return !strcmp(game_level_title(g->level),"POACHED EGGS 1-8");}
 static int egg_chest_present(const Game *g){GameObject o;for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.alive && o.definition && !strcmp(o.definition,"ExtraTreasureChest"))return 1;return 0;}
 static void egg_overlay(const Game *g){
@@ -1417,6 +1436,7 @@ int main(int argc,char **argv)
         if(pressed & PAD_R3){audio_toggle();music_set_enabled(!strcmp(audio_status(),"SOM LIGADO"));}
         if(pressed & PAD_L1)save_mc_request();
         if(egg_popup>0)egg_popup-=1.0f/60;
+        if(!menu && !paused && !(g.golden_egg[g.level>>3]&(1<<(g.level&7))) && egg_hidden_check(&g)){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_STAR_3);save_mc_request();}
         int egg_taken=0;   /* Triangle opens the chest while the egg is still in it (instead of restarting the stage) */
         if(!menu && !paused && (pressed & PAD_TRIANGLE) && egg_chest_level(&g) && egg_chest_present(&g) && !(g.golden_egg[g.level>>3]&(1<<(g.level&7)))){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_STAR_3);save_mc_request();egg_taken=1;}
         if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g)){act_seq++;audio_play(SFX_EXPLOSION);}

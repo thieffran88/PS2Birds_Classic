@@ -1,0 +1,6 @@
+# 1.9.41 — ovos dourados escondidos das outras fases
+Original (level_scripts.lua): em 17 fases, destruir uma peça marcada (`onRemoveBlock` -> `goldenEggAchieved`) dá o ovo. Portadas (script da fase -> peça):
+Level34 (2-2) ExtraBeachBall · LevelP2_64 (4-7) e LevelP2_67 (5-19) ExtraGoldenEgg · LevelP3_220 (6-14) StaticBalloon03 · LevelP3_313 (8-15) ExtraGoldenEgg · LevelP4_440 (9-14) ExtraGoldenEgg · LevelP4_444 (10-3) ExtraRubberDuck · LevelP4_478 (11-15) ExtraGoldenEgg · LevelP5_357 (12-12) ExtraHolyGrail · LevelP5_650 (13-10) ExtraGoldenEgg · LevelP5_354 (13-12) ExtraSuperBowl · LevelP5_364 (14-4) ExtraGoldenEgg · Level695 (15-12) e Level697 (16-9) ExtraGoldenEgg · LevelP6_7 (17-12) ExtraTreasureChest · LevelH564 (Birdday 2-6) e Level974 (Birdday 3-14) ExtraGoldenEgg.
+Port: a peça é a única da fase com aquela definição; quando ela é vista de pé e depois some, o ovo é marcado, aparece o banner "OVO DOURADO!", o jogo grava no cartão (mesmo bit 30 da pontuação da 1.9.40). Com o ovo já achado, nada acontece.
+Não portado: UGC1Level15_custom e LevelH900 (scripts próprios, fora da campanha) e a fase 1-8, que continua com o baú pelo Triângulo (1.9.40).
+Não testado em jogo: compila; não destruí as peças no emulador, e não confirmei qual dos StaticBalloon03 da 6-14 é o marcado (a fase só tem um).
