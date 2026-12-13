@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.36"
+#define GAME_VERSION "1.9.37"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -1006,18 +1006,26 @@ static void render(const Game *g, int connected, int paused,int menu)
             /* levelCompleteStars1-3: a burst of P_STAR_1-5 as each star appears (circle emitter,
                fast start, gravity pulling them down, spinning, fading out). */
             {
-                enum {STARS=60};static struct {float x,y,vx,vy,a,spin,life,sc;int s,sq;} sp[STARS];static int sn,last;
+                enum {STARS=240};static struct {float x,y,vx,vy,a,spin,life,sc;int s,sq;} sp[STARS];static int sn,last;
                 if(shown<last)last=0;
                 for(;last<shown;last++){if(level_end_new_highscore(&level_end)){ui_fx_select(UI_FX_BURST);for(int k=0;k<6;k++){int i=sn;sn=(sn+1)%STARS;sp[i].x=220+last*100;sp[i].y=last==1?192:200;sp[i].vx=(rand()%200-100)*1.0f;sp[i].vy=(rand()%200-100)*1.0f;sp[i].a=(rand()%100-50)/10.0f;sp[i].spin=(rand()%100-50)/10.0f;sp[i].life=1.5f;sp[i].sc=(0.3f+(rand()%51)/100.0f)*2.0f;sp[i].s=UI_SSEQ;sp[i].sq=1;}}   /* starBurst.lua: SUPERSEED_SEQUENCE_1-7 over 1.5 s on a new high score */
-                    for(int k=0;k<20;k++){
-                    int i=sn;sn=(sn+1)%STARS;float an=(rand()%628)/100.0f,v=120+rand()%260;
-                    sp[i].x=220+last*100;sp[i].y=last==1?192:200;sp[i].vx=cosf(an)*v;sp[i].vy=sinf(an)*v-80;
-                    sp[i].a=an;sp[i].spin=((rand()%200)-100)/15.0f;sp[i].life=0.9f+(rand()%40)/100.0f;sp[i].s=rand()%6==5?UI_SMOKE3:UI_PSTAR+rand()%5;sp[i].sq=0;   /* the sixth sprite of levelCompleteStars is P_SMOKE_3 */
+                    /* levelCompleteStars1/2/3.lua (particleList): 40 particles per star, emitter_circle angles (degrees, 0 = right, y down) and
+                       speeds, gravityY 300, lifeTime 5 s, scale 0.5..2 -> 0.2, start angle -180..180, angular speed 2..8, sprites P_STAR_1-5 + P_SMOKE_3.
+                       Star N uses levelCompleteStarsN. Original 1024x768 units -> 640x448 screen: x0.625; stored P_STAR is 0.68 of the original, UI 0.4. */
+                    static const float amin[3]={160,-150,20},amax[3]={260,-30,-70},vmin[3]={400,300,400},vmax[3]={1600,1000,1600};
+                    for(int k=0;k<40;k++){
+                    int i=sn;sn=(sn+1)%STARS;float f=(rand()%1001)/1000.0f,an=(amin[last%3]+(amax[last%3]-amin[last%3])*f)*3.14159265f/180,v=(vmin[last%3]+(vmax[last%3]-vmin[last%3])*((rand()%1001)/1000.0f))*0.625f;
+                    sp[i].x=220+last*100+((rand()%1001)/1000.0f-0.5f)*33;sp[i].y=(last==1?192:200)+((rand()%1001)/1000.0f-0.5f)*33;sp[i].vx=cosf(an)*v;sp[i].vy=sinf(an)*v;
+                    sp[i].a=((rand()%361)-180)*3.14159265f/180;sp[i].spin=2+(rand()%1001)/1000.0f*6;sp[i].life=5.0f;sp[i].sc=0.5f+(rand()%1001)/1000.0f*1.5f;sp[i].s=rand()%6==5?UI_SMOKE3:UI_PSTAR+rand()%5;sp[i].sq=0;
                 }}
                 for(int i=0;i<STARS;i++)if(sp[i].life>0){
-                    float dt=1.0f/60;sp[i].vy+=400*dt;sp[i].x+=sp[i].vx*dt;sp[i].y+=sp[i].vy*dt;sp[i].a+=sp[i].spin*dt;sp[i].life-=dt;
-                    float al=sp[i].life<0.4f?sp[i].life/0.4f:1;if(sp[i].sq){int fr=(int)((1.5f-sp[i].life)/1.5f*7);sp[i].s=UI_SSEQ+(fr>6?6:fr);sp[i].vy-=400*dt-100*dt;al=1;}
-                    if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sp[i].sq?sp[i].sc*(sp[i].life/1.5f):sp[i].s==UI_SMOKE3?1.8f:0.8f,sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);
+                    float dt=1.0f/60;sp[i].life-=dt;
+                    if(sp[i].sq){sp[i].vy+=400*dt;sp[i].x+=sp[i].vx*dt;sp[i].y+=sp[i].vy*dt;sp[i].a+=sp[i].spin*dt;float al=1;int fr=(int)((1.5f-sp[i].life)/1.5f*7);sp[i].s=UI_SSEQ+(fr>6?6:fr);sp[i].vy-=400*dt-100*dt;
+                        if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sp[i].sc*(sp[i].life/1.5f),sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);continue;}
+                    sp[i].vy+=300*0.625f*dt;sp[i].x+=sp[i].vx*dt;sp[i].y+=sp[i].vy*dt;sp[i].a+=sp[i].spin*dt;
+                    float u=1-sp[i].life/5.0f,sc=(sp[i].sc+(0.2f-sp[i].sc)*u)*0.588f;   /* scale begin -> 0.2 over lifeTime */
+                    if(sp[i].s==UI_SMOKE3)sc*=2.25f;   /* P_SMOKE_3 is stored at 0.3 of the original */
+                    if(sp[i].y>-40 && sp[i].y<470)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sc,sp[i].a,0x80808080);
                 }
             }
             snprintf(line,sizeof(line),"%d",level_end_shown_score(&level_end));text(320-(int)strlen(line)*12,262,2,cream,line);
