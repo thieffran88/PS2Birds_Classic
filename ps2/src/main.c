@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.38"
+#define GAME_VERSION "1.9.39"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -625,6 +625,21 @@ static void menu_screens(const Game *g)
     if(shop_open)shop_panel(g);
 }
 
+/* Hidden golden egg of Poached Eggs 1-8 (level_scripts.lua, Level5): the original reveals it with a double tap on the
+   ExtraTreasureChest (or the keys O-P-E-N) and shows the GOLDEN_EGG reward popup. Here L3 opens the chest. */
+static float egg_popup;                       /* seconds left of the "golden egg found" banner */
+static unsigned char egg_found[1024/8];       /* eggs found this session (not saved yet) */
+static int egg_chest_level(const Game *g){return !strcmp(game_level_title(g->level),"POACHED EGGS 1-8");}
+static int egg_chest_present(const Game *g){GameObject o;for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.alive && o.definition && !strcmp(o.definition,"ExtraTreasureChest"))return 1;return 0;}
+static void egg_overlay(const Game *g){
+    if(egg_popup>0){float a=egg_popup>0.5f?1.0f:egg_popup/0.5f;unsigned al=(unsigned)(0x80*a)&0xff;
+        gsKit_prim_sprite(gs,150,150,490,262,2,GS_SETREG_RGBAQ(0x20,0x18,0x04,al*3/4,0));
+        gsKit_prim_sprite(gs,150,150,490,154,2,GS_SETREG_RGBAQ(0xf0,0xc0,0x20,al,0));
+        font_draw(gs,FONT_BASIC,320,190,1.3f,FONT_CENTER,0x00408080u|(al<<24),"OVO DOURADO!");
+        font_draw(gs,FONT_BASIC,320,226,0.6f,FONT_CENTER,0x00808080u|(al<<24),"VOCE ENCONTROU UM OVO DOURADO");}
+    else if(g->state==AIMING && egg_chest_level(g) && egg_chest_present(g) && !(egg_found[g->level>>3]&(1<<(g->level&7))))
+        font_draw(gs,FONT_BASIC,320,424,0.5f,FONT_CENTER,0x60707880,"L3: ABRIR O BAU");
+}
 static void render(const Game *g, int connected, int paused,int menu)
 {
     /* Menus with the original art take the texture slots; a stage brings its bank back. */
@@ -1168,6 +1183,7 @@ static void render(const Game *g, int connected, int paused,int menu)
             if(g->shop_mask&SHOP_HOMING)text(112,366,1,color(156,195,178),"R2 NO VOO: O PASSARO PERSEGUE O PORCO");
         }
     }
+    egg_overlay(g);
     gsKit_queue_exec(gs);
     gsKit_sync_flip(gs);
 }
@@ -1401,6 +1417,8 @@ int main(int argc,char **argv)
         if ((state==PAD_STATE_DISCONN || state==PAD_STATE_ERROR) && previously_connected) paused=1;
         if(pressed & PAD_R3){audio_toggle();music_set_enabled(!strcmp(audio_status(),"SOM LIGADO"));}
         if(pressed & PAD_L1)save_mc_request();
+        if(egg_popup>0)egg_popup-=1.0f/60;
+        if(!menu && !paused && (pressed & PAD_L3) && egg_chest_level(&g) && egg_chest_present(&g) && !(egg_found[g.level>>3]&(1<<(g.level&7)))){egg_found[g.level>>3]|=1<<(g.level&7);egg_popup=3.0f;audio_play(SFX_STAR_3);}
         if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(!menu && !paused && (pressed & PAD_R2) && game_use_homing(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(pressed & PAD_SELECT){menu=!menu;menu_open(&menu_state,g.level);audio_play(menu?SFX_MENU_MOVE:SFX_MENU_BACK);}

@@ -1,0 +1,4 @@
+# 1.9.39 — ovo dourado do baú (Poached Eggs 1-8)
+Original (level_scripts.lua, Level5): a fase tem `ExtraTreasureChest_1`; um toque duplo no baú (ou digitar O-P-E-N no teclado) chama `goldenEggAchieved('LevelGE_15')`, que libera o ovo e mostra o popup de recompensa GOLDEN_EGG.
+Port: em POACHED EGGS 1-8, com o baú em pé e o pássaro na mira, **L3** (clique do analógico esquerdo) abre o baú; aparece o banner "OVO DOURADO!" por 3 s e toca um som. Uma dica "L3: ABRIR O BAU" aparece na parte de baixo da tela enquanto o ovo não foi achado.
+Limites: o ovo só fica registrado na sessão (o save não tem campo para ovos; exigiria um formato novo); o som é o das estrelas (o `goldenegg.ogg` não está no banco de sons); os outros ovos escondidos do original (destruir `ExtraGoldenEgg` em outras fases, p.ex. Level34 → GE_2) não foram portados.
