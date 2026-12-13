@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.27"
+#define GAME_VERSION "1.9.28"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -955,12 +955,12 @@ static void render(const Game *g, int connected, int paused,int menu)
                 for(;last<shown;last++)for(int k=0;k<20;k++){
                     int i=sn;sn=(sn+1)%STARS;float an=(rand()%628)/100.0f,v=120+rand()%260;
                     sp[i].x=220+last*100;sp[i].y=last==1?192:200;sp[i].vx=cosf(an)*v;sp[i].vy=sinf(an)*v-80;
-                    sp[i].a=an;sp[i].spin=((rand()%200)-100)/15.0f;sp[i].life=0.9f+(rand()%40)/100.0f;sp[i].s=UI_PSTAR+rand()%5;
+                    sp[i].a=an;sp[i].spin=((rand()%200)-100)/15.0f;sp[i].life=0.9f+(rand()%40)/100.0f;sp[i].s=rand()%6==5?UI_SMOKE3:UI_PSTAR+rand()%5;   /* the sixth sprite of levelCompleteStars is P_SMOKE_3 */
                 }
                 for(int i=0;i<STARS;i++)if(sp[i].life>0){
                     float dt=1.0f/60;sp[i].vy+=400*dt;sp[i].x+=sp[i].vx*dt;sp[i].y+=sp[i].vy*dt;sp[i].a+=sp[i].spin*dt;sp[i].life-=dt;
                     float al=sp[i].life<0.4f?sp[i].life/0.4f:1;
-                    if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,0.8f,sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);
+                    if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sp[i].s==UI_SMOKE3?1.8f:0.8f,sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);
                 }
             }
             snprintf(line,sizeof(line),"%d",level_end_shown_score(&level_end));text(320-(int)strlen(line)*12,262,2,cream,line);
