@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.32"
+#define GAME_VERSION "1.9.33"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -692,6 +692,7 @@ static void render(const Game *g, int connected, int paused,int menu)
                 else if(((pp->material>>16)&255)==26){for(int i=0;i<8;i++){SPAWN(UI_GSPARK,pp->x,pp->y,100,1.3f,1.5f);}base=-1;}   /* goldenRain.lua: SUPERSEED_SEQUENCE_1 sparks */
                 else if(((pp->material>>16)&255)==27){for(int i=0;i<5;i++)SPAWN(UI_STALAK+rand()%4,pp->x,pp->y,60,1.0f,3.0f);base=-1;}   /* stalaktiteBreak.lua */
                 else if(((pp->material>>16)&255)==28){for(int i=0;i<6;i++)SPAWN(UI_UMBRELLA+rand()%4,pp->x,pp->y,120,1.4f,1.3f);base=-1;}   /* umbrellaBuff.lua */
+                else if(((pp->material>>16)&255)==29){base=UI_WSTAL;kinds=3;}   /* stalaktiteWhiteBreak.lua */
                 else if(((pp->material>>16)&255)==25){base=UI_SAND;kinds=3;}   /* sandBuff.lua */
                 else if(((pp->material>>16)&255)==23){base=UI_RUBY;kinds=3;}   /* rubyBreak.lua */
                 else if(((pp->material>>16)&255)==24){base=UI_RUST;kinds=5;}   /* rustBuff.lua */
@@ -1181,6 +1182,7 @@ static void ui_fx_for_level(const Game *g){
         if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT2") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13) || !strcmp(o.definition,"TREASURE_CHEST") || !strncmp(o.definition,"MONEY_COINS",11) || !strcmp(o.definition,"EASTER_EGG1")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
         if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"ExtraRuby") || !strncmp(o.definition,"RUSTY_TUBE",10) || !strncmp(o.definition,"ExtraStalaktite",15) || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
+    if(pack==UI_FX_NONE)for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.definition && strstr(o.definition,"bone") && !strstr(o.definition,"deco")){pack=UI_FX_GEMS;break;}   /* bone pieces: WHITE_STALAKTITE_PARTICLE (stalaktiteWhiteBreak) */
     if(pack==UI_FX_NONE && confetti_mask(game_level_script(g->level)))pack=UI_FX_FSCORE;   /* confettis* level particles */
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */
     ui_fx_select(pack);

@@ -57,7 +57,7 @@ FX_POTIONS+=['SUPERSEED_SEQUENCE_1']   # goldenRain (BP_GOLDEN_BALLOON pop)
 FX_POTIONS+=[f'UMBRELLA_YELLOW_PARTICLE_{i}' for i in (1,2,3,4)]   # umbrellaBuff (Egg Defender BP_UMBRELLA_*)
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
-FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'STALAKTITE_PARTICLE_{i}' for i in (1,2,3,4)]
+FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'STALAKTITE_PARTICLE_{i}' for i in (1,2,3,4)]+[f'WHITE_STALAKTITE_PARTICLE_{i}' for i in (1,2,3)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.3
 def scale(rgba,w,h,f):
