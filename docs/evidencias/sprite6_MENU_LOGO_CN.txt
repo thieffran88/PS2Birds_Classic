@@ -1,0 +1,7 @@
+sprite 6 MENU_LOGO_CN (598x147) - classificacao: DESNECESSARIO AO PORT
+Evidencias:
+1) Nenhum script Lua (todos os .lua do APK decodificados e desmontados) cita 'MENU_LOGO_CN'; main_menu.lua so usa 'MENU_LOGO' e 'MENU_LOGO_FREE' (g_is_free_version=false => MENU_LOGO).
+2) Os compostos MENU_LOGO_CN, MENU_LOGO_HD_CN, MENU_LOGO_FREE_CN, MENU_LOGO_FREE_HD_CN (MENU.compo.json) nao sao nomeados por nenhum script.
+3) As bibliotecas nativas (x86 e armeabi-v7a) nao contem 'MENU_LOGO' nem 'LOGO'; o unico '_CN' e o caminho ML_LEAGUE_ASSETS_LEAGUE_LOCALIZED_zh_CN_1.sheet.json (outro recurso). Nao ha montagem dinamica do nome.
+4) isFreemiumChina e flag de lojas chinesas (baidu etc.), nunca ativada em options.lua; nao ha selecao do logo por ela.
+Estado dos relacionados: 5 MENU_LOGO concluido (rodada anterior); 3 FREE e 4 HD_ICON desnecessarios (rodadas 5 e 6).
