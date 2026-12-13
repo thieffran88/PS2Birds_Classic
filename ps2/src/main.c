@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.39"
+#define GAME_VERSION "1.9.40"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -626,9 +626,8 @@ static void menu_screens(const Game *g)
 }
 
 /* Hidden golden egg of Poached Eggs 1-8 (level_scripts.lua, Level5): the original reveals it with a double tap on the
-   ExtraTreasureChest (or the keys O-P-E-N) and shows the GOLDEN_EGG reward popup. Here L3 opens the chest. */
+   ExtraTreasureChest (or the keys O-P-E-N) and shows the GOLDEN_EGG reward popup. Here Triangle opens the chest and the egg is saved. */
 static float egg_popup;                       /* seconds left of the "golden egg found" banner */
-static unsigned char egg_found[1024/8];       /* eggs found this session (not saved yet) */
 static int egg_chest_level(const Game *g){return !strcmp(game_level_title(g->level),"POACHED EGGS 1-8");}
 static int egg_chest_present(const Game *g){GameObject o;for(int i=0;i<game_object_count(g);i++)if(game_get_object(g,i,&o) && o.alive && o.definition && !strcmp(o.definition,"ExtraTreasureChest"))return 1;return 0;}
 static void egg_overlay(const Game *g){
@@ -637,8 +636,8 @@ static void egg_overlay(const Game *g){
         gsKit_prim_sprite(gs,150,150,490,154,2,GS_SETREG_RGBAQ(0xf0,0xc0,0x20,al,0));
         font_draw(gs,FONT_BASIC,320,190,1.3f,FONT_CENTER,0x00408080u|(al<<24),"OVO DOURADO!");
         font_draw(gs,FONT_BASIC,320,226,0.6f,FONT_CENTER,0x00808080u|(al<<24),"VOCE ENCONTROU UM OVO DOURADO");}
-    else if(g->state==AIMING && egg_chest_level(g) && egg_chest_present(g) && !(egg_found[g->level>>3]&(1<<(g->level&7))))
-        font_draw(gs,FONT_BASIC,320,424,0.5f,FONT_CENTER,0x60707880,"L3: ABRIR O BAU");
+    else if(g->state==AIMING && egg_chest_level(g) && egg_chest_present(g) && !(g->golden_egg[g->level>>3]&(1<<(g->level&7))))
+        font_draw(gs,FONT_BASIC,320,424,0.5f,FONT_CENTER,0x60707880,"TRIANGULO: ABRIR O BAU");
 }
 static void render(const Game *g, int connected, int paused,int menu)
 {
@@ -1418,7 +1417,8 @@ int main(int argc,char **argv)
         if(pressed & PAD_R3){audio_toggle();music_set_enabled(!strcmp(audio_status(),"SOM LIGADO"));}
         if(pressed & PAD_L1)save_mc_request();
         if(egg_popup>0)egg_popup-=1.0f/60;
-        if(!menu && !paused && (pressed & PAD_L3) && egg_chest_level(&g) && egg_chest_present(&g) && !(egg_found[g.level>>3]&(1<<(g.level&7)))){egg_found[g.level>>3]|=1<<(g.level&7);egg_popup=3.0f;audio_play(SFX_STAR_3);}
+        int egg_taken=0;   /* Triangle opens the chest while the egg is still in it (instead of restarting the stage) */
+        if(!menu && !paused && (pressed & PAD_TRIANGLE) && egg_chest_level(&g) && egg_chest_present(&g) && !(g.golden_egg[g.level>>3]&(1<<(g.level&7)))){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_STAR_3);save_mc_request();egg_taken=1;}
         if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(!menu && !paused && (pressed & PAD_R2) && game_use_homing(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(pressed & PAD_SELECT){menu=!menu;menu_open(&menu_state,g.level);audio_play(menu?SFX_MENU_MOVE:SFX_MENU_BACK);}
@@ -1516,7 +1516,7 @@ int main(int argc,char **argv)
                 old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
             }
         }
-        if ((pressed & PAD_TRIANGLE) && g.state!=WON && g.state!=LOST) { game_reset(&g); paused=0;audio_play(SFX_START); }
+        if (!egg_taken && (pressed & PAD_TRIANGLE) && g.state!=WON && g.state!=LOST) { game_reset(&g); paused=0;audio_play(SFX_START); }
         if (connected && (pressed & PAD_START)){paused=!paused;pause_choice=0;audio_play(SFX_MENU_BACK);}
         if (connected && !paused) {
             float horizontal=0, vertical=0;

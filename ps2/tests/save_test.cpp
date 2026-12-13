@@ -50,6 +50,7 @@ int main(){
     assert(save_crc32((const unsigned char*)"123456789",9)==0xcbf43926u);
     SaveRecord r{};r.count=21;r.unlocked=2;r.sequence=0xffffffffu;r.scores[0]=28000;
     assert(save_encode(&r,a) && save_decode(a,SAVE_BYTES,&decoded) && decoded.count==21 && decoded.version==SAVE_VERSION && decoded.scores[0]==28000);
+    {SaveRecord e=r;e.scores[0]=28000|SAVE_EGG_FLAG;unsigned char eb[SAVE_BYTES];assert(save_encode(&e,eb) && save_decode(eb,SAVE_BYTES,&decoded) && (decoded.scores[0]&SAVE_SCORE_MASK)==28000 && (decoded.scores[0]&SAVE_EGG_FLAG));}   /* golden egg flag rides in bit 30 */
     assert(!save_decode(a,SAVE_BYTES-1,&decoded) && !save_decode(a,SAVE_BYTES_V1,&decoded));
     for(int i=0;i<SAVE_BYTES;i++){memcpy(b,a,SAVE_BYTES);b[i]^=0x55;assert(!save_decode(b,SAVE_BYTES,&decoded));}
     SaveRecord bad=r;bad.unlocked=22;assert(!save_encode(&bad,b));bad=r;bad.count=1025;assert(!save_encode(&bad,b));bad=r;bad.scores[21]=5;assert(!save_encode(&bad,b));

@@ -273,7 +273,7 @@ typedef struct {
     int egg_seq,quake_on;float egg_x,egg_y;   /* the last white-bird egg burst and whether Bird Quake is running */
     int homing_seq,cannon_seq,cp_seq;float cannon_x,cannon_y;   /* the last cannon shot: counter and screen position of the muzzle */int vial_seq,vial_type;float vial_x,vial_y;   /* the last vial that broke: counter (changes on every break), VIAL_* kind and screen position */
     float explosion_x,explosion_y; /* screen position of the last GAME_EVENT_EXPLOSION */
-    int level,unlocked,highscores[MAX_CAMPAIGN_LEVELS];
+    int level,unlocked,highscores[MAX_CAMPAIGN_LEVELS];unsigned char golden_egg[MAX_CAMPAIGN_LEVELS/8+1];   /* golden eggs found, one bit per stage (saved in bit 30 of the stage's score) */
     float view_x,view_y,view_scale,pixels,ground_y,gravity,sling_x,sling_y;
     float base_view_y,base_scale,base_sling_y,user_zoom,user_pan;   /* the player's camera (right stick): zoom about the ground line and a sideways shift */
     float cam_x,cam_max,base_view_x,base_sling_x;   /* scrolling camera: how far the view has moved right, and how far it may (0: the stage fits the screen) */

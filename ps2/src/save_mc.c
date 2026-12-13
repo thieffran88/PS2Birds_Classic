@@ -76,7 +76,7 @@ static void merge(const SaveRecord *in){
        first added stage; merely having reached the last stage does not. */
     if(r->count<(unsigned)count && r->unlocked==r->count && r->scores[r->count-1]>0 && io.game->unlocked<=(int)r->count)
         io.game->unlocked=(int)r->count+1;
-    for(unsigned i=0;i<r->count && i<(unsigned)count;i++)if(r->scores[i]>(unsigned)io.game->highscores[i])io.game->highscores[i]=(int)r->scores[i];
+    for(unsigned i=0;i<r->count && i<(unsigned)count;i++){unsigned sc=r->scores[i]&SAVE_SCORE_MASK;if(sc>(unsigned)io.game->highscores[i])io.game->highscores[i]=(int)sc;if(r->scores[i]&SAVE_EGG_FLAG)io.game->golden_egg[i>>3]|=(unsigned char)(1<<(i&7));}
 }
 static void open_read(void){queue(mcOpen(0,0,slots[io.read_slot],FIO_O_RDONLY),OPEN_READ);}
 static const unsigned char *write_data(void){return io.write_file==0?save_icon_sys:io.write_file==1?save_icon:io.tx;}
@@ -96,7 +96,7 @@ static void finish_reads(void){
     if(!io.writing){io.status=slot>=0?"PROGRESSO CARREGADO DO MC1":"SEM SAVE - GRAVACAO AUTOMATICA";io.state=IDLE;return;}
     memset(&io.record,0,sizeof(io.record));io.record.sequence=slot>=0?best.sequence+1:1;io.record.version=SAVE_VERSION;
     io.record.count=game_level_count();io.record.unlocked=io.game->unlocked;
-    for(unsigned i=0;i<io.record.count;i++)io.record.scores[i]=io.game->highscores[i];
+    for(unsigned i=0;i<io.record.count;i++)io.record.scores[i]=(unsigned)io.game->highscores[i]|((io.game->golden_egg[i>>3]>>(i&7))&1?SAVE_EGG_FLAG:0u);
     if(!save_encode(&io.record,io.tx)){fail(-5);return;}
     io.target=slot==0?1:0;
     queue(mcGetInfo(0,0,&io.type,&io.free_blocks,&io.format),CHECK_CARD);

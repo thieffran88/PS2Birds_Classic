@@ -17,7 +17,7 @@ static size_t bytes_of(uint32_t version){return 28+capacity_of(version)*4+4;}
 static int valid(const SaveRecord *r){
     unsigned capacity=r?capacity_of(r->version):0;
     if(!r || !capacity || r->count<1 || r->count>capacity || r->unlocked<1 || r->unlocked>r->count)return 0;
-    for(unsigned i=0;i<SAVE_LEVEL_CAPACITY;i++)if(r->scores[i]>1000000000u || (i>=r->count && r->scores[i]))return 0;
+    for(unsigned i=0;i<SAVE_LEVEL_CAPACITY;i++)if((r->scores[i]&SAVE_SCORE_MASK)>1000000000u || (r->scores[i]&0x80000000u) || (i>=r->count && r->scores[i]))return 0;
     return 1;
 }
 int save_encode(const SaveRecord *in,unsigned char out[SAVE_BYTES]){

@@ -24,6 +24,9 @@ extern "C" {
 #define SAVE_BYTES 4128
 #define SAVE_LEVEL_CAPACITY 1024
 #define SAVE_VERSION 7
+/* Bit 30 of a stage's score is its golden-egg flag (SAVE_EGG_FLAG); the score itself is the low 30 bits. */
+#define SAVE_EGG_FLAG 0x40000000u
+#define SAVE_SCORE_MASK 0x3fffffffu
 typedef struct {uint32_t sequence,count,unlocked,scores[SAVE_LEVEL_CAPACITY];uint32_t version;} SaveRecord;
 uint32_t save_crc32(const unsigned char *data,size_t size);
 int save_encode(const SaveRecord *record,unsigned char output[SAVE_BYTES]);

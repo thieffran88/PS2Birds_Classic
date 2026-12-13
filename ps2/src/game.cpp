@@ -740,9 +740,9 @@ int game_level_bank(int index){return index>=0 && index<(int)CAMPAIGN_COUNT?camp
 const char *game_level_script(int index){return index>=0 && index<(int)CAMPAIGN_COUNT?campaign_levels[index].script:"";}
 int game_load_level(Game *g,int index) {
     if(index<0 || index>=(int)CAMPAIGN_COUNT || index>=g->unlocked)return 0;
-    int unlocked=g->unlocked,shop_mask=g->shop_mask,shop_bird=g->shop_bird,best[MAX_CAMPAIGN_LEVELS];memcpy(best,g->highscores,sizeof(best));
+    int unlocked=g->unlocked,shop_mask=g->shop_mask,shop_bird=g->shop_bird,best[MAX_CAMPAIGN_LEVELS];unsigned char eggs[sizeof(g->golden_egg)];memcpy(best,g->highscores,sizeof(best));memcpy(eggs,g->golden_egg,sizeof(eggs));
     if(!s_restoring)cp_level=-1;
-    game_destroy(g);memset(g,0,sizeof(*g));g->level=index;g->unlocked=unlocked;g->shop_mask=shop_mask;g->shop_bird=shop_bird;memcpy(g->highscores,best,sizeof(best));
+    game_destroy(g);memset(g,0,sizeof(*g));g->level=index;g->unlocked=unlocked;g->shop_mask=shop_mask;g->shop_bird=shop_bird;memcpy(g->highscores,best,sizeof(best));memcpy(g->golden_egg,eggs,sizeof(eggs));
     if(!campaign_objects(index))return 0;
     const CampaignLevel *l=&campaign_levels[index];g->physics=new Physics(l);
     g->view_x=l->view_x;g->view_y=l->view_y;g->view_scale=l->view_scale;g->pixels=l->pixels;
