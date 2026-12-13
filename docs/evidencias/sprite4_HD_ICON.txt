@@ -1,0 +1,6 @@
+sprite 4 HD_ICON (118x108 / 90x82) - evidencias
+Uso: so em compostos de logo HD: MENU_LOGO_HD, MENU_LOGO_FREE_HD (+ _CN) em MENU.compo.json e SPLASH_ANGRY_BIRDS_HD / SPLASH_ANGRY_BIRDS_FREE_HD em SPLASHES.compo.json.
+Script: menus/Upsell.lua escolhe 'SPLASH_ANGRY_BIRDS_HD' se isHDVersion, senao 'SPLASH_ANGRY_BIRDS'.
+options.lua: gamelua.isHDVersion = False; gamelua.g_is_free_version = False.
+Upsell (UpsellScreen) so abre em level_selection.lua ao tocar o botao 'LEVEL_PLACEHOLDER_FREE' (versao gratuita); nao existe na versao completa.
+Conclusao: nesta versao o icone HD nunca e exibido. Nada a implementar; port ja usa o logo sem selo/icone.
