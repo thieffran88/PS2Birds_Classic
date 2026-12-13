@@ -21,7 +21,7 @@ void ui_set_data_path(const char *p){if(p){strncpy(path,p,sizeof(path)-1);path[s
     if(s)strcpy(s+1,"UI_FX.BIN");else strcpy(fx_path,"UI_FX.BIN");}}
 int ui_ready(void){return ready;}
 int ui_init(GSGLOBAL *gs){
-    /* UI.BIN: "PBUI", version 2, count, width 128, height 1024, (x,y,w,h) u16 per sprite, padding to
+    /* UI.BIN: "PBUI", version 2, count, width 128, height 960, (x,y,w,h) u16 per sprite, padding to
        64, 256 CT32 palette entries (CSM1 order), then the 8-bit indices. Same 128 KiB as the former
        CT16 page; the palette takes the 8 KiB VRAM block that was left. */
     int fd=open(path,O_RDONLY);if(fd<0)return 0;
@@ -30,7 +30,7 @@ int ui_init(GSGLOBAL *gs){
     long done=0;while(data && done<n){int r=(int)read(fd,data+done,(size_t)(n-done));if(r<=0)break;done+=r;}
     close(fd);
     unsigned w=data && done==n?rd32(data+12):0,h=data && done==n?rd32(data+16):0,head=(20+8*UI_COUNT+63)/64*64;
-    int ok=data && done==n && !memcmp(data,"PBUI",4) && rd32(data+4)==2 && rd32(data+8)==UI_COUNT && w==128 && h==1024 && (unsigned long)n==head+1024+w*h;
+    int ok=data && done==n && !memcmp(data,"PBUI",4) && rd32(data+4)==2 && rd32(data+8)==UI_COUNT && w==128 && h==960 && (unsigned long)n==head+1024+w*h;
     for(int i=0;ok && i<UI_COUNT;i++)for(int k=0;k<4;k++)rects[i][k]=(unsigned short)(data[20+8*i+2*k]|(data[21+8*i+2*k]<<8));
     if(ok){
         memcpy(clut,data+head,1024);
@@ -56,7 +56,7 @@ int ui_init(GSGLOBAL *gs){
     if(ok){   /* the effect region (one 128 x 128 pack + palette) is reserved now, before the fonts, and filled per level by ui_fx_select */
         memset(&fxtex,0,sizeof(fxtex));fxtex.Width=128;fxtex.Height=128;fxtex.PSM=GS_PSM_T8;fxtex.ClutPSM=GS_PSM_CT32;fxtex.TBW=2;fxtex.Filter=GS_FILTER_LINEAR;
         fxtex.Vram=gsKit_vram_alloc(gs,gsKit_texture_size(128,128,GS_PSM_T8),GSKIT_ALLOC_USERBUFFER);
-        fxtex.VramClut=fxtex.Vram!=GSKIT_ALLOC_ERROR?gsKit_vram_alloc(gs,gsKit_texture_size(16,16,GS_PSM_CT32),GSKIT_ALLOC_USERBUFFER):GSKIT_ALLOC_ERROR;
+        fxtex.VramClut=fxtex.Vram!=GSKIT_ALLOC_ERROR?page.VramClut+1024:GSKIT_ALLOC_ERROR;   /* both 1 KiB palettes share one block */
         int fd2=fxtex.VramClut!=GSKIT_ALLOC_ERROR?open(fx_path,O_RDONLY):-1;
         if(fd2>=0){
             long m=(long)lseek(fd2,0,SEEK_END);lseek(fd2,0,SEEK_SET);

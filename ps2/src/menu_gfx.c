@@ -9,13 +9,25 @@
 #include <malloc.h>
 
 typedef struct {int page,x,y,w,h,dx,dy;} MenuSprite;
-static char path[256]="MENU.BIN";
+static char path[256]="MENU.BIN",menu_path[256]="MENU.BIN",news_path[256]="NEWS.BIN";static int news_on;
 static MenuSprite sprites[MG_MAX];static int count;
 static int failed;
 static char about[1024];   /* no retry every frame after a failure; cleared when the menu closes */
 static unsigned rd32(const unsigned char *p){return p[0]|(p[1]<<8)|(p[2]<<16)|((unsigned)p[3]<<24);}
 static int rd16(const unsigned char *p){return p[0]|(p[1]<<8);}
-void menu_gfx_set_data_path(const char *p){if(p){strncpy(path,p,sizeof(path)-1);path[sizeof(path)-1]=0;}}
+void menu_gfx_set_data_path(const char *p){
+    if(p){
+        strncpy(menu_path,p,sizeof(menu_path)-1);menu_path[sizeof(menu_path)-1]=0;strcpy(path,menu_path);
+        /* NEWS.BIN lives beside MENU.BIN. */
+        strcpy(news_path,menu_path);char *m=strstr(news_path,"MENU.BIN");if(m)memcpy(m,"NEWS.BIN",8);   /* "cdrom0:MENU.BIN;1" -> "cdrom0:NEWS.BIN;1" */
+    }
+}
+/* RovioNewsFeedPopup.lua graphics (NEWS.BIN, NG_* ids) take the menu's VRAM slots while the popup is open; closing reloads MENU.BIN. */
+int menu_gfx_news_show(GSGLOBAL *gs,int on){
+    if(on==news_on && menu_gfx_active())return 1;
+    news_on=on;strcpy(path,on?news_path:menu_path);count=0;failed=0;
+    return menu_gfx_show(gs);
+}
 int menu_gfx_active(void){return count>0 && sprites_bank()==SPRITES_MENU_BANK;}
 int menu_gfx_count(void){return count;}
 const char *menu_gfx_about(void){return about;}
@@ -75,5 +87,12 @@ void menu_gfx_draw_span(GSGLOBAL *gs,int id,float x0,float x1,float y,float scal
     const MenuSprite *s=&sprites[id];GSTEXTURE *t=sprites_slot(s->page);float h=s->h*scale/2;
     alpha_test(gs,1);
     gsKit_prim_sprite_texture(gs,t,x0,y-h,s->x+1,s->y,x1,y+h,s->x+s->w-1,s->y+s->h,3,0x80808080);
+    alpha_test(gs,0);
+}
+void menu_gfx_draw_rect(GSGLOBAL *gs,int id,float x0,float y0,float x1,float y1,unsigned int rgba){
+    if(!menu_gfx_active() || id<0 || id>=count || !sprites[id].w)return;
+    const MenuSprite *s=&sprites[id];GSTEXTURE *t=sprites_slot(s->page);
+    alpha_test(gs,1);
+    gsKit_prim_sprite_texture(gs,t,x0,y0,s->x,s->y,x1,y1,s->x+s->w,s->y+s->h,3,rgba);
     alpha_test(gs,0);
 }

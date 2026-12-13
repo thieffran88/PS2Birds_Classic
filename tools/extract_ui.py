@@ -14,7 +14,7 @@ import argparse,json,struct,zipfile
 from pathlib import Path
 from game_profiles import decode_payload
 from extract_sprites import decode_png_frame
-SCALE=0.4;PAGE=128;PAGE_H=1024;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.68;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
+SCALE=0.4;PAGE=128;PAGE_H=960;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.68;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
 # Order = identifiers in ps2/src/ui.h.
 UI=[('STAR_1','MENU_GRADIENTS_1','BIG_STAR_1'),('STAR_2','MENU_GRADIENTS_1','BIG_STAR_2'),('STAR_3','MENU_GRADIENTS_1','BIG_STAR_3'),
     ('NEW_HIGHSCORE','MENU_ELEMENTS_1_1','NEW_HIGHSCORE_BADGE'),('MENU','BUTTONS_SHEET_1_1','BUTTON_MENU'),
@@ -163,12 +163,17 @@ def extract(apk,out):
 def pack_page(sprites,page_h,page_w=PAGE):
     """Shelf packing (tallest first, 1-pixel gutter) and a shared 256-colour palette. Returns None when it does not fit,
     else (place, indices, clut words, used rows, colours)."""
-    page=bytearray(page_w*page_h*4);place={};x=y=shelf=0
+    page=bytearray(page_w*page_h*4);place={};shelves=[];y=0   # shelves: [top, height, next free x]; first fit over every open shelf (tallest sprites first)
     for ident,w,h,rgba in sorted(sprites,key=lambda s:-s[2]):
-        if x+w>page_w:x=0;y+=shelf+1;shelf=0
-        if y+h>page_h or w>page_w:return None
-        for r in range(h):page[((y+r)*page_w+x)*4:((y+r)*page_w+x+w)*4]=rgba[r*w*4:(r+1)*w*4]
-        place[ident]=(x,y,w,h);x+=w+1;shelf=max(shelf,h)
+        if w>page_w:return None
+        for sh in shelves:
+            if h<=sh[1] and sh[2]+w<=page_w:break
+        else:
+            if y+h>page_h:return None
+            sh=[y,h,0];shelves.append(sh);y+=h+1
+        x=sh[2]
+        for r in range(h):page[((sh[0]+r)*page_w+x)*4:((sh[0]+r)*page_w+x+w)*4]=rgba[r*w*4:(r+1)*w*4]
+        place[ident]=(x,sh[0],w,h);sh[2]=x+w+1
     colours={}
     for i in range(0,len(page),4):
         if page[i+3]>=4:
@@ -182,7 +187,7 @@ def pack_page(sprites,page_h,page_w=PAGE):
     clut=[0]*256
     for i,(r,g,b,a) in enumerate(palette):
         clut[clut_slot(i)]=0 if a==0 else min(255,r*4+2)|(min(255,g*4+2)<<8)|(min(255,b*4+2)<<16)|(min(128,a*4)<<24)
-    return place,idx,clut,y+shelf,len(colours)
+    return place,idx,clut,y,len(colours)
 def write_fx(fx,out):
     """UI_FX.BIN: "PBFX", version 1, packs, sprites, then per pack (first id, count, zoom*256 to draw at the design size, 0),
     (x,y,w,h) u16 per sprite, padding to 64, and per pack a CT32 palette plus 128 x 128 indices. Ids start after the core ones."""

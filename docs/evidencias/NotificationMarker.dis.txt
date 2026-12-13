@@ -1,0 +1,234 @@
+
+== função principal (linha 0-0, 0 parâmetros, 0 upvalues, vararg) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['_G']
+  0001 [linha 0] GETTABLE   R0 R0 K('requireFile')
+  0002 [linha 0] LOADK      R1 K('ui/Frame.lua')
+  0003 [linha 0] CALL       R0 args=1 results=0
+  0004 [linha 0] GETGLOBAL  R0 _G['_G']
+  0005 [linha 0] GETTABLE   R0 R0 K('requireFile')
+  0006 [linha 0] LOADK      R1 K('menus/Layout.lua')
+  0007 [linha 0] CALL       R0 args=1 results=0
+  0008 [linha 0] LOADK      R0 K(0)
+  0009 [linha 0] CLOSURE    R1 proto#0
+  0010 [linha 0] MOVE       0 0 0
+  0011 [linha 0] SETGLOBAL  R1 _G['addNotificationMarker']
+  0012 [linha 0] CLOSURE    R1 proto#1
+  0013 [linha 0] SETGLOBAL  R1 _G['addNewStickersNotificationMarker']
+  0014 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='requireFile', 2='ui/Frame.lua', 3='menus/Layout.lua', 4=0, 5='addNotificationMarker', 6='addNewStickersNotificationMarker'
+
+== função principal/proto#0 (linha 5-65, 8 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R8 _G['ui']
+  0001 [linha 0] GETTABLE   R8 R8 K('Image')
+  0002 [linha 0] SELF       R8 R8 K('new')
+  0003 [linha 0] NEWTABLE   10 0 2
+  0004 [linha 0] LOADK      R11 K('notificationMarker')
+  0005 [linha 0] GETGLOBAL  R12 _G['_G']
+  0006 [linha 0] GETTABLE   R12 R12 K('tostring')
+  0007 [linha 0] GETUPVAL   13 0 0
+  0008 [linha 0] CALL       R12 args=1 results=1
+  0009 [linha 0] CONCAT     11 11 12
+  0010 [linha 0] SETTABLE   R10 K('name') R11
+  0011 [linha 0] SETTABLE   R10 K('image') R1
+  0012 [linha 0] CALL       R8 args=2 results=1
+  0013 [linha 0] GETUPVAL   9 0 0
+  0014 [linha 0] ADD        9 R9 K(1)
+  0015 [linha 0] SETUPVAL   9 0 0
+  0016 [linha 0] CLOSURE    R9 proto#0
+  0017 [linha 0] GETGLOBAL  R10 _G['containFrame']
+  0018 [linha 0] GETGLOBAL  R11 _G['setVisibleIf']
+  0019 [linha 0] TESTSET    12 6 1
+  0020 [linha 0] JMP        -> 22
+  0021 [linha 0] LOADK      R12 K(0)
+  0022 [linha 0] MOVE       13 2 0
+  0023 [linha 0] MOVE       14 8 0
+  0024 [linha 0] CALL       R11 args=3 results=-1
+  0025 [linha 0] CALL       R10 args=-1 results=1
+  0026 [linha 0] MOVE       8 10 0
+  0027 [linha 0] TESTSET    10 5 1
+  0028 [linha 0] JMP        -> 30
+  0029 [linha 0] LOADK      R10 K(1)
+  0030 [linha 0] SETTABLE   R8 K('scaleX') R10
+  0031 [linha 0] TESTSET    10 5 1
+  0032 [linha 0] JMP        -> 34
+  0033 [linha 0] LOADK      R10 K(1)
+  0034 [linha 0] SETTABLE   R8 K('scaleY') R10
+  0035 [linha 0] SELF       R10 R0 K('addChild')
+  0036 [linha 0] MOVE       12 8 0
+  0037 [linha 0] CALL       R10 args=2 results=0
+  0038 [linha 0] SELF       R10 R8 K('setVisible')
+  0039 [linha 0] LOADBOOL   R12 False
+  0040 [linha 0] CALL       R10 args=2 results=0
+  0041 [linha 0] SETTABLE   R8 K('active') K(False)
+  0042 [linha 0] NEWTABLE   10 0 5
+  0043 [linha 0] GETTABLE   R11 R0 K('layout')
+  0044 [linha 0] SETTABLE   R10 K('layout') R11
+  0045 [linha 0] GETTABLE   R11 R0 K('update')
+  0046 [linha 0] SETTABLE   R10 K('update') R11
+  0047 [linha 0] SETTABLE   R10 K('image') R8
+  0048 [linha 0] TESTSET    11 3 1
+  0049 [linha 0] JMP        -> 51
+  0050 [linha 0] LOADK      R11 K(0)
+  0051 [linha 0] SETTABLE   R10 K('xOffset') R11
+  0052 [linha 0] TESTSET    11 4 1
+  0053 [linha 0] JMP        -> 55
+  0054 [linha 0] LOADK      R11 K(0)
+  0055 [linha 0] SETTABLE   R10 K('yOffset') R11
+  0056 [linha 0] CLOSURE    R11 proto#1
+  0057 [linha 0] MOVE       0 10 0
+  0058 [linha 0] SETTABLE   R0 K('layout') R11
+  0059 [linha 0] TEST       7 0 0
+  0060 [linha 0] JMP        -> 89
+  0061 [linha 0] NEWTABLE   11 0 0
+  0062 [linha 0] NEWTABLE   12 0 4
+  0063 [linha 0] GETTABLE   R13 R8 K('scaleX')
+  0064 [linha 0] SETTABLE   R12 K('startValue') R13
+  0065 [linha 0] GETTABLE   R13 R8 K('scaleX')
+  0066 [linha 0] MUL        13 R13 K(0.9)
+  0067 [linha 0] SETTABLE   R12 K('endValue') R13
+  0068 [linha 0] SETTABLE   R12 K('tweenedObject') R8
+  0069 [linha 0] SETTABLE   R12 K('tweenedProperty') K('scaleX')
+  0070 [linha 0] SETTABLE   R11 K('scaleX') R12
+  0071 [linha 0] NEWTABLE   12 0 4
+  0072 [linha 0] GETTABLE   R13 R8 K('scaleY')
+  0073 [linha 0] SETTABLE   R12 K('startValue') R13
+  0074 [linha 0] GETTABLE   R13 R8 K('scaleY')
+  0075 [linha 0] MUL        13 R13 K(0.9)
+  0076 [linha 0] SETTABLE   R12 K('endValue') R13
+  0077 [linha 0] SETTABLE   R12 K('tweenedObject') R8
+  0078 [linha 0] SETTABLE   R12 K('tweenedProperty') K('scaleY')
+  0079 [linha 0] SETTABLE   R11 K('scaleY') R12
+  0080 [linha 0] GETGLOBAL  R12 _G['Tweener']
+  0081 [linha 0] SELF       R12 R12 K('new')
+  0082 [linha 0] GETGLOBAL  R14 _G['tweenEaseCubicIn']
+  0083 [linha 0] MOVE       15 11 0
+  0084 [linha 0] LOADK      R16 K(1)
+  0085 [linha 0] LOADNIL    17 17 0
+  0086 [linha 0] LOADK      R18 K('PINGPONG')
+  0087 [linha 0] CALL       R12 args=6 results=1
+  0088 [linha 0] SETTABLE   R0 K('pulsateTweener') R12
+  0089 [linha 0] CLOSURE    R11 proto#2
+  0090 [linha 0] MOVE       0 10 0
+  0091 [linha 0] MOVE       0 2 0
+  0092 [linha 0] MOVE       0 6 0
+  0093 [linha 0] MOVE       0 0 0
+  0094 [linha 0] SETTABLE   R0 K('update') R11
+  0095 [linha 0] SETTABLE   R0 K('notificationMarkerImage') R8
+  0096 [linha 0] RETURN     0 2 0
+  0097 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Image', 2='new', 3='name', 4='notificationMarker', 5='_G', 6='tostring', 7='image', 8=1, 9='containFrame', 10='setVisibleIf', 11=0, 12='scaleX', 13='scaleY', 14='addChild', 15='setVisible', 16='active', 17=False, 18='layout', 19='update', 20='xOffset', 21='yOffset', 22='startValue', 23='endValue', 24=0.9, 25='tweenedObject', 26='tweenedProperty', 27='pulsateTweener', 28='Tweener', 29='tweenEaseCubicIn', 30='PINGPONG', 31='notificationMarkerImage'
+
+== função principal/proto#0/proto#0 (linha 13-13, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#0/proto#1 (linha 32-40, 3 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   3 0 0
+  0001 [linha 0] GETTABLE   R3 R3 K('layout')
+  0002 [linha 0] MOVE       4 0 0
+  0003 [linha 0] MOVE       5 1 0
+  0004 [linha 0] MOVE       6 2 0
+  0005 [linha 0] CALL       R3 args=3 results=0
+  0006 [linha 0] SELF       R3 R0 K('getCumulativeScale')
+  0007 [linha 0] CALL       R3 args=1 results=2
+  0008 [linha 0] LOADK      R5 K(1)
+  0009 [linha 0] GETUPVAL   6 0 0
+  0010 [linha 0] GETTABLE   R6 R6 K('image')
+  0011 [linha 0] GETUPVAL   7 0 0
+  0012 [linha 0] GETTABLE   R7 R7 K('xOffset')
+  0013 [linha 0] MUL        7 R7 R3
+  0014 [linha 0] MUL        7 R7 R5
+  0015 [linha 0] SETTABLE   R6 K('x') R7
+  0016 [linha 0] GETUPVAL   6 0 0
+  0017 [linha 0] GETTABLE   R6 R6 K('image')
+  0018 [linha 0] GETUPVAL   7 0 0
+  0019 [linha 0] GETTABLE   R7 R7 K('yOffset')
+  0020 [linha 0] MUL        7 R7 R4
+  0021 [linha 0] MUL        7 R7 R5
+  0022 [linha 0] SETTABLE   R6 K('y') R7
+  0023 [linha 0] RETURN     0 1 0
+  constantes: 0='layout', 1='getCumulativeScale', 2=1, 3='image', 4='x', 5='xOffset', 6='y', 7='yOffset'
+
+== função principal/proto#0/proto#2 (linha 49-61, 3 parâmetros, 4 upvalues) ==
+  0000 [linha 0] GETUPVAL   3 0 0
+  0001 [linha 0] GETTABLE   R3 R3 K('update')
+  0002 [linha 0] MOVE       4 0 0
+  0003 [linha 0] MOVE       5 1 0
+  0004 [linha 0] MOVE       6 2 0
+  0005 [linha 0] CALL       R3 args=3 results=0
+  0006 [linha 0] GETUPVAL   3 0 0
+  0007 [linha 0] GETTABLE   R3 R3 K('image')
+  0008 [linha 0] GETTABLE   R3 R3 K('active')
+  0009 [linha 0] TEST       3 0 1
+  0010 [linha 0] JMP        -> 32
+  0011 [linha 0] GETUPVAL   3 1 0
+  0012 [linha 0] CALL       R3 args=0 results=1
+  0013 [linha 0] TEST       3 0 0
+  0014 [linha 0] JMP        -> 32
+  0015 [linha 0] GETUPVAL   3 0 0
+  0016 [linha 0] GETTABLE   R3 R3 K('image')
+  0017 [linha 0] SELF       R3 R3 K('setVisible')
+  0018 [linha 0] LOADBOOL   R5 True
+  0019 [linha 0] CALL       R3 args=2 results=0
+  0020 [linha 0] GETUPVAL   3 0 0
+  0021 [linha 0] GETTABLE   R3 R3 K('image')
+  0022 [linha 0] SETTABLE   R3 K('active') K(True)
+  0023 [linha 0] GETGLOBAL  R3 _G['utilitySystem']
+  0024 [linha 0] SELF       R3 R3 K('callDelayed')
+  0025 [linha 0] GETUPVAL   5 2 0
+  0026 [linha 0] TEST       5 0 1
+  0027 [linha 0] JMP        -> 29
+  0028 [linha 0] LOADK      R5 K(0)
+  0029 [linha 0] CLOSURE    R6 proto#0
+  0030 [linha 0] CALL       R3 args=3 results=0
+  0031 [linha 0] JMP        -> 50
+  0032 [linha 0] GETUPVAL   3 0 0
+  0033 [linha 0] GETTABLE   R3 R3 K('image')
+  0034 [linha 0] GETTABLE   R3 R3 K('active')
+  0035 [linha 0] TEST       3 0 0
+  0036 [linha 0] JMP        -> 50
+  0037 [linha 0] GETUPVAL   3 3 0
+  0038 [linha 0] GETTABLE   R3 R3 K('pulsateTweener')
+  0039 [linha 0] TEST       3 0 0
+  0040 [linha 0] JMP        -> 50
+  0041 [linha 0] GETUPVAL   3 3 0
+  0042 [linha 0] GETTABLE   R3 R3 K('pulsateTweener')
+  0043 [linha 0] SELF       R3 R3 K('update')
+  0044 [linha 0] MOVE       5 1 0
+  0045 [linha 0] CALL       R3 args=2 results=0
+  0046 [linha 0] GETUPVAL   3 3 0
+  0047 [linha 0] GETTABLE   R3 R3 K('pulsateTweener')
+  0048 [linha 0] SELF       R3 R3 K('updateValues')
+  0049 [linha 0] CALL       R3 args=1 results=0
+  0050 [linha 0] RETURN     0 1 0
+  constantes: 0='update', 1='image', 2='active', 3='setVisible', 4=True, 5='utilitySystem', 6='callDelayed', 7=0, 8='pulsateTweener', 9='updateValues'
+
+== função principal/proto#0/proto#2/proto#0 (linha 54-56, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['playAudio']
+  0001 [linha 0] LOADK      R1 K('ml_notification_icon_appear_01')
+  0002 [linha 0] LOADK      R2 K(1)
+  0003 [linha 0] LOADBOOL   R3 False
+  0004 [linha 0] CALL       R0 args=3 results=0
+  0005 [linha 0] RETURN     0 1 0
+  constantes: 0='playAudio', 1='ml_notification_icon_appear_01', 2=1
+
+== função principal/proto#1 (linha 67-78, 5 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R5 _G['addNotificationMarker']
+  0001 [linha 0] MOVE       6 0 0
+  0002 [linha 0] LOADK      R7 K('BUTTON_NEWLEVELS')
+  0003 [linha 0] MOVE       8 3 0
+  0004 [linha 0] TESTSET    9 1 1
+  0005 [linha 0] JMP        -> 7
+  0006 [linha 0] LOADK      R9 K(0)
+  0007 [linha 0] TESTSET    10 2 1
+  0008 [linha 0] JMP        -> 10
+  0009 [linha 0] LOADK      R10 K(0)
+  0010 [linha 0] TESTSET    11 4 1
+  0011 [linha 0] JMP        -> 13
+  0012 [linha 0] LOADK      R11 K(0.5)
+  0013 [linha 0] LOADK      R12 K(0.5)
+  0014 [linha 0] LOADBOOL   R13 True
+  0015 [linha 0] TAILCALL   5 9 0
+  0016 [linha 0] RETURN     5 0 0
+  0017 [linha 0] RETURN     0 1 0
+  constantes: 0='addNotificationMarker', 1='BUTTON_NEWLEVELS', 2=0, 3=0.5

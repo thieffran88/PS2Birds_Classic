@@ -20,7 +20,7 @@ SPRITES=[('LOGO','MENU_LOGO',0.62),('PLAY_LEFT','PLAY_BUTTON_BG_LEFT',0.62),('PL
  ('LEVEL_CLOSED','LS_LEVEL_BG_NORMAL_CLOSED',LEVEL),('LEVEL_LOCK','LS_LEVEL_BG_LOCK',LEVEL)]+\
  [(f'LEVEL_OPEN_{i}',f'LS_LEVEL_BG_NORMAL_OPEN_{i}',LEVEL) for i in range(1,8)]+\
  [(f'STARS_{i}',f'LS_STARS_{i}',LEVEL) for i in range(1,4)]+[('DOT_WHITE','LS_DOT_WHITE',0.8),('DOT_BLACK','LS_DOT_BLACK',0.8)]+\
- [('OPTIONS','BUTTON_OPTIONS',0.62),('SOUNDS','BUTTON_SOUNDS_SMALL',0.62),('ABOUT','BUTTON_ABOUT_SMALL',0.62),('OFF','BUTTON_OFF_SMALL',0.62),('ABOUT_BIRDS','ABOUT_BIRDS_3',0.62)]+\
+ [('OPTIONS','BUTTON_OPTIONS',0.62),('SOUNDS','BUTTON_SOUNDS_SMALL',0.62),('ABOUT','BUTTON_ABOUT_SMALL',0.62),('OFF','BUTTON_OFF_SMALL',0.62),('ABOUT_BIRDS','ABOUT_BIRDS_3',0.62),('NEWS_BUTTON','BUTTON_ROVIONEWS',0.45)]+\
  [(f'FLY_{n}',n,1.0) for n in MENU_BIRDS]+[(f'YELL_{n}',n+'_YELL',0.8) for n in MENU_BIRDS]
 # main_menu.lua options (gear, sound, about) and credits.lua (ABOUT_BIRDS_3, TEXT_ABOUT).
 # Episode cards in the port's episode order (menu.c): composition name, or None for the generic card.
@@ -80,6 +80,12 @@ def read(z,where,name,cache={}):
     if base+'.webp' in z.namelist():return decode_webp_frame(z,base,f),f
     if base not in cache:cache.clear();cache[base]=z.read(base+'.pvr')
     return decode_pvr_frame(cache[base],f),f
+# RovioNewsFeedPopup.lua: the popup's own pack (NEWS.BIN), loaded while it is open (the four MENU.BIN slots are full).
+# (identifier, sprite, scale); order = the NG_* ids of ps2/src/menu_gfx.h.
+NEWS=[('CLOSE','MENU_NO',0.5833),('TAB_ON','RNEWS_TAB_ACTIVE',0.5833),('TAB_OFF','RNEWS_TAB_INACTIVE',0.5833),
+      ('ICON_1','RNEWS_ICON001',0.5833),('ICON_2','RNEWS_ICON002',0.5833),('BOOK','STICKER_BOOK',0.5)]+\
+     [(f'BOX_{i}',f'ME_POPUP_00{i}',0.5833) for i in range(1,10)]
+NEWS_PAGES=[(512,512),(16,16),(16,16),(16,16)]
 ALIASES={}   # identifier -> identifier whose picture it shares (no second copy in the VRAM slots)
 def extract(apk,out):
     with zipfile.ZipFile(apk) as z:
@@ -105,27 +111,33 @@ def extract(apk,out):
                 tx=[n for n in parts if n.endswith('_TEXT')][0];bg=[n for n in parts if n!=tx][0]
                 add(f'CARD_{i}',bg,CARD,parts[bg]['x'],parts[bg]['y']);add(f'TITLE_{i}',tx,CARD,parts[tx]['x'],parts[tx]['y'])
         for i,(_,name) in enumerate(REWARDS):add(f'REWARD_{i}',name,REWARD_SCALE);add(f'REWARD_STAR_{i}',name+'_STAR',REWARD_SCALE)
+    news=[]
+    with zipfile.ZipFile(apk) as z:
+        where=frames_of(z)
+        for ident,name,factor in NEWS:
+            rgba,f=read(z,where,name);small,w,h=scale(rgba,f['frame']['w'],f['frame']['h'],factor);news.append((ident,w,h,0,0,small))
+    pack_menu(news,apk,Path(out).with_name('NEWS.BIN'),about='',pages=NEWS_PAGES,order=[i for i,*_ in NEWS])
     return pack_menu(images,apk,out)
-def pack_menu(images,apk,out,about=None):
+def pack_menu(images,apk,out,about=None,pages=None,order=None):
     """images: (identifier, w, h, dx, dy, RGBA); about: the TEXT_ABOUT text (default: read from the APK). Shared with the Rio."""
     # Shelf packing into the four slots, tallest first, 1-pixel gutter.
-    pages=[bytearray(w*h*4) for w,h in PAGES];cursor=[[0,0,0] for _ in PAGES];place={}
+    PAGES_=pages or PAGES;pages=[bytearray(w*h*4) for w,h in PAGES_];cursor=[[0,0,0] for _ in PAGES_];place={}
     for ident,w,h,dx,dy,rgba in sorted(images,key=lambda s:-s[2]):
         if not w:place[ident]=(0,0,0,0,0);continue
-        for p,(pw,ph) in enumerate(PAGES):
+        for p,(pw,ph) in enumerate(PAGES_):
             x,y,shelf=cursor[p]
             if x+w>pw:x,y,shelf=0,y+shelf+1,0
             if y+h<=ph and w<=pw:break
         else:raise ValueError('Menu sprites do not fit the VRAM slots')
-        pw=PAGES[p][0]
+        pw=PAGES_[p][0]
         for r in range(h):pages[p][((y+r)*pw+x)*4:((y+r)*pw+x+w)*4]=rgba[r*w*4:(r+1)*w*4]
         place[ident]=(p,x,y,w,h);cursor[p]=[x+w+1,y,max(shelf,h)]
     offs0={i:(dx,dy) for i,w,h,dx,dy,_ in images}
     for k,v in ALIASES.items():
         if v in place:place[k]=place[v];offs0[k]=offs0.get(v,(0,0))
-    order=[i for i,*_ in SPRITES]+[f'{k}_{i}' for i in range(len(CARDS)) for k in ('CARD','TITLE')]+[f'{k}_{i}' for i in range(len(REWARDS)) for k in ('REWARD','REWARD_STAR')]
+    order=order or [i for i,*_ in SPRITES]+[f'{k}_{i}' for i in range(len(CARDS)) for k in ('CARD','TITLE')]+[f'{k}_{i}' for i in range(len(REWARDS)) for k in ('REWARD','REWARD_STAR')]
     offs={**{i:(dx,dy) for i,w,h,dx,dy,_ in images},**{k:offs0[k] for k in ALIASES if k in offs0}}
-    head=struct.pack('<4s3I',b'PBMN',2,len(order),len(PAGES))+b''.join(struct.pack('<2I',w,h) for w,h in PAGES)
+    head=struct.pack('<4s3I',b'PBMN',2,len(order),len(PAGES_))+b''.join(struct.pack('<2I',w,h) for w,h in PAGES_)
     head+=b''.join(struct.pack('<5H2h2x',*place[i],*offs[i]) for i in order)
     head+=bytes((-len(head))%64)
     # Version 2: after the pages, the pt_BR TEXT_ABOUT of TEXTS_BASIC.dat (credits.lua), UTF-8.

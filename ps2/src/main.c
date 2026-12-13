@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.34"
+#define GAME_VERSION "1.9.35"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -368,6 +368,34 @@ __attribute__((noinline)) static void end_buttons(const int *id,const char *cons
 }
 /* main_menu.lua: 0 PLAY, 1 the options gear; with the gear open also 2 sound and 3 about. */
 static int main_choice,options_open;
+/* RovioNewsFeedPopup.lua: the Rovio news popup of the BUTTON_ROVIONEWS button (main_choice 4). */
+static int news_open,news_tab;static float news_t;
+static void news_draw(void){
+    /* layout(): box 0.85 x 0.65 of the screen, centred at 0.55 H, slides in from 2 H in 0.33 s while the shade (0.75) fades in. */
+    const float W=640,H=448;
+    if(news_t<0.33f)news_t+=1.0f/60;
+    float p=news_t/0.33f;if(p>1)p=1;p=1-(1-p)*(1-p);
+    gsKit_prim_sprite(gs,0,0,W,H,2,GS_SETREG_RGBAQ(0,0,0,(int)(0x60*p),0));
+    float bw=0.85f*W,bh=0.65f*H,cy=2*H+(0.55f*H-2*H)*p,x0=W/2-bw/2,y0=cy-bh/2;
+    if(news_tab==0)menu_gfx_draw_rect(gs,NG_BOOK,x0,y0,x0+bw,y0+bh,0x80808080);   /* STICKER_BOOK, the page-1 backgroundSprite */
+    else{
+        /* The initial NewBGBox: ME_POPUP_001..009, nine slices. */
+        float cw=menu_gfx_width(NG_BOX),ch=menu_gfx_height(NG_BOX),rw=menu_gfx_width(NG_BOX+2),bh2=menu_gfx_height(NG_BOX+6);
+        float xs[4]={x0,x0+cw,x0+bw-rw,x0+bw},ys[4]={y0,y0+ch,y0+bh-bh2,y0+bh};
+        for(int r=0;r<3;r++)for(int c=0;c<3;c++)menu_gfx_draw_rect(gs,NG_BOX+r*3+c,xs[c],ys[r],xs[c+1],ys[r+1],0x80808080);
+    }
+    static const char *const label[2]={"Games","Fan Shop"};
+    float tw=menu_gfx_width(NG_TAB_ON),th=menu_gfx_height(NG_TAB_ON);
+    for(int i=0;i<2;i++){
+        float left=x0+0.01f*bw+i*0.99f*tw,ty=y0+0.005f*bh-th/2,tc=left+tw/2;
+        menu_gfx_draw(gs,i==news_tab?NG_TAB_ON:NG_TAB_OFF,tc,ty,1.0f,0x80808080);
+        menu_gfx_draw(gs,NG_ICON_1+i,left+tw*0.27f,ty,1.0f,0x80808080);
+        font_draw(gs,FONT_BASIC,left+tw*0.64f,ty-9,0.8f,FONT_CENTER,0x80808080,label[i]);
+    }
+    disk(x0+bw,y0,19,color(255,236,150));
+    menu_gfx_draw(gs,NG_CLOSE,x0+bw,y0,0.65f,0x80909090);
+    hint(320,432,1,1,color(255,255,255),"{PADLR} ABA   {X}/{O} FECHAR");
+}
 
 /* Level button of each episode's first page (episodes.lua level_button, translated by hand). */
 static const unsigned char episode_button[]={1,4,6,1,1,1,6,5,6,6,7,1,1,1,1,1,1,1,1};
@@ -424,6 +452,7 @@ static void menu_screens(const Game *g)
         for(int i=0;i<6;i++){float x=60+i*110;rect(x,300-(i%3)*18,26,100,color(196,212,236));disk(x+13,292-(i%3)*18,30,color(196,212,236));}
         rect(0,394,640,54,color(32,44,96));rect(0,388,640,8,color(105,190,40));
         }
+        if(news_open){news_draw();return;}   /* NEWS.BIN occupies the menu slots: no menu sprite behind the shade */
         /* main_menu.lua animateBirds: while fewer than 0.75 x the bird list fly, a 1-in-5 chance
            per frame throws one from below the screen (layer 3..5, scale 0.2 x layer, speed
            100..350 sideways and 150..400 up scaled by the layer), pulled down at 150 px/s^2. */
@@ -492,6 +521,11 @@ static void menu_screens(const Game *g)
             if(sel)disk(46,ys[b],32*kk,color(255,236,150));
             menu_gfx_draw(gs,ids[b],46,ys[b],kk,sel?0x80909090:0x80707070);
             if(b==2 && strcmp(audio_status(),"SOM LIGADO"))menu_gfx_draw(gs,MG_OFF,46,ys[b],kk,0x80808080);
+        }
+        {   /* main_menu.lua layout: rovioNewsFeedButton beside the gear, x + w * 1.1 (BUTTON_ROVIONEWS drawn 0.5 in MENU.BIN, shown 1.24 x to the gear's size) */
+            int sel=main_choice==4;float kk=(sel?1.15f:1.0f)*1.24f,nx=46+menu_gfx_width(MG_OPTIONS)*1.1f;
+            if(sel)disk(nx,404,32*(kk/1.24f),color(255,236,150));
+            menu_gfx_draw(gs,MG_NEWS_BUTTON,nx,404,kk,sel?0x80909090:0x80707070);
         }
         hint(360,416,1,1,color(255,255,255),"{PADUD} ESCOLHER   {X} CONFIRMAR   {T} GRITO");
         return;
@@ -1355,11 +1389,23 @@ int main(int argc,char **argv)
                 if(pressed&(PAD_CIRCLE|PAD_CROSS)){menu_state.screen=MENU_MAIN;audio_play(SFX_MENU_BACK);}
                 old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
             }
+            if(menu_state.screen==MENU_MAIN && news_open){
+                /* RovioNewsFeedPopup.lua: BACK/ESCAPE (and the close button) hide it; the tabs are selectPage. */
+                if(pressed&(PAD_LEFT|PAD_RIGHT)){news_tab=!news_tab;audio_play(SFX_MENU_MOVE);}
+                if(pressed&(PAD_CIRCLE|PAD_CROSS)){news_open=0;menu_gfx_news_show(gs,0);audio_play(SFX_MENU_BACK);}
+                old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
+            }
             if(menu_state.screen==MENU_MAIN){
+                if(main_choice==1 && (pressed&PAD_RIGHT)){main_choice=4;audio_play(SFX_MENU_MOVE);old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;}
+                if(main_choice==4 && (pressed&PAD_LEFT)){main_choice=1;audio_play(SFX_MENU_MOVE);old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;}
+                if(main_choice==4 && (pressed&PAD_CROSS)){   /* GOTO_ROVIO_NEWS_FEED -> showRovioNewsFeedPopup */
+                    if(menu_gfx_news_show(gs,1)){news_open=1;news_tab=0;news_t=0;audio_play(SFX_MENU_CONFIRM);}
+                    old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
+                }
                 /* Screen order from the top: PLAY, about, sound, gear (the last three only when open). */
                 static const int open_order[4]={0,3,2,1},closed_order[2]={0,1};
                 const int *order=options_open?open_order:closed_order;int n=options_open?4:2,at=0;
-                for(int i=0;i<n;i++)if(order[i]==main_choice)at=i;
+                for(int i=0;i<n;i++)if(order[i]==(main_choice==4?1:main_choice))at=i;
                 if(pressed&PAD_DOWN){main_choice=order[(at+1)%n];audio_play(SFX_MENU_MOVE);}
                 if(pressed&PAD_UP){main_choice=order[(at+n-1)%n];audio_play(SFX_MENU_MOVE);}
                 if(pressed&PAD_CROSS){

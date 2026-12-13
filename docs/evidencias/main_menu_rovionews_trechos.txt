@@ -1,0 +1,143 @@
+# main_menu.lua: criacao do botao (rovioNewsFeedButton) e layout; trechos do desmontador
+  0138 [linha 0] CALL       R7 args=2 results=0
+  0139 [linha 0] SELF       R7 R1 K('addChild')
+  0140 [linha 0] MOVE       9 6 0
+  0141 [linha 0] CALL       R7 args=2 results=0
+  0142 [linha 0] GETGLOBAL  R5 _G['ui']
+  0143 [linha 0] GETTABLE   R5 R5 K('ImageButton')
+  0144 [linha 0] SELF       R5 R5 K('new')
+  0145 [linha 0] NEWTABLE   7 0 1
+  0146 [linha 0] SETTABLE   R7 K('name') K('rovioNewsFeedButton')
+  0147 [linha 0] CALL       R5 args=2 results=1
+  0148 [linha 0] SETTABLE   R5 K('returnValue') K('GOTO_ROVIO_NEWS_FEED')
+  0149 [linha 0] SETTABLE   R5 K('activateOnRelease') K(True)
+  0150 [linha 0] SETTABLE   R5 K('clickSound') K('menu_confirm')
+  0151 [linha 0] SELF       R6 R5 K('setImage')
+  0152 [linha 0] LOADK      R8 K('BUTTON_ROVIONEWS')
+  0153 [linha 0] CALL       R6 args=2 results=0
+  0154 [linha 0] SELF       R6 R0 K('addChild')
+  0155 [linha 0] MOVE       8 5 0
+  0156 [linha 0] CALL       R6 args=2 results=0
+  0157 [linha 0] GETGLOBAL  R6 _G['addNewStickersNotificationMarker']
+  0158 [linha 0] MOVE       7 5 0
+  0159 [linha 0] LOADK      R8 K(15)
+  0160 [linha 0] LOADK      R9 K(-15)
+  0161 [linha 0] GETGLOBAL  R10 _G['latch']
+  0162 [linha 0] CLOSURE    R11 proto#0
+  0163 [linha 0] CLOSURE    R12 proto#1
+  0164 [linha 0] CALL       R10 args=2 results=-1
+  0165 [linha 0] CALL       R6 args=-1 results=1
+  0166 [linha 0] GETGLOBAL  R7 _G['ui']
+  0167 [linha 0] GETTABLE   R7 R7 K('MainMenuSlider')
+  0168 [linha 0] SELF       R7 R7 K('new')
+  0169 [linha 0] CALL       R7 args=1 results=1
+  0170 [linha 0] SETTABLE   R7 K('name') K('optionsSlider')
+  0171 [linha 0] SELF       R8 R0 K('addChild')
+  0172 [linha 0] MOVE       10 7 0
+  0173 [linha 0] CALL       R8 args=2 results=0
+  0174 [linha 0] SELF       R8 R0 K('createOptionsSliderButtons')
+  0175 [linha 0] MOVE       10 7 0
+  0176 [linha 0] CALL       R8 args=2 results=0
+  0177 [linha 0] GETGLOBAL  R8 _G['g_is_free_version']
+  0178 [linha 0] TEST       8 0 1
+  0179 [linha 0] JMP        -> 184
+  0180 [linha 0] SELF       R8 R4 K('setImage')
+  0181 [linha 0] LOADK      R10 K('MENU_LOGO')
+  0182 [linha 0] CALL       R8 args=2 results=0
+  0183 [linha 0] JMP        -> 187
+  0184 [linha 0] SELF       R8 R4 K('setImage')
+  0185 [linha 0] LOADK      R10 K('MENU_LOGO_FREE')
+  0186 [linha 0] CALL       R8 args=2 results=0
+  0187 [linha 0] SELF       R8 R0 K('addChild')
+  0188 [linha 0] MOVE       10 4 0
+  0189 [linha 0] CALL       R8 args=2 results=0
+  0190 [linha 0] GETGLOBAL  R8 _G['ui']
+  0191 [linha 0] GETTABLE   R8 R8 K('ImageButton')
+  0192 [linha 0] SELF       R8 R8 K('new')
+  0193 [linha 0] CALL       R8 args=1 results=1
+
+# layout (posicao ao lado do botao de opcoes)
+  0120 [linha 0] JMP        -> 129
+  0121 [linha 0] GETGLOBAL  R12 _G['screenWidth']
+  0122 [linha 0] MUL        13 R5 K(0.55)
+  0123 [linha 0] SUB        12 R12 R13
+  0124 [linha 0] GETGLOBAL  R13 _G['g_layoutMargin']
+  0125 [linha 0] GETTABLE   R13 R13 K('x')
+  0126 [linha 0] SUB        12 R12 R13
+  0127 [linha 0] SETTABLE   R10 K('x') R12
+  0128 [linha 0] JMP        -> 136
+  0129 [linha 0] GETGLOBAL  R12 _G['screenWidth']
+  0130 [linha 0] MUL        13 R5 K(1.65)
+  0131 [linha 0] SUB        12 R12 R13
+  0132 [linha 0] GETGLOBAL  R13 _G['g_layoutMargin']
+  0133 [linha 0] GETTABLE   R13 R13 K('x')
+  0134 [linha 0] SUB        12 R12 R13
+  0135 [linha 0] SETTABLE   R10 K('x') R12
+  0136 [linha 0] SELF       R12 R0 K('getChild')
+  0137 [linha 0] LOADK      R14 K('rovioNewsFeedButton')
+  0138 [linha 0] CALL       R12 args=2 results=1
+  0139 [linha 0] GETGLOBAL  R13 _G['Scaling']
+  0140 [linha 0] GETTABLE   R13 R13 K('getSpriteBoundsScaled')
+  0141 [linha 0] GETTABLE   R14 R11 K('image')
+  0142 [linha 0] CALL       R13 args=1 results=2
+  0143 [linha 0] SELF       R15 R0 K('getChild')
+  0144 [linha 0] LOADK      R17 K('powerup_button')
+  0145 [linha 0] CALL       R15 args=2 results=1
+  0146 [linha 0] SELF       R16 R0 K('getChild')
+  0147 [linha 0] LOADK      R18 K('externalButton')
+  0148 [linha 0] CALL       R16 args=2 results=1
+  0149 [linha 0] GETGLOBAL  R17 _G['screenHeight']
+  0150 [linha 0] MUL        18 R6 K(0.55)
+  0151 [linha 0] SUB        17 R17 R18
+  0152 [linha 0] GETGLOBAL  R18 _G['g_layoutMargin']
+  0153 [linha 0] GETTABLE   R18 R18 K('y')
+  0154 [linha 0] SUB        17 R17 R18
+  0155 [linha 0] SETTABLE   R10 K('y') R17
+  0156 [linha 0] SETTABLE   R10 K('width') R9
+  0157 [linha 0] MUL        17 R6 K(0.5)
+  0158 [linha 0] SETTABLE   R10 K('bottom_margin') R17
+  0159 [linha 0] SETTABLE   R10 K('element_height') R8
+  0160 [linha 0] GETTABLE   R17 R10 K('x')
+  0161 [linha 0] SETTABLE   R11 K('x') R17
+  0162 [linha 0] GETTABLE   R17 R10 K('x')
+  0163 [linha 0] GETTABLE   R18 R11 K('w')
+  0164 [linha 0] MUL        18 R18 K(0.015)
+  0165 [linha 0] GETGLOBAL  R19 _G['_G']
+  0166 [linha 0] GETTABLE   R19 R19 K('Scaling')
+  0167 [linha 0] GETTABLE   R19 R19 K('getScaleNum')
+  0168 [linha 0] CALL       R19 args=0 results=1
+  0169 [linha 0] MUL        18 R18 R19
+  0170 [linha 0] ADD        17 R17 R18
+  0171 [linha 0] SETTABLE   R10 K('x') R17
+  0172 [linha 0] GETTABLE   R17 R10 K('y')
+  0173 [linha 0] SETTABLE   R11 K('y') R17
+  0174 [linha 0] GETTABLE   R17 R11 K('x')
+  0175 [linha 0] GETTABLE   R18 R12 K('w')
+  0176 [linha 0] MUL        18 R18 K(1.1)
+  0177 [linha 0] GETGLOBAL  R19 _G['_G']
+  0178 [linha 0] GETTABLE   R19 R19 K('Scaling')
+  0179 [linha 0] GETTABLE   R19 R19 K('getScaleNum')
+  0180 [linha 0] CALL       R19 args=0 results=1
+  0181 [linha 0] MUL        18 R18 R19
+  0182 [linha 0] ADD        17 R17 R18
+  0183 [linha 0] SETTABLE   R12 K('x') R17
+  0184 [linha 0] GETTABLE   R17 R11 K('y')
+  0185 [linha 0] SETTABLE   R12 K('y') R17
+  0186 [linha 0] GETGLOBAL  R17 _G['Scaling']
+  0187 [linha 0] GETTABLE   R17 R17 K('setScaleTo')
+  0188 [linha 0] MOVE       18 11 0
+  0189 [linha 0] CALL       R17 args=1 results=0
+  0190 [linha 0] GETGLOBAL  R17 _G['Scaling']
+
+# onPress GOTO_ROVIO_NEWS_FEED
+  0160 [linha 0] CALL       R10 args=6 results=0
+  0161 [linha 0] JMP        -> 692
+  0162 [linha 0] EQ         0 R4 K('GOTO_ROVIO_NEWS_FEED')
+  0163 [linha 0] JMP        -> 167
+  0164 [linha 0] GETGLOBAL  R7 _G['showRovioNewsFeedPopup']
+  0165 [linha 0] CALL       R7 args=0 results=0
+  0166 [linha 0] JMP        -> 692
+  0167 [linha 0] EQ         0 R4 K('GOTO_EAGLE_PAGE')
+  0168 [linha 0] JMP        -> 178
+  0169 [linha 0] GETGLOBAL  R7 _G['eventManager']
+  0170 [linha 0] SELF       R7 R7 K('notify')
