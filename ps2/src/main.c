@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.31"
+#define GAME_VERSION "1.9.32"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -691,6 +691,7 @@ static void render(const Game *g, int connected, int paused,int menu)
                 else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
                 else if(((pp->material>>16)&255)==26){for(int i=0;i<8;i++){SPAWN(UI_GSPARK,pp->x,pp->y,100,1.3f,1.5f);}base=-1;}   /* goldenRain.lua: SUPERSEED_SEQUENCE_1 sparks */
                 else if(((pp->material>>16)&255)==27){for(int i=0;i<5;i++)SPAWN(UI_STALAK+rand()%4,pp->x,pp->y,60,1.0f,3.0f);base=-1;}   /* stalaktiteBreak.lua */
+                else if(((pp->material>>16)&255)==28){for(int i=0;i<6;i++)SPAWN(UI_UMBRELLA+rand()%4,pp->x,pp->y,120,1.4f,1.3f);base=-1;}   /* umbrellaBuff.lua */
                 else if(((pp->material>>16)&255)==25){base=UI_SAND;kinds=3;}   /* sandBuff.lua */
                 else if(((pp->material>>16)&255)==23){base=UI_RUBY;kinds=3;}   /* rubyBreak.lua */
                 else if(((pp->material>>16)&255)==24){base=UI_RUST;kinds=5;}   /* rustBuff.lua */
