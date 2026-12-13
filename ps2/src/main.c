@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.30"
+#define GAME_VERSION "1.9.31"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -689,6 +689,8 @@ static void render(const Game *g, int connected, int paused,int menu)
                 int base=m==2?UI_LIGHT:m==5?UI_ROCK:UI_WOOD,kinds=m==2?5:3;
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
                 else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
+                else if(((pp->material>>16)&255)==26){for(int i=0;i<8;i++){SPAWN(UI_GSPARK,pp->x,pp->y,100,1.3f,1.5f);}base=-1;}   /* goldenRain.lua: SUPERSEED_SEQUENCE_1 sparks */
+                else if(((pp->material>>16)&255)==27){for(int i=0;i<5;i++)SPAWN(UI_STALAK+rand()%4,pp->x,pp->y,60,1.0f,3.0f);base=-1;}   /* stalaktiteBreak.lua */
                 else if(((pp->material>>16)&255)==25){base=UI_SAND;kinds=3;}   /* sandBuff.lua */
                 else if(((pp->material>>16)&255)==23){base=UI_RUBY;kinds=3;}   /* rubyBreak.lua */
                 else if(((pp->material>>16)&255)==24){base=UI_RUST;kinds=5;}   /* rustBuff.lua */
@@ -955,17 +957,18 @@ static void render(const Game *g, int connected, int paused,int menu)
             /* levelCompleteStars1-3: a burst of P_STAR_1-5 as each star appears (circle emitter,
                fast start, gravity pulling them down, spinning, fading out). */
             {
-                enum {STARS=60};static struct {float x,y,vx,vy,a,spin,life;int s;} sp[STARS];static int sn,last;
+                enum {STARS=60};static struct {float x,y,vx,vy,a,spin,life,sc;int s,sq;} sp[STARS];static int sn,last;
                 if(shown<last)last=0;
-                for(;last<shown;last++)for(int k=0;k<20;k++){
+                for(;last<shown;last++){if(level_end_new_highscore(&level_end)){ui_fx_select(UI_FX_BURST);for(int k=0;k<6;k++){int i=sn;sn=(sn+1)%STARS;sp[i].x=220+last*100;sp[i].y=last==1?192:200;sp[i].vx=(rand()%200-100)*1.0f;sp[i].vy=(rand()%200-100)*1.0f;sp[i].a=(rand()%100-50)/10.0f;sp[i].spin=(rand()%100-50)/10.0f;sp[i].life=1.5f;sp[i].sc=(0.3f+(rand()%51)/100.0f)*2.0f;sp[i].s=UI_SSEQ;sp[i].sq=1;}}   /* starBurst.lua: SUPERSEED_SEQUENCE_1-7 over 1.5 s on a new high score */
+                    for(int k=0;k<20;k++){
                     int i=sn;sn=(sn+1)%STARS;float an=(rand()%628)/100.0f,v=120+rand()%260;
                     sp[i].x=220+last*100;sp[i].y=last==1?192:200;sp[i].vx=cosf(an)*v;sp[i].vy=sinf(an)*v-80;
-                    sp[i].a=an;sp[i].spin=((rand()%200)-100)/15.0f;sp[i].life=0.9f+(rand()%40)/100.0f;sp[i].s=rand()%6==5?UI_SMOKE3:UI_PSTAR+rand()%5;   /* the sixth sprite of levelCompleteStars is P_SMOKE_3 */
-                }
+                    sp[i].a=an;sp[i].spin=((rand()%200)-100)/15.0f;sp[i].life=0.9f+(rand()%40)/100.0f;sp[i].s=rand()%6==5?UI_SMOKE3:UI_PSTAR+rand()%5;sp[i].sq=0;   /* the sixth sprite of levelCompleteStars is P_SMOKE_3 */
+                }}
                 for(int i=0;i<STARS;i++)if(sp[i].life>0){
                     float dt=1.0f/60;sp[i].vy+=400*dt;sp[i].x+=sp[i].vx*dt;sp[i].y+=sp[i].vy*dt;sp[i].a+=sp[i].spin*dt;sp[i].life-=dt;
-                    float al=sp[i].life<0.4f?sp[i].life/0.4f:1;
-                    if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sp[i].s==UI_SMOKE3?1.8f:0.8f,sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);
+                    float al=sp[i].life<0.4f?sp[i].life/0.4f:1;if(sp[i].sq){int fr=(int)((1.5f-sp[i].life)/1.5f*7);sp[i].s=UI_SSEQ+(fr>6?6:fr);sp[i].vy-=400*dt-100*dt;al=1;}
+                    if(sp[i].y>110 && sp[i].y<440)ui_draw_rotated(gs,sp[i].s,sp[i].x,sp[i].y,sp[i].sq?sp[i].sc*(sp[i].life/1.5f):sp[i].s==UI_SMOKE3?1.8f:0.8f,sp[i].a,((unsigned)(0x80*al)<<24)|0x808080);
                 }
             }
             snprintf(line,sizeof(line),"%d",level_end_shown_score(&level_end));text(320-(int)strlen(line)*12,262,2,cream,line);
@@ -1175,7 +1178,7 @@ static void ui_fx_for_level(const Game *g){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
         if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
         if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT2") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13) || !strcmp(o.definition,"TREASURE_CHEST") || !strncmp(o.definition,"MONEY_COINS",11) || !strcmp(o.definition,"EASTER_EGG1")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
-        if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"ExtraRuby") || !strncmp(o.definition,"RUSTY_TUBE",10) || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
+        if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"ExtraRuby") || !strncmp(o.definition,"RUSTY_TUBE",10) || !strncmp(o.definition,"ExtraStalaktite",15) || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
     if(pack==UI_FX_NONE && confetti_mask(game_level_script(g->level)))pack=UI_FX_FSCORE;   /* confettis* level particles */
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */

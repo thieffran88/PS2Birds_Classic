@@ -39,6 +39,7 @@ FX_KSLING=['POWERUP_SEQUENCE_%d'%i for i in range(1,10)]+['POP_PIG']   # superSl
 FX_PPOT=['POWER_POTION_SEQUENCE_%d'%i for i in (1,2,3)]+['POWER_POTION_TRANSFORMATION_1','POWER_POTION_TRANSFORMATION_2']+['P_BIRDBUBBLE_%d'%i for i in (1,2,3)]+['P_BUBBLE_POP_%d'%i for i in (1,2,3)]   # powerPotionTrail, superSeedActivation (Power Potion bird)
 FX_FSCORE=['FLOWER_%d_SCORE_1'%i for i in (1,2,3,4,5,6,7)]+['FLOWER_7_SCORE_bone','GIFT_SCORE_BLUE','GIFT_SCORE_RED','GIFT_SCORE_WHITE','GOLDPOT_SCORE_1']+['PARTICLE_CHOCO_%d'%i for i in (1,2,3,4)]+['PARTICLE_PINK_%d'%i for i in (1,2,3)]+['PARTICLE_MINT_%d'%i for i in (1,2,3)]+['P_COIN_%d'%i for i in (1,2,3,4,5)]+['P_CONFETTI_%s_%d'%(c,i) for c in ('BLUE','GREEN','SILVER') for i in (1,2,3)]+['P_EASTEREGG_%d'%i for i in range(1,7)]+['P_FLOWER_%d'%i for i in (1,2,3,6,7,8,9,12,13,14)]+['P_GEM_%d'%i for i in (1,2,3)]+['P_GIFT_RED_%d'%i for i in range(1,6)]+['P_GIFT_BLUE_%d'%i for i in range(1,6)]+['P_GIFT_WHITE_%d'%i for i in range(1,6)]+['P_PLANK_1','P_PLANK_2','P_PEARL_1']+['P_POT_%d'%i for i in (1,2,3)]   # block score sprites (blocks.lua flowers, Dino fruit/necklace); loaded in levels with those blocks
 FX_BURST=['EXPLOSION_SEQUENCE2_%d'%i for i in (1,2,3,4,5)]+['LIGHTNING_EXPLOSION_0','LIGHTNING_EXPLOSION_1']   # powerupBuff smoke animation at a power-up activation
+FX_BURST+=[f'SUPERSEED_SEQUENCE_{i}' for i in range(1,8)]   # starBurst (level end, new high score)
 FX_QUAKE=['EARTHQUAKE_SMOKE']   # quake_smoke (Bird Quake); loaded while the quake runs
 FX_GIFT=['GIFT_WRAP_PAPER_%d'%i for i in (1,2,3,4,5,6)]+['EPISODE_CARD_GIFT_WRAP_RIBBON_1','EPISODE_CARD_GIFT_WRAP_RIBBON2']+['EPISODE_CARD_GIFT_WRAP_RIBBON_%d'%i for i in range(3,12)]   # giftBoxUnwrapBuff (Birdday episode card); loaded while the card bursts
 # Effect sprites (UI_FX.BIN): one 128 x 128 pack per kind, only the pack a level needs is in VRAM. Ids follow the core ones.
@@ -52,9 +53,10 @@ FX_POTIONS+=['CANNON_PARTICLE_1','CANNON_PARTICLE_2','CANNON_PARTICLE_3']   # ca
 FX_POTIONS+=['FLOWER_PARTICLE_1','FLOWER_PARTICLE_2','FLOWER_BLUE_PARTICLE','FLOWER_RED_PARTICLE']   # flowerBuffBlue / flowerBuffRed petals (Egg Defender FlowerBlue / FlowerRed blocks)
 FX_POTIONS+=['FLAME_PARTICLE_%d'%i for i in (1,2,3,4,5,6,7)]   # BP_CANNON_FUSE_FLAME (Egg Defender cannon fuse, EggDefenderGadget_Cannon.lua); same pack as the cannon puff
 FX_POTIONS+=[f'SAND_BAG_PARTICULE_{i}' for i in (1,2,3)]   # sandBuff (Egg Defender BP_*_SAND_BAG blocks)
+FX_POTIONS+=['SUPERSEED_SEQUENCE_1']   # goldenRain (BP_GOLDEN_BALLOON pop)
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
-FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]
+FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]+[f'STALAKTITE_PARTICLE_{i}' for i in (1,2,3,4)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.3
 def scale(rgba,w,h,f):
@@ -151,7 +153,7 @@ def extract(apk,out):
         for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST,FX_FSCORE,FX_KSLING,FX_PPOT):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN
             while True:   # the largest scale at which the whole pack fits 128 x 128
-                items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f*(0.35 if n.startswith(('P_GEM','P_GIFT','P_PLANK','P_PEARL','P_POT')) else 1))) for n,rgba,w,h in full]]
+                items=[(n,w2,h2,r2) for n,(r2,w2,h2) in [(n,scale(rgba,w,h,f*(0.35 if n.startswith(('SUPERSEED','P_GEM','P_GIFT','P_PLANK','P_PEARL','P_POT')) else 1))) for n,rgba,w,h in full]]
                 if pack_page(items,FX_SIZE,FX_SIZE) is not None:break
                 f-=0.05
             fx.append((group,items,f))
