@@ -1,0 +1,6 @@
+sprite 8 LOADING_IT (216x25) - estado: PENDENTE (depende de suporte a idiomas; decisao do usuario)
+Uso original: splashes.lua AngryBirdsSplash: getChild('loading'):setImage(res.getString('TEXTS_BASIC','TEXT_SPLASH_LOADING_SPRITE')) (docs/evidencias/splashes.dis.txt, linhas 341-351).
+TEXTS_BASIC.dat: idiomas en_EN, fr_FR, it_IT, de_DE, es_ES, pt_BR, zh_CN, zh_TW, ja_JP, ru_RU, es_419; chave LOADING_SPRITE aponta LOADING_EN/FR/IT/DE/ES/PT_BR/CN/TW/JA/RU/ES. LOADING_IT aparece quando o idioma e italiano.
+Port: fixo em pt_BR (usa LOADING_PT_BR, sprite 14, desde a 1.9.34; palavra "Carregando" vista no PCSX2 na tela de carga). Nao ha selecao de idioma nem textos it_IT.
+Nao classificado como desnecessario: o original exibe o sprite para jogadores em italiano; implementa-lo exige a decisao (e autorizacao) de suportar idiomas alem de pt_BR.
+Ponto de continuidade: se o usuario autorizar multi-idioma, converter LOADING_* (sprites 8-13, 15-19) e escolher por idioma.
