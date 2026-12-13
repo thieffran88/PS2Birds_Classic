@@ -1,0 +1,601 @@
+
+lib/x86/libAngryBirdsClassic.so:	file format elf32-i386
+
+Disassembly of section .text:
+
+001008e0 :
+105940 leal	0x4(%esp), %ecx
+105944 andl	$-0x10, %esp
+105947 pushl	-0x4(%ecx)
+10594a pushl	%ebp
+10594b movl	%esp, %ebp
+10594d pushl	%edi
+10594e pushl	%esi
+10594f pushl	%ebx
+105950 calll	0x625d0 
+105955 addl	$0xc9d147, %ebx         # imm = 0xC9D147
+10595b pushl	%ecx
+10595c leal	-0x118(%esp), %esp
+105963 movl	(%ecx), %eax
+105965 movl	0x4(%ecx), %esi
+105968 movl	%eax, -0xb0(%ebp)
+10596e movl	%gs:0x14, %eax
+105974 movl	%eax, -0x1c(%ebp)
+105977 xorl	%eax, %eax
+105979 movl	%esi, (%esp)
+10597c leal	-0x20522b(%ebx), %eax ;0xb9d871 'vx'
+105982 movl	%eax, 0x4(%esp)
+105986 calll	0xfca90 
+10598b leal	-0x205228(%ebx), %eax ;0xb9d874 'vy'
+105991 fstps	-0xc4(%ebp)
+105997 movl	%esi, (%esp)
+10599a movl	%eax, 0x4(%esp)
+10599e calll	0xfca90 
+1059a3 movl	0x10(%esi), %eax
+1059a6 fstps	-0xc8(%ebp)
+1059ac movl	%eax, 0x4(%esp)
+1059b0 leal	-0x2c(%ebp), %eax
+1059b3 movl	%eax, (%esp)
+1059b6 movl	%eax, %edi
+1059b8 movl	%eax, -0xb8(%ebp)
+1059be calll	0x6e4f10 
+1059c3 movl	%esi, (%esp)
+1059c6 calll	0x6e9020 
+1059cb leal	-0x205225(%ebx), %eax ;0xb9d877 'verticalForce'
+1059d1 movl	%eax, -0x24(%ebp)
+1059d4 leal	0xd(%eax), %eax
+1059d7 movl	%eax, -0x20(%ebp)
+1059da leal	-0x24(%ebp), %eax
+1059dd movl	%eax, 0x4(%esp)
+1059e1 movl	%eax, -0xf4(%ebp)
+1059e7 movl	0x10(%esi), %eax
+1059ea movl	%eax, (%esp)
+1059ed calll	0x6db9f0 
+1059f2 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+1059fa movl	0x10(%esi), %eax
+1059fd movl	%eax, (%esp)
+105a00 calll	0x6de000 
+105a05 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105a0d movl	0x10(%esi), %eax
+105a10 movl	%eax, (%esp)
+105a13 calll	0x6db530 
+105a18 movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105a20 movl	%esi, (%esp)
+105a23 calll	0x6e2680 
+105a28 movl	%edi, (%esp)
+105a2b fstps	-0xcc(%ebp)
+105a31 calll	0x6e4f90 
+105a36 movl	%esi, (%esp)
+105a39 leal	-0x20646c(%ebx), %eax ;0xb9c630 'x'
+105a3f movl	%eax, 0x4(%esp)
+105a43 calll	0xfe8a0 
+105a48 leal	-0x20646a(%ebx), %eax ;0xb9c632 'y'
+105a4e fstps	-0xbc(%ebp)
+105a54 movl	%esi, (%esp)
+105a57 movl	%eax, 0x4(%esp)
+105a5b calll	0xfe8a0 
+105a60 movl	0x10(%esi), %eax
+105a63 fstps	-0xc0(%ebp)
+105a69 movl	%edi, (%esp)
+105a6c movl	%eax, 0x4(%esp)
+105a70 calll	0x6e4f10 
+105a75 movl	%esi, (%esp)
+105a78 calll	0x6e9020 
+105a7d leal	-0x205217(%ebx), %eax ;0xb9d885 'timer'
+105a83 movl	%eax, -0x24(%ebp)
+105a86 leal	0x5(%eax), %eax
+105a89 movl	%eax, -0x20(%ebp)
+105a8c movl	-0xf4(%ebp), %eax
+105a92 movl	%eax, 0x4(%esp)
+105a96 movl	0x10(%esi), %eax
+105a99 movl	%eax, (%esp)
+105a9c calll	0x6db9f0 
+105aa1 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105aa9 movl	0x10(%esi), %eax
+105aac movl	%eax, (%esp)
+105aaf calll	0x6de000 
+105ab4 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105abc movl	0x10(%esi), %eax
+105abf movl	%eax, (%esp)
+105ac2 calll	0x6db530 
+105ac7 movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105acf movl	%esi, (%esp)
+105ad2 calll	0x6e2680 
+105ad7 movl	-0xb8(%ebp), %edi
+105add fstps	-0xd0(%ebp)
+105ae3 movl	%edi, (%esp)
+105ae6 calll	0x6e4f90 
+105aeb movl	0x10(%esi), %eax
+105aee movl	%edi, (%esp)
+105af1 movl	%eax, 0x4(%esp)
+105af5 calll	0x6e4f10 
+105afa movl	%esi, (%esp)
+105afd calll	0x6e9020 
+105b02 leal	-0x205211(%ebx), %eax ;0xb9d88b 'birdName'
+105b08 movl	%eax, -0x24(%ebp)
+105b0b leal	0x8(%eax), %eax
+105b0e movl	%eax, -0x20(%ebp)
+105b11 movl	-0xf4(%ebp), %eax
+105b17 movl	%eax, 0x4(%esp)
+105b1b movl	0x10(%esi), %eax
+105b1e movl	%eax, (%esp)
+105b21 calll	0x6db9f0 
+105b26 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105b2e movl	0x10(%esi), %eax
+105b31 movl	%eax, (%esp)
+105b34 calll	0x6de000 
+105b39 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105b41 movl	0x10(%esi), %eax
+105b44 movl	%eax, (%esp)
+105b47 calll	0x6db530 
+105b4c movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105b54 movl	%esi, (%esp)
+105b57 calll	0x6e2630 
+105b5c movl	-0xb8(%ebp), %edx
+105b62 movl	%eax, %edi
+105b64 movl	%edx, (%esp)
+105b67 calll	0x6e4f90 
+105b6c movl	-0xf4(%ebp), %eax
+105b72 movl	%edi, 0x4(%esp)
+105b76 leal	-0x8c(%ebp), %edi
+105b7c movl	%eax, 0x8(%esp)
+105b80 leal	-0x98(%ebp), %eax
+105b86 movl	%eax, (%esp)
+105b89 movl	%eax, -0xf8(%ebp)
+105b8f calll	0x9e6590 
+105b94 movl	0x10(%esi), %eax
+105b97 movl	%edi, (%esp)
+105b9a movl	%eax, 0x4(%esp)
+105b9e calll	0x6e4f10 
+105ba3 movl	%esi, (%esp)
+105ba6 calll	0x6e9020 
+105bab leal	-0x205208(%ebx), %eax ;0xb9d894 'dotSpriteName'
+105bb1 movl	%eax, -0x84(%ebp)
+105bb7 leal	0xd(%eax), %eax
+105bba movl	%eax, -0x80(%ebp)
+105bbd leal	-0x84(%ebp), %eax
+105bc3 movl	%eax, 0x4(%esp)
+105bc7 movl	%eax, -0xfc(%ebp)
+105bcd movl	0x10(%esi), %eax
+105bd0 movl	%eax, (%esp)
+105bd3 calll	0x6db9f0 
+105bd8 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105be0 movl	0x10(%esi), %eax
+105be3 movl	%eax, (%esp)
+105be6 calll	0x6de000 
+105beb movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105bf3 movl	0x10(%esi), %eax
+105bf6 movl	%eax, (%esp)
+105bf9 calll	0x6db530 
+105bfe movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105c06 movl	%esi, (%esp)
+105c09 calll	0x6e2630 
+105c0e movl	%edi, (%esp)
+105c11 movl	%eax, -0xb4(%ebp)
+105c17 calll	0x6e4f90 
+105c1c movl	-0xb4(%ebp), %eax
+105c22 leal	-0x9a(%ebp), %edx
+105c28 movl	%edx, 0x8(%esp)
+105c2c movl	%eax, 0x4(%esp)
+105c30 leal	-0x94(%ebp), %eax
+105c36 movl	%eax, (%esp)
+105c39 movl	%eax, -0xec(%ebp)
+105c3f calll	0x9e6590 
+105c44 movl	0x10(%esi), %eax
+105c47 movl	%eax, 0x4(%esp)
+105c4b leal	-0x7c(%ebp), %eax
+105c4e movl	%eax, (%esp)
+105c51 movl	%eax, -0xb4(%ebp)
+105c57 calll	0x6e4f10 
+105c5c movl	%esi, (%esp)
+105c5f calll	0x6e9020 
+105c64 leal	-0x2051fa(%ebx), %edi ;0xb9d8a2 'hasAlphaDecay'
+105c6a movl	%edi, -0x74(%ebp)
+105c6d leal	0xd(%edi), %eax
+105c70 movl	%eax, -0x70(%ebp)
+105c73 leal	-0x74(%ebp), %eax
+105c76 movl	%eax, 0x4(%esp)
+105c7a movl	0x10(%esi), %eax
+105c7d movl	%eax, (%esp)
+105c80 calll	0x6db9f0 
+105c85 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105c8d movl	0x10(%esi), %eax
+105c90 movl	%eax, (%esp)
+105c93 calll	0x6de000 
+105c98 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105ca0 movl	0x10(%esi), %eax
+105ca3 movl	%eax, (%esp)
+105ca6 calll	0x6db530 
+105cab movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105cb3 movl	0x10(%esi), %eax
+105cb6 movl	%eax, (%esp)
+105cb9 calll	0x6db630 
+105cbe movl	-0xb4(%ebp), %edx
+105cc4 movb	%al, -0xd1(%ebp)
+105cca movl	%edx, (%esp)
+105ccd calll	0x6e4f90 
+105cd2 cmpb	$0x0, -0xd1(%ebp)
+105cd9 je	0x105d64 
+105cdf movl	0x10(%esi), %eax
+105ce2 movl	%eax, 0x4(%esp)
+105ce6 leal	-0x6c(%ebp), %eax
+105ce9 movl	%eax, (%esp)
+105cec movl	%eax, -0xb4(%ebp)
+105cf2 calll	0x6e4f10 
+105cf7 movl	%esi, (%esp)
+105cfa calll	0x6e9020 
+105cff movl	%edi, -0x64(%ebp)
+105d02 leal	0xd(%edi), %eax
+105d05 movl	%eax, -0x60(%ebp)
+105d08 leal	-0x64(%ebp), %eax
+105d0b movl	%eax, 0x4(%esp)
+105d0f movl	0x10(%esi), %eax
+105d12 movl	%eax, (%esp)
+105d15 calll	0x6db9f0 
+105d1a movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105d22 movl	0x10(%esi), %eax
+105d25 movl	%eax, (%esp)
+105d28 calll	0x6de000 
+105d2d movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105d35 movl	0x10(%esi), %eax
+105d38 movl	%eax, (%esp)
+105d3b calll	0x6db530 
+105d40 movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105d48 movl	%esi, (%esp)
+105d4b calll	0x6e25f0 
+105d50 movb	%al, -0xd1(%ebp)
+105d56 movl	-0xb4(%ebp), %eax
+105d5c movl	%eax, (%esp)
+105d5f calll	0x6e4f90 
+105d64 movl	0x10(%esi), %eax
+105d67 movl	%eax, 0x4(%esp)
+105d6b leal	-0x5c(%ebp), %eax
+105d6e movl	%eax, (%esp)
+105d71 movl	%eax, -0xb4(%ebp)
+105d77 calll	0x6e4f10 
+105d7c movl	%esi, (%esp)
+105d7f calll	0x6e9020 
+105d84 leal	-0x2051ec(%ebx), %edi ;0xb9d8b0 'alphaFactor'
+105d8a movl	%edi, -0x54(%ebp)
+105d8d leal	0xb(%edi), %eax
+105d90 movl	%eax, -0x50(%ebp)
+105d93 leal	-0x54(%ebp), %eax
+105d96 movl	%eax, 0x4(%esp)
+105d9a movl	0x10(%esi), %eax
+105d9d movl	%eax, (%esp)
+105da0 calll	0x6db9f0 
+105da5 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105dad movl	0x10(%esi), %eax
+105db0 movl	%eax, (%esp)
+105db3 calll	0x6de000 
+105db8 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105dc0 movl	0x10(%esi), %eax
+105dc3 movl	%eax, (%esp)
+105dc6 calll	0x6db530 
+105dcb movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105dd3 movl	0x10(%esi), %eax
+105dd6 movl	%eax, (%esp)
+105dd9 calll	0x6db670 
+105dde movb	%al, -0xd8(%ebp)
+105de4 movl	-0xb4(%ebp), %eax
+105dea movl	%eax, (%esp)
+105ded calll	0x6e4f90 
+105df2 movzbl	-0xd8(%ebp), %eax
+105df9 testb	%al, %al
+105dfb jne	0x106488 
+105e01 movss	-0x1a124c(%ebx), %xmm2 ;flt=1
+105e09 movss	%xmm2, -0xf0(%ebp)
+105e11 movl	0x10(%esi), %eax
+105e14 movl	%eax, 0x4(%esp)
+105e18 leal	-0x3c(%ebp), %eax
+105e1b movl	%eax, (%esp)
+105e1e movl	%eax, -0xb4(%ebp)
+105e24 calll	0x6e4f10 
+105e29 movl	%esi, (%esp)
+105e2c calll	0x6e9020 
+105e31 leal	-0x2051e0(%ebx), %edi ;0xb9d8bc 'scopeLength'
+105e37 movl	%edi, -0x34(%ebp)
+105e3a leal	0xb(%edi), %eax
+105e3d movl	%eax, -0x30(%ebp)
+105e40 leal	-0x34(%ebp), %eax
+105e43 movl	%eax, 0x4(%esp)
+105e47 movl	0x10(%esi), %eax
+105e4a movl	%eax, (%esp)
+105e4d calll	0x6db9f0 
+105e52 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105e5a movl	0x10(%esi), %eax
+105e5d movl	%eax, (%esp)
+105e60 calll	0x6de000 
+105e65 movl	$0xfffffffe, 0x4(%esp)  # imm = 0xFFFFFFFE
+105e6d movl	0x10(%esi), %eax
+105e70 movl	%eax, (%esp)
+105e73 calll	0x6db530 
+105e78 movl	$0xffffffff, 0x4(%esp)  # imm = 0xFFFFFFFF
+105e80 movl	0x10(%esi), %eax
+105e83 movl	%eax, (%esp)
+105e86 calll	0x6db670 
+105e8b movb	%al, -0xd8(%ebp)
+105e91 movl	-0xb4(%ebp), %eax
+105e97 movl	%eax, (%esp)
+105e9a calll	0x6e4f90 
+105e9f movzbl	-0xd8(%ebp), %eax
+105ea6 testb	%al, %al
+105ea8 jne	0x1063f8 
+105eae movss	-0x1a11f0(%ebx), %xmm2 ;flt=3
+105eb6 movss	%xmm2, -0xb4(%ebp)
+105ebe movl	-0xb0(%ebp), %eax
+105ec4 movss	0x580(%ebx), %xmm0 ;flt=0
+105ecc movss	-0xc8(%ebp), %xmm2
+105ed4 movl	0x1780(%eax), %eax
+105eda movl	0x1923c(%eax), %esi
+105ee0 leal	-0x1a11d8(%ebx), %eax ;0xc018c4 
+105ee6 divss	(%eax), %xmm0
+105eea movss	%xmm0, -0xb8(%ebp)
+105ef2 movss	%xmm2, %xmm0            # xmm0 = xmm2[0],xmm0[1,2,3]
+105ef6 mulss	%xmm2, %xmm0
+105efa movss	-0xc4(%ebp), %xmm2
+105f02 movss	%xmm2, %xmm1            # xmm1 = xmm2[0],xmm1[1,2,3]
+105f06 mulss	%xmm2, %xmm1
+105f0a addss	%xmm0, %xmm1
+105f0e sqrtss	%xmm1, %xmm0
+105f12 ucomiss	%xmm0, %xmm0
+105f15 jp	0x10654a 
+105f1b ucomiss	-0xb8(%ebp), %xmm0
+105f22 jbe	0x105f60 
+105f24 movss	-0xc8(%ebp), %xmm6
+105f2c movss	-0xc4(%ebp), %xmm1
+105f34 divss	%xmm0, %xmm6
+105f38 movss	-0xb8(%ebp), %xmm2
+105f40 divss	%xmm0, %xmm1
+105f44 movss	%xmm6, %xmm0            # xmm0 = xmm6[0],xmm0[1,2,3]
+105f48 mulss	%xmm2, %xmm0
+105f4c mulss	%xmm2, %xmm1
+105f50 movss	%xmm0, -0xc8(%ebp)
+105f58 movss	%xmm1, -0xc4(%ebp)
+105f60 movss	-0x1a11d8(%ebx), %xmm2 ;flt=0.0333333
+105f68 leal	-0x1a11d8(%ebx), %eax ;0xc018c4 
+105f6e mulss	-0xc4(%ebp), %xmm2
+105f76 movl	-0xb0(%ebp), %edx
+105f7c movss	%xmm2, -0xe0(%ebp)
+105f84 movss	(%eax), %xmm2
+105f88 leal	-0x90(%ebp), %eax
+105f8e movl	0x19a4(%edx), %edx
+105f94 mulss	-0xc8(%ebp), %xmm2
+105f9c movl	%eax, (%esp)
+105f9f movl	%edx, 0x4(%esp)
+105fa3 movss	%xmm2, -0xc4(%ebp)
+105fab calll	0x8c000 
+105fb0 leal	-0x19a174(%ebx), %eax ;0xc08928 
+105fb6 subl	$0x4, %esp
+105fb9 movss	(%eax), %xmm2
+105fbd movl	-0x90(%ebp), %eax
+105fc3 movss	%xmm2, -0xc8(%ebp)
+105fcb testl	%eax, %eax
+105fcd je	0x105fd7 
+105fcf movl	%eax, (%esp)
+105fd2 calll	0x7db390 
+105fd7 movl	-0xb0(%ebp), %eax
+105fdd movl	0x44(%eax), %eax
+105fe0 movl	(%eax), %edx
+105fe2 movl	%eax, (%esp)
+105fe5 calll	*0x60(%edx)
+105fe8 movss	0x28(%eax), %xmm2
+105fed movl	%eax, %edi
+105fef movss	%xmm2, -0xdc(%ebp)
+105ff7 movss	0x2c(%eax), %xmm2
+105ffc movss	%xmm2, -0xd8(%ebp)
+106004 movss	0x20(%eax), %xmm2
+106009 movss	%xmm2, -0xe8(%ebp)
+106011 movss	0x24(%eax), %xmm2
+106016 movss	%xmm2, -0xe4(%ebp)
+10601e movd	%esi, %xmm2
+106022 mulss	-0x1a11d4(%ebx), %xmm2 ;flt=0.00111111
+10602a movss	-0xcc(%ebp), %xmm0
+106032 movss	%xmm2, -0xb8(%ebp)
+10603a xorps	%xmm2, %xmm2
+10603d ucomiss	-0xcc(%ebp), %xmm2
+106044 ja	0x106512 
+10604a ucomiss	-0x1a11d0(%ebx), %xmm0 ;flt=0.01
+106051 jbe	0x106098 
+106053 movl	-0xf8(%ebp), %eax
+106059 movl	%eax, 0x4(%esp)
+10605d movl	-0xb0(%ebp), %eax
+106063 addl	$0x17a0, %eax           # imm = 0x17A0
+106068 movl	%eax, (%esp)
+10606b calll	0x104ff0 
+106070 movl	(%eax), %eax
+106072 testl	%eax, %eax
+106074 je	0x106098 
+106076 movss	-0x1a11d4(%ebx), %xmm0 ;flt=0.00111111
+10607e mulss	-0xcc(%ebp), %xmm0
+106086 movl	0x2c(%eax), %eax
+106089 divss	0x74(%eax), %xmm0
+10608e movss	%xmm0, -0xcc(%ebp)
+106096 jmp	0x1060a2 
+106098 movl	$0x0, -0xcc(%ebp)
+1060a2 movss	-0xf0(%ebp), %xmm2
+1060aa movsd	-0x1e6ccc(%ebx), %xmm0 ;dbl=0.2
+1060b2 movss	%xmm2, 0x40(%edi)
+1060b7 movsd	%xmm0, 0x8(%esp)
+1060bd movss	-0x1a11cc(%ebx), %xmm0 ;flt=0.2
+1060c5 mulss	-0xd0(%ebp), %xmm0
+1060cd cvtss2sd	%xmm0, %xmm2
+1060d1 movsd	%xmm2, (%esp)
+1060d6 calll	0x34fc0 
+1060db movss	-0xb4(%ebp), %xmm1
+1060e3 fstpl	-0xb0(%ebp)
+1060e9 movsd	-0xb0(%ebp), %xmm2
+1060f1 cvtsd2ss	%xmm2, %xmm2
+1060f5 ucomiss	%xmm2, %xmm1
+1060f8 movss	%xmm2, -0xb0(%ebp)
+106100 jbe	0x106387 
+106106 jmp	0x106120 
+106108 nop
+106109 nop
+10610a nop
+10610b nop
+10610c nop
+10610d nop
+10610e nop
+10610f nop
+106110 nop
+106111 nop
+106112 nop
+106113 nop
+106114 nop
+106115 nop
+106116 nop
+106117 nop
+106118 nop
+106119 nop
+10611a nop
+10611b nop
+10611c nop
+10611d nop
+10611e nop
+10611f nop
+106120 movss	-0xb0(%ebp), %xmm3
+106128 xorps	%xmm6, %xmm6
+10612b ucomiss	%xmm6, %xmm3
+10612e jp	0x106136 
+106130 je	0x10635e 
+106136 movss	-0xb0(%ebp), %xmm6
+10613e leal	-0x1a11d8(%ebx), %eax ;0xc018c4 
+106144 divss	(%eax), %xmm6
+106148 movss	%xmm6, (%esp)
+10614d movd	%xmm6, %esi
+106151 calll	0x34fb0 
+106156 fstps	-0xd0(%ebp)
+10615c leal	-0x1a1248(%ebx), %eax ;0xc01854 
+106162 movss	-0xd0(%ebp), %xmm2
+10616a leal	-0x1a1248(%ebx), %edx ;0xc01854 
+106170 movss	-0xc4(%ebp), %xmm6
+106178 movss	%xmm2, %xmm1            # xmm1 = xmm2[0],xmm1[1,2,3]
+10617c mulss	%xmm2, %xmm1
+106180 mulss	%xmm2, %xmm6
+106184 movss	-0x1a124c(%ebx), %xmm4 ;flt=1
+10618c addss	%xmm2, %xmm4
+106190 movss	-0xe0(%ebp), %xmm7
+106198 movss	%xmm1, %xmm0            # xmm0 = xmm1[0],xmm0[1,2,3]
+10619c movss	%xmm1, %xmm3            # xmm3 = xmm1[0],xmm3[1,2,3]
+1061a0 mulss	-0x1a1248(%ebx), %xmm0 ;flt=0.5
+1061a8 addss	-0xc0(%ebp), %xmm6
+1061b0 movss	-0xb8(%ebp), %xmm1
+1061b8 addss	%xmm2, %xmm3
+1061bc movss	%xmm7, %xmm5            # xmm5 = xmm7[0],xmm5[1,2,3]
+1061c0 mulss	%xmm2, %xmm5
+1061c4 mulss	%xmm1, %xmm0
+1061c8 mulss	(%eax), %xmm3
+1061cc mulss	%xmm4, %xmm7
+1061d0 addss	-0xbc(%ebp), %xmm5
+1061d8 addss	%xmm0, %xmm6
+1061dc movss	(%eax), %xmm0
+1061e0 mulss	%xmm2, %xmm0
+1061e4 mulss	-0xcc(%ebp), %xmm3
+1061ec addss	-0xbc(%ebp), %xmm7
+1061f4 mulss	%xmm1, %xmm0
+1061f8 subss	%xmm5, %xmm7
+1061fc movss	-0x1a124c(%ebx), %xmm1 ;flt=1
+106204 addss	%xmm6, %xmm0
+106208 addss	%xmm3, %xmm0
+10620c movss	%xmm4, %xmm3            # xmm3 = xmm4[0],xmm3[1,2,3]
+106210 mulss	%xmm4, %xmm3
+106214 movss	%xmm3, %xmm6            # xmm6 = xmm3[0],xmm6[1,2,3]
+106218 movd	%esi, %xmm3
+10621c subss	%xmm2, %xmm3
+106220 movss	-0xb0(%ebp), %xmm2
+106228 divss	-0xb4(%ebp), %xmm2
+106230 mulss	%xmm3, %xmm7
+106234 subss	%xmm2, %xmm1
+106238 addss	%xmm7, %xmm5
+10623c movss	-0xc4(%ebp), %xmm7
+106244 mulss	%xmm4, %xmm7
+106248 movss	%xmm1, %xmm2            # xmm2 = xmm1[0],xmm2[1,2,3]
+10624c movss	-0xb8(%ebp), %xmm1
+106254 mulss	-0xc8(%ebp), %xmm5
+10625c addss	-0xc0(%ebp), %xmm7
+106264 movd	%xmm5, %eax
+106268 movss	%xmm6, %xmm5            # xmm5 = xmm6[0],xmm5[1,2,3]
+10626c mulss	-0x1a1248(%ebx), %xmm5 ;flt=0.5
+106274 mulss	%xmm1, %xmm5
+106278 addss	%xmm5, %xmm7
+10627c movss	%xmm4, %xmm5            # xmm5 = xmm4[0],xmm5[1,2,3]
+106280 mulss	(%edx), %xmm5
+106284 addss	%xmm6, %xmm4
+106288 mulss	%xmm1, %xmm5
+10628c movss	(%edx), %xmm1
+106290 mulss	%xmm4, %xmm1
+106294 addss	%xmm7, %xmm5
+106298 mulss	-0xcc(%ebp), %xmm1
+1062a0 addss	%xmm5, %xmm1
+1062a4 subss	%xmm0, %xmm1
+1062a8 mulss	%xmm3, %xmm1
+1062ac movss	-0xe8(%ebp), %xmm3
+1062b4 addss	%xmm0, %xmm1
+1062b8 movss	-0x1a124c(%ebx), %xmm0 ;flt=1
+1062c0 divss	%xmm2, %xmm0
+1062c4 mulss	-0xc8(%ebp), %xmm1
+1062cc mulss	%xmm0, %xmm3
+1062d0 mulss	-0xe4(%ebp), %xmm0
+1062d8 movss	%xmm3, 0x20(%edi)
+1062dd movss	%xmm0, 0x24(%edi)
+1062e2 movss	-0xdc(%ebp), %xmm0
+1062ea mulss	%xmm2, %xmm0
+1062ee movss	%xmm0, 0x28(%edi)
+1062f3 movss	-0xd8(%ebp), %xmm0
+1062fb mulss	%xmm2, %xmm0
+1062ff movss	%xmm0, 0x2c(%edi)
+106304 cmpb	$0x0, -0xd1(%ebp)
+10630b je	0x10631e 
+10630d movss	-0xf0(%ebp), %xmm0
+106315 mulss	%xmm2, %xmm0
+106319 movss	%xmm0, 0x40(%edi)
+10631e divss	%xmm2, %xmm1
+106322 movd	%eax, %xmm0
+106326 movl	-0xec(%ebp), %eax
+10632c movl	$0x4, 0x10(%esp)
+106334 movl	$0x3, 0x14(%esp)
+10633c movl	%eax, 0x4(%esp)
+106340 movl	0x14f4(%ebx), %eax
+106346 movl	%eax, (%esp)
+106349 divss	%xmm2, %xmm0
+10634d movss	%xmm1, 0xc(%esp)
+106353 movss	%xmm0, 0x8(%esp)
+106359 calll	0x144910 
+10635e movss	-0x1a11cc(%ebx), %xmm4 ;flt=0.2
+106366 addss	-0xb0(%ebp), %xmm4
+10636e movss	-0xb4(%ebp), %xmm6
+106376 ucomiss	%xmm4, %xmm6
+106379 movss	%xmm4, -0xb0(%ebp)
+106381 ja	0x106120 
+106387 movss	-0xdc(%ebp), %xmm2
+10638f movss	-0xd8(%ebp), %xmm1
+106397 movl	-0x94(%ebp), %eax
+10639d movss	%xmm2, 0x28(%edi)
+1063a2 movss	%xmm2, 0x20(%edi)
+1063a7 movss	%xmm1, 0x2c(%edi)
+1063ac subl	$0xc, %eax
+1063af movl	$0x3f800000, 0x40(%edi) # imm = 0x3F800000
+1063b6 movss	%xmm1, 0x24(%edi)
+1063bb leal	0x3341c(%ebx), %edi ;0xdd5eb8 
+1063c1 cmpl	%edi, %eax
+1063c3 jne	0x10653a 
+1063c9 movl	-0x98(%ebp), %eax
+1063cf subl	$0xc, %eax
+1063d2 cmpl	%edi, %eax
+1063d4 jne	0x10652a 
+1063da movl	-0x1c(%ebp), %eax
+1063dd xorl	%gs:0x14, %eax
+1063e4 jne	0x1065f8 
+1063ea leal	-0x10(%ebp), %esp
+1063ed popl	%ecx
+1063ee popl	%ebx
+1063ef popl	%esi
+1063f0 popl	%edi
+1063f1 popl	%ebp
+1063f2 leal	-0x4(%ecx), %esp
+1063f5 retl
+1063f6 nop
+1063f8 movl	0x10(%esi), %eax
+1063fb movl	%eax, 0x4(%esp)
+1063ff movl	-0xb8(%ebp), %eax

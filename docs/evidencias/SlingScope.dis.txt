@@ -1,0 +1,139 @@
+
+== função principal (linha 0-0, 0 parâmetros, 0 upvalues, vararg) ==
+  0000 [linha 0] LOADBOOL   R0 False
+  0001 [linha 0] LOADK      R1 K(0)
+  0002 [linha 0] NEWTABLE   2 0 5
+  0003 [linha 0] SETTABLE   R2 K('angle') K(0)
+  0004 [linha 0] SETTABLE   R2 K('timer') K(0)
+  0005 [linha 0] SETTABLE   R2 K('scopeLength') K(11)
+  0006 [linha 0] SETTABLE   R2 K('hasAlphaDecay') K(True)
+  0007 [linha 0] SETTABLE   R2 K('alphaFactor') K(1.2)
+  0008 [linha 0] CLOSURE    R3 proto#0
+  0009 [linha 0] MOVE       0 1 0
+  0010 [linha 0] MOVE       0 0 0
+  0011 [linha 0] SETGLOBAL  R3 _G['activateSlingScope']
+  0012 [linha 0] CLOSURE    R3 proto#1
+  0013 [linha 0] MOVE       0 0 0
+  0014 [linha 0] MOVE       0 1 0
+  0015 [linha 0] SETGLOBAL  R3 _G['resetSlingScope']
+  0016 [linha 0] CLOSURE    R3 proto#2
+  0017 [linha 0] MOVE       0 2 0
+  0018 [linha 0] MOVE       0 0 0
+  0019 [linha 0] MOVE       0 1 0
+  0020 [linha 0] SETGLOBAL  R3 _G['updateSlingScope']
+  0021 [linha 0] CLOSURE    R3 proto#3
+  0022 [linha 0] MOVE       0 0 0
+  0023 [linha 0] MOVE       0 2 0
+  0024 [linha 0] SETGLOBAL  R3 _G['drawSlingScope']
+  0025 [linha 0] RETURN     0 1 0
+  constantes: 0=0, 1='angle', 2='timer', 3='scopeLength', 4=11, 5='hasAlphaDecay', 6=True, 7='alphaFactor', 8=1.2, 9='activateSlingScope', 10='resetSlingScope', 11='updateSlingScope', 12='drawSlingScope'
+
+== função principal/proto#0 (linha 14-26, 0 parâmetros, 2 upvalues) ==
+  0000 [linha 0] LOADK      R0 K(1.5)
+  0001 [linha 0] SETUPVAL   0 0 0
+  0002 [linha 0] LOADBOOL   R0 False
+  0003 [linha 0] SETUPVAL   0 1 0
+  0004 [linha 0] LOADBOOL   R0 True
+  0005 [linha 0] SETGLOBAL  R0 _G['g_slingScopeActivated']
+  0006 [linha 0] GETGLOBAL  R0 _G['_G']
+  0007 [linha 0] GETTABLE   R0 R0 K('res')
+  0008 [linha 0] GETTABLE   R0 R0 K('getSpriteBounds')
+  0009 [linha 0] LOADK      R1 K('UI_POWERUPS_SLINGSCOPE')
+  0010 [linha 0] CALL       R0 args=1 results=2
+  0011 [linha 0] GETGLOBAL  R2 _G['notificationsFrame']
+  0012 [linha 0] SELF       R2 R2 K('addTimedChild')
+  0013 [linha 0] GETGLOBAL  R4 _G['PowerupEffect']
+  0014 [linha 0] SELF       R4 R4 K('new')
+  0015 [linha 0] NEWTABLE   6 0 4
+  0016 [linha 0] SETTABLE   R6 K('sprite') K('UI_POWERUPS_SLINGSCOPE')
+  0017 [linha 0] SETTABLE   R6 K('particles') K('powerupBuff')
+  0018 [linha 0] SETTABLE   R6 K('particles_width') R0
+  0019 [linha 0] SETTABLE   R6 K('particles_height') R1
+  0020 [linha 0] CALL       R4 args=2 results=1
+  0021 [linha 0] LOADK      R5 K(1.25)
+  0022 [linha 0] CALL       R2 args=3 results=0
+  0023 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0024 [linha 0] SELF       R2 R2 K('makeDefaultPowerupActivationTransition')
+  0025 [linha 0] CALL       R2 args=1 results=0
+  0026 [linha 0] LOADBOOL   R2 False
+  0027 [linha 0] RETURN     2 2 0
+  0028 [linha 0] RETURN     0 1 0
+  constantes: 0=1.5, 1='g_slingScopeActivated', 2='_G', 3='res', 4='getSpriteBounds', 5='UI_POWERUPS_SLINGSCOPE', 6='notificationsFrame', 7='addTimedChild', 8='PowerupEffect', 9='new', 10='sprite', 11='particles', 12='powerupBuff', 13='particles_width', 14='particles_height', 15=1.25, 16='cameraSystem', 17='makeDefaultPowerupActivationTransition'
+
+== função principal/proto#1 (linha 28-31, 0 parâmetros, 2 upvalues) ==
+  0000 [linha 0] LOADBOOL   R0 False
+  0001 [linha 0] SETUPVAL   0 0 0
+  0002 [linha 0] LOADK      R0 K(1.5)
+  0003 [linha 0] SETUPVAL   0 1 0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0=1.5
+
+== função principal/proto#2 (linha 33-59, 1 parâmetros, 3 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['SlingshotSystem']
+  0001 [linha 0] SELF       R1 R1 K('instance')
+  0002 [linha 0] CALL       R1 args=1 results=1
+  0003 [linha 0] SELF       R2 R1 K('updateSlingScope')
+  0004 [linha 0] GETUPVAL   4 0 0
+  0005 [linha 0] MOVE       5 0 0
+  0006 [linha 0] CALL       R2 args=3 results=0
+  0007 [linha 0] GETUPVAL   2 1 0
+  0008 [linha 0] TEST       2 0 0
+  0009 [linha 0] JMP        -> 11
+  0010 [linha 0] RETURN     0 1 0
+  0011 [linha 0] GETUPVAL   2 2 0
+  0012 [linha 0] LT         0 K(0) R2
+  0013 [linha 0] JMP        -> 18
+  0014 [linha 0] GETUPVAL   2 2 0
+  0015 [linha 0] SUB        2 R2 R0
+  0016 [linha 0] SETUPVAL   2 2 0
+  0017 [linha 0] RETURN     0 1 0
+  0018 [linha 0] GETGLOBAL  R2 _G['_G']
+  0019 [linha 0] GETTABLE   R2 R2 K('res')
+  0020 [linha 0] GETTABLE   R2 R2 K('playAudio')
+  0021 [linha 0] GETGLOBAL  R3 _G['getAudioName']
+  0022 [linha 0] LOADK      R4 K('super_slingshot')
+  0023 [linha 0] CALL       R3 args=1 results=1
+  0024 [linha 0] LOADK      R4 K(1)
+  0025 [linha 0] LOADBOOL   R5 False
+  0026 [linha 0] CALL       R2 args=3 results=0
+  0027 [linha 0] SELF       R2 R1 K('addSlingshotTopParticles')
+  0028 [linha 0] NEWTABLE   4 0 1
+  0029 [linha 0] SETTABLE   R4 K('definition') K('powerupBuff')
+  0030 [linha 0] CALL       R2 args=2 results=0
+  0031 [linha 0] SELF       R2 R1 K('addSlingshotTopParticles')
+  0032 [linha 0] NEWTABLE   4 0 2
+  0033 [linha 0] SETTABLE   R4 K('definition') K('powerupBurst')
+  0034 [linha 0] SETTABLE   R4 K('amount') K(40)
+  0035 [linha 0] CALL       R2 args=2 results=0
+  0036 [linha 0] SELF       R2 R1 K('setScopeEnabled')
+  0037 [linha 0] LOADBOOL   R4 True
+  0038 [linha 0] CALL       R2 args=2 results=0
+  0039 [linha 0] LOADBOOL   R2 True
+  0040 [linha 0] SETUPVAL   2 1 0
+  0041 [linha 0] GETUPVAL   2 0 0
+  0042 [linha 0] SETTABLE   R2 K('angle') K(0)
+  0043 [linha 0] GETGLOBAL  R2 _G['powerupManager']
+  0044 [linha 0] SELF       R2 R2 K('deactivate')
+  0045 [linha 0] LOADK      R4 K('slingscope')
+  0046 [linha 0] LOADBOOL   R5 True
+  0047 [linha 0] CALL       R2 args=3 results=0
+  0048 [linha 0] RETURN     0 1 0
+  constantes: 0='SlingshotSystem', 1='instance', 2='updateSlingScope', 3=0, 4='_G', 5='res', 6='playAudio', 7='getAudioName', 8='super_slingshot', 9=1, 10='addSlingshotTopParticles', 11='definition', 12='powerupBuff', 13='powerupBurst', 14='amount', 15=40, 16='setScopeEnabled', 17='angle', 18='powerupManager', 19='deactivate', 20='slingscope'
+
+== função principal/proto#3 (linha 61-71, 0 parâmetros, 2 upvalues) ==
+  0000 [linha 0] GETUPVAL   0 0 0
+  0001 [linha 0] TEST       0 0 1
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] RETURN     0 1 0
+  0004 [linha 0] GETGLOBAL  R0 _G['SlingshotSystem']
+  0005 [linha 0] SELF       R0 R0 K('instance')
+  0006 [linha 0] CALL       R0 args=1 results=1
+  0007 [linha 0] SELF       R1 R0 K('drawSlingScope')
+  0008 [linha 0] GETUPVAL   3 1 0
+  0009 [linha 0] CALL       R1 args=2 results=1
+  0010 [linha 0] TEST       1 0 0
+  0011 [linha 0] JMP        -> 14
+  0012 [linha 0] SELF       R1 R0 K('playScopeSound')
+  0013 [linha 0] CALL       R1 args=1 results=0
+  0014 [linha 0] RETURN     0 1 0
+  constantes: 0='SlingshotSystem', 1='instance', 2='drawSlingScope', 3='playScopeSound'

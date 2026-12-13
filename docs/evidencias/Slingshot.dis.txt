@@ -1,0 +1,3812 @@
+
+== função principal (linha 0-0, 0 parâmetros, 0 upvalues, vararg) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['_G']
+  0001 [linha 0] GETTABLE   R0 R0 K('requireFile')
+  0002 [linha 0] LOADK      R1 K('lua/Vector2.lua')
+  0003 [linha 0] CALL       R0 args=1 results=0
+  0004 [linha 0] GETGLOBAL  R0 _G['_G']
+  0005 [linha 0] GETTABLE   R0 R0 K('lua')
+  0006 [linha 0] GETTABLE   R0 R0 K('Vector2')
+  0007 [linha 0] NEWTABLE   1 0 0
+  0008 [linha 0] SETGLOBAL  R1 _G['SlingshotSystem']
+  0009 [linha 0] LOADBOOL   R1 False
+  0010 [linha 0] LOADK      R2 K(0)
+  0011 [linha 0] LOADK      R3 K(0)
+  0012 [linha 0] LOADK      R4 K(0)
+  0013 [linha 0] LOADK      R5 K(0)
+  0014 [linha 0] NEWTABLE   6 0 2
+  0015 [linha 0] SETTABLE   R6 K('x') K(0)
+  0016 [linha 0] SETTABLE   R6 K('y') K(0)
+  0017 [linha 0] NEWTABLE   7 0 2
+  0018 [linha 0] SETTABLE   R7 K('x') K(0)
+  0019 [linha 0] SETTABLE   R7 K('y') K(0)
+  0020 [linha 0] NEWTABLE   8 0 2
+  0021 [linha 0] SETTABLE   R8 K('x') K(0)
+  0022 [linha 0] SETTABLE   R8 K('y') K(0)
+  0023 [linha 0] LOADNIL    9 9 0
+  0024 [linha 0] LOADBOOL   R10 False
+  0025 [linha 0] NEWTABLE   11 0 2
+  0026 [linha 0] SETTABLE   R11 K('x') K(0)
+  0027 [linha 0] SETTABLE   R11 K('y') K(0)
+  0028 [linha 0] LOADK      R12 K(2.2)
+  0029 [linha 0] ADD        13 R12 K(3.2)
+  0030 [linha 0] LOADK      R14 K(2)
+  0031 [linha 0] LOADK      R15 K(1)
+  0032 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0033 [linha 0] CLOSURE    R17 proto#0
+  0034 [linha 0] MOVE       0 1 0
+  0035 [linha 0] SETTABLE   R16 K('disableSlingshotForCurrentLevel') R17
+  0036 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0037 [linha 0] CLOSURE    R17 proto#1
+  0038 [linha 0] MOVE       0 1 0
+  0039 [linha 0] SETTABLE   R16 K('isSlingshotDisabledForCurrentLevel') R17
+  0040 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0041 [linha 0] CLOSURE    R17 proto#2
+  0042 [linha 0] MOVE       0 3 0
+  0043 [linha 0] MOVE       0 13 0
+  0044 [linha 0] SETTABLE   R16 K('getStretchFactor') R17
+  0045 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0046 [linha 0] CLOSURE    R17 proto#3
+  0047 [linha 0] MOVE       0 12 0
+  0048 [linha 0] SETTABLE   R16 K('getShootRange') R17
+  0049 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0050 [linha 0] CLOSURE    R17 proto#4
+  0051 [linha 0] MOVE       0 13 0
+  0052 [linha 0] SETTABLE   R16 K('getRubberBandMaxLength') R17
+  0053 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0054 [linha 0] CLOSURE    R17 proto#5
+  0055 [linha 0] MOVE       0 3 0
+  0056 [linha 0] SETTABLE   R16 K('isRubberBandAtRest') R17
+  0057 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0058 [linha 0] CLOSURE    R17 proto#6
+  0059 [linha 0] MOVE       0 6 0
+  0060 [linha 0] SETTABLE   R16 K('getRubberBandPosition') R17
+  0061 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0062 [linha 0] CLOSURE    R17 proto#7
+  0063 [linha 0] MOVE       0 7 0
+  0064 [linha 0] SETTABLE   R16 K('getSlingshotBasePosition') R17
+  0065 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0066 [linha 0] CLOSURE    R17 proto#8
+  0067 [linha 0] MOVE       0 8 0
+  0068 [linha 0] SETTABLE   R16 K('getLevelStartPosition') R17
+  0069 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0070 [linha 0] CLOSURE    R17 proto#9
+  0071 [linha 0] MOVE       0 9 0
+  0072 [linha 0] SETTABLE   R16 K('isBirdDragged') R17
+  0073 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0074 [linha 0] CLOSURE    R17 proto#10
+  0075 [linha 0] MOVE       0 9 0
+  0076 [linha 0] SETTABLE   R16 K('getDraggedBird') R17
+  0077 [linha 0] GETGLOBAL  R16 _G['SlingshotSystem']
+  0078 [linha 0] CLOSURE    R17 proto#11
+  0079 [linha 0] MOVE       0 9 0
+  0080 [linha 0] SETTABLE   R16 K('setDraggedBird') R17
+  0081 [linha 0] LOADNIL    16 16 0
+  0082 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0083 [linha 0] CLOSURE    R18 proto#12
+  0084 [linha 0] MOVE       0 16 0
+  0085 [linha 0] SETTABLE   R17 K('instance') R18
+  0086 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0087 [linha 0] CLOSURE    R18 proto#13
+  0088 [linha 0] MOVE       0 6 0
+  0089 [linha 0] MOVE       0 5 0
+  0090 [linha 0] MOVE       0 7 0
+  0091 [linha 0] MOVE       0 8 0
+  0092 [linha 0] SETTABLE   R17 K('init') R18
+  0093 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0094 [linha 0] CLOSURE    R18 proto#14
+  0095 [linha 0] SETTABLE   R17 K('setSlingshot') R18
+  0096 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0097 [linha 0] CLOSURE    R18 proto#15
+  0098 [linha 0] SETTABLE   R17 K('getSlingshot') R18
+  0099 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0100 [linha 0] CLOSURE    R18 proto#16
+  0101 [linha 0] MOVE       0 8 0
+  0102 [linha 0] MOVE       0 7 0
+  0103 [linha 0] MOVE       0 6 0
+  0104 [linha 0] SETTABLE   R17 K('setPositionByStartObject') R18
+  0105 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0106 [linha 0] CLOSURE    R18 proto#17
+  0107 [linha 0] MOVE       0 1 0
+  0108 [linha 0] MOVE       0 8 0
+  0109 [linha 0] MOVE       0 7 0
+  0110 [linha 0] MOVE       0 9 0
+  0111 [linha 0] MOVE       0 10 0
+  0112 [linha 0] SETTABLE   R17 K('levelLoadReset') R18
+  0113 [linha 0] GETGLOBAL  R17 _G['SlingshotSystem']
+  0114 [linha 0] CLOSURE    R18 proto#18
+  0115 [linha 0] MOVE       0 9 0
+  0116 [linha 0] MOVE       0 10 0
+  0117 [linha 0] SETTABLE   R17 K('cancelBirdDrag') R18
+  0118 [linha 0] LOADBOOL   R17 True
+  0119 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0120 [linha 0] CLOSURE    R19 proto#19
+  0121 [linha 0] MOVE       0 6 0
+  0122 [linha 0] MOVE       0 8 0
+  0123 [linha 0] MOVE       0 5 0
+  0124 [linha 0] MOVE       0 3 0
+  0125 [linha 0] MOVE       0 2 0
+  0126 [linha 0] MOVE       0 4 0
+  0127 [linha 0] MOVE       0 17 0
+  0128 [linha 0] SETTABLE   R18 K('resetRubberBand') R19
+  0129 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0130 [linha 0] CLOSURE    R19 proto#20
+  0131 [linha 0] MOVE       0 15 0
+  0132 [linha 0] SETTABLE   R18 K('setBirdReloadDelay') R19
+  0133 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0134 [linha 0] CLOSURE    R19 proto#21
+  0135 [linha 0] SETTABLE   R18 K('setNextBirdReloadDelay') R19
+  0136 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0137 [linha 0] CLOSURE    R19 proto#22
+  0138 [linha 0] MOVE       0 17 0
+  0139 [linha 0] SETTABLE   R18 K('playSlingshotLaunchSound') R19
+  0140 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0141 [linha 0] CLOSURE    R19 proto#23
+  0142 [linha 0] MOVE       0 17 0
+  0143 [linha 0] SETTABLE   R18 K('playScopeSound') R19
+  0144 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0145 [linha 0] CLOSURE    R19 proto#24
+  0146 [linha 0] MOVE       0 6 0
+  0147 [linha 0] MOVE       0 8 0
+  0148 [linha 0] MOVE       0 2 0
+  0149 [linha 0] SETTABLE   R18 K('setRubberBandForSittingBird') R19
+  0150 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0151 [linha 0] CLOSURE    R19 proto#25
+  0152 [linha 0] SETTABLE   R18 K('getDistanceToRestPosition') R19
+  0153 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0154 [linha 0] CLOSURE    R19 proto#26
+  0155 [linha 0] MOVE       0 11 0
+  0156 [linha 0] MOVE       0 8 0
+  0157 [linha 0] MOVE       0 6 0
+  0158 [linha 0] SETTABLE   R18 K('getVectorToRestPosition') R19
+  0159 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0160 [linha 0] CLOSURE    R19 proto#27
+  0161 [linha 0] MOVE       0 11 0
+  0162 [linha 0] SETTABLE   R18 K('updateSlingshotDeltaVector') R19
+  0163 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0164 [linha 0] CLOSURE    R19 proto#28
+  0165 [linha 0] MOVE       0 11 0
+  0166 [linha 0] SETTABLE   R18 K('resetSlingshotDeltaVector') R19
+  0167 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0168 [linha 0] CLOSURE    R19 proto#29
+  0169 [linha 0] MOVE       0 14 0
+  0170 [linha 0] SETTABLE   R18 K('isStretchedEnoughToShootBird') R19
+  0171 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0172 [linha 0] CLOSURE    R19 proto#30
+  0173 [linha 0] MOVE       0 6 0
+  0174 [linha 0] MOVE       0 8 0
+  0175 [linha 0] MOVE       0 2 0
+  0176 [linha 0] MOVE       0 3 0
+  0177 [linha 0] SETTABLE   R18 K('calculateRubberBand') R19
+  0178 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0179 [linha 0] CLOSURE    R19 proto#31
+  0180 [linha 0] SETTABLE   R18 K('drawRubberBandLine') R19
+  0181 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0182 [linha 0] CLOSURE    R19 proto#32
+  0183 [linha 0] MOVE       0 1 0
+  0184 [linha 0] MOVE       0 7 0
+  0185 [linha 0] SETTABLE   R18 K('drawBackPart') R19
+  0186 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0187 [linha 0] CLOSURE    R19 proto#33
+  0188 [linha 0] SETTABLE   R18 K('touchingCrane') R19
+  0189 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0190 [linha 0] CLOSURE    R19 proto#34
+  0191 [linha 0] MOVE       0 8 0
+  0192 [linha 0] SETTABLE   R18 K('drawCrane') R19
+  0193 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0194 [linha 0] CLOSURE    R19 proto#35
+  0195 [linha 0] MOVE       0 1 0
+  0196 [linha 0] SETTABLE   R18 K('drawSlingHolder') R19
+  0197 [linha 0] GETGLOBAL  R18 _G['SlingshotSystem']
+  0198 [linha 0] CLOSURE    R19 proto#36
+  0199 [linha 0] MOVE       0 1 0
+  0200 [linha 0] SETTABLE   R18 K('drawFrontPart') R19
+  0201 [linha 0] LOADK      R18 K(1500)
+  0202 [linha 0] LOADK      R19 K(50)
+  0203 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0204 [linha 0] CLOSURE    R21 proto#37
+  0205 [linha 0] MOVE       0 8 0
+  0206 [linha 0] MOVE       0 6 0
+  0207 [linha 0] MOVE       0 2 0
+  0208 [linha 0] MOVE       0 3 0
+  0209 [linha 0] MOVE       0 5 0
+  0210 [linha 0] MOVE       0 18 0
+  0211 [linha 0] MOVE       0 19 0
+  0212 [linha 0] SETTABLE   R20 K('updateRubberBandWobble') R21
+  0213 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0214 [linha 0] CLOSURE    R21 proto#38
+  0215 [linha 0] MOVE       0 6 0
+  0216 [linha 0] MOVE       0 3 0
+  0217 [linha 0] MOVE       0 8 0
+  0218 [linha 0] MOVE       0 4 0
+  0219 [linha 0] SETTABLE   R20 K('stretchRubberBand') R21
+  0220 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0221 [linha 0] CLOSURE    R21 proto#39
+  0222 [linha 0] SETTABLE   R20 K('releaseRubberBandToLaunchBird') R21
+  0223 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0224 [linha 0] CLOSURE    R21 proto#40
+  0225 [linha 0] MOVE       0 9 0
+  0226 [linha 0] SETTABLE   R20 K('discardBirdFromSlingshot') R21
+  0227 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0228 [linha 0] CLOSURE    R21 proto#41
+  0229 [linha 0] MOVE       0 9 0
+  0230 [linha 0] MOVE       0 0 0
+  0231 [linha 0] SETTABLE   R20 K('launchBird') R21
+  0232 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0233 [linha 0] CLOSURE    R21 proto#42
+  0234 [linha 0] MOVE       0 9 0
+  0235 [linha 0] MOVE       0 10 0
+  0236 [linha 0] SETTABLE   R20 K('launchBirdWithImpulse') R21
+  0237 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0238 [linha 0] CLOSURE    R21 proto#43
+  0239 [linha 0] SETTABLE   R20 K('attachParticleSpawnersToShotBird') R21
+  0240 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0241 [linha 0] CLOSURE    R21 proto#44
+  0242 [linha 0] SETTABLE   R20 K('setBirdReloadFunction') R21
+  0243 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0244 [linha 0] CLOSURE    R21 proto#45
+  0245 [linha 0] SETTABLE   R20 K('gameUpdate') R21
+  0246 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0247 [linha 0] CLOSURE    R21 proto#46
+  0248 [linha 0] MOVE       0 8 0
+  0249 [linha 0] MOVE       0 6 0
+  0250 [linha 0] SETTABLE   R20 K('updateCrane') R21
+  0251 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0252 [linha 0] CLOSURE    R21 proto#47
+  0253 [linha 0] SETTABLE   R20 K('updateKeepingBirdInSlingshot') R21
+  0254 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0255 [linha 0] CLOSURE    R21 proto#48
+  0256 [linha 0] SETTABLE   R20 K('updateBirdReload') R21
+  0257 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0258 [linha 0] CLOSURE    R21 proto#49
+  0259 [linha 0] MOVE       0 9 0
+  0260 [linha 0] SETTABLE   R20 K('defaultAnimateBirdToSlingShot') R21
+  0261 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0262 [linha 0] CLOSURE    R21 proto#50
+  0263 [linha 0] SETTABLE   R20 K('replaceBird') R21
+  0264 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0265 [linha 0] CLOSURE    R21 proto#51
+  0266 [linha 0] SETTABLE   R20 K('spawnBird') R21
+  0267 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0268 [linha 0] CLOSURE    R21 proto#52
+  0269 [linha 0] SETTABLE   R20 K('activateCooldown') R21
+  0270 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0271 [linha 0] CLOSURE    R21 proto#53
+  0272 [linha 0] SETTABLE   R20 K('resetCooldown') R21
+  0273 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0274 [linha 0] CLOSURE    R21 proto#54
+  0275 [linha 0] SETTABLE   R20 K('isSlingshotAvailable') R21
+  0276 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0277 [linha 0] CLOSURE    R21 proto#55
+  0278 [linha 0] MOVE       0 7 0
+  0279 [linha 0] SETTABLE   R20 K('isSlingshotVisible') R21
+  0280 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0281 [linha 0] CLOSURE    R21 proto#56
+  0282 [linha 0] SETTABLE   R20 K('setScopeEnabled') R21
+  0283 [linha 0] GETGLOBAL  R20 _G['SlingshotSystem']
+  0284 [linha 0] CLOSURE    R21 proto#57
+  0285 [linha 0] SETTABLE   R20 K('getSlingshotPower') R21
+  0286 [linha 0] CLOSURE    R20 proto#58
+  0287 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0288 [linha 0] CLOSURE    R22 proto#59
+  0289 [linha 0] MOVE       0 20 0
+  0290 [linha 0] SETTABLE   R21 K('addSlingshotBaseParticles') R22
+  0291 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0292 [linha 0] CLOSURE    R22 proto#60
+  0293 [linha 0] MOVE       0 20 0
+  0294 [linha 0] SETTABLE   R21 K('addSlingshotTopParticles') R22
+  0295 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0296 [linha 0] CLOSURE    R22 proto#61
+  0297 [linha 0] SETTABLE   R21 K('getLaunchVelocity') R22
+  0298 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0299 [linha 0] CLOSURE    R22 proto#62
+  0300 [linha 0] SETTABLE   R21 K('drawSlingScope') R22
+  0301 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0302 [linha 0] CLOSURE    R22 proto#63
+  0303 [linha 0] SETTABLE   R21 K('drawSlingScopeAccessories') R22
+  0304 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0305 [linha 0] CLOSURE    R22 proto#64
+  0306 [linha 0] SETTABLE   R21 K('drawSlingScopeTrajectory') R22
+  0307 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0308 [linha 0] CLOSURE    R22 proto#65
+  0309 [linha 0] SETTABLE   R21 K('updateSlingScope') R22
+  0310 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0311 [linha 0] CLOSURE    R22 proto#66
+  0312 [linha 0] SETTABLE   R21 K('hasAlternativeSlingshots') R22
+  0313 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0314 [linha 0] CLOSURE    R22 proto#67
+  0315 [linha 0] SETTABLE   R21 K('setAlternativeSlingshots') R22
+  0316 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0317 [linha 0] CLOSURE    R22 proto#68
+  0318 [linha 0] SETTABLE   R21 K('changeActiveSlingshot') R22
+  0319 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0320 [linha 0] CLOSURE    R22 proto#69
+  0321 [linha 0] MOVE       0 7 0
+  0322 [linha 0] SETTABLE   R21 K('updateSlingShotTransition') R22
+  0323 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0324 [linha 0] CLOSURE    R22 proto#70
+  0325 [linha 0] SETTABLE   R21 K('canChangeActiveSlingshot') R22
+  0326 [linha 0] GETGLOBAL  R21 _G['SlingshotSystem']
+  0327 [linha 0] CLOSURE    R22 proto#71
+  0328 [linha 0] MOVE       0 10 0
+  0329 [linha 0] SETTABLE   R21 K('isSlingshotStreched') R22
+  0330 [linha 0] GETGLOBAL  R21 _G['_G']
+  0331 [linha 0] GETTABLE   R21 R21 K('lua')
+  0332 [linha 0] GETTABLE   R21 R21 K('Class')
+  0333 [linha 0] GETTABLE   R21 R21 K('create')
+  0334 [linha 0] CALL       R21 args=0 results=1
+  0335 [linha 0] SETGLOBAL  R21 _G['Slingshot']
+  0336 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0337 [linha 0] CLOSURE    R22 proto#72
+  0338 [linha 0] SETTABLE   R21 K('init') R22
+  0339 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0340 [linha 0] CLOSURE    R22 proto#73
+  0341 [linha 0] SETTABLE   R21 K('activate') R22
+  0342 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0343 [linha 0] CLOSURE    R22 proto#74
+  0344 [linha 0] SETTABLE   R21 K('refreshSprites') R22
+  0345 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0346 [linha 0] CLOSURE    R22 proto#75
+  0347 [linha 0] SETTABLE   R21 K('setScopeEnabled') R22
+  0348 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0349 [linha 0] CLOSURE    R22 proto#76
+  0350 [linha 0] SETTABLE   R21 K('setExtraTrajectoryDrawEnabled') R22
+  0351 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0352 [linha 0] CLOSURE    R22 proto#77
+  0353 [linha 0] SETTABLE   R21 K('shouldDrawExtraTrajectory') R22
+  0354 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0355 [linha 0] CLOSURE    R22 proto#78
+  0356 [linha 0] SETTABLE   R21 K('update') R22
+  0357 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0358 [linha 0] CLOSURE    R22 proto#79
+  0359 [linha 0] SETTABLE   R21 K('drawExtras') R22
+  0360 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0361 [linha 0] CLOSURE    R22 proto#80
+  0362 [linha 0] MOVE       0 0 0
+  0363 [linha 0] MOVE       0 2 0
+  0364 [linha 0] MOVE       0 13 0
+  0365 [linha 0] MOVE       0 8 0
+  0366 [linha 0] MOVE       0 4 0
+  0367 [linha 0] MOVE       0 10 0
+  0368 [linha 0] MOVE       0 9 0
+  0369 [linha 0] MOVE       0 5 0
+  0370 [linha 0] SETTABLE   R21 K('stretchRubberBand') R22
+  0371 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0372 [linha 0] CLOSURE    R22 proto#81
+  0373 [linha 0] SETTABLE   R21 K('getPower') R22
+  0374 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0375 [linha 0] CLOSURE    R22 proto#82
+  0376 [linha 0] SETTABLE   R21 K('getBackSprite') R22
+  0377 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0378 [linha 0] CLOSURE    R22 proto#83
+  0379 [linha 0] SETTABLE   R21 K('getSlingHolderSprite') R22
+  0380 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0381 [linha 0] CLOSURE    R22 proto#84
+  0382 [linha 0] SETTABLE   R21 K('getFrontSprite') R22
+  0383 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0384 [linha 0] CLOSURE    R22 proto#85
+  0385 [linha 0] SETTABLE   R21 K('getRubberBandColor') R22
+  0386 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0387 [linha 0] CLOSURE    R22 proto#86
+  0388 [linha 0] SETTABLE   R21 K('getLaunchSound') R22
+  0389 [linha 0] GETGLOBAL  R21 _G['Slingshot']
+  0390 [linha 0] CLOSURE    R22 proto#87
+  0391 [linha 0] SETTABLE   R21 K('rubberBandStretchabilityFactor') R22
+  0392 [linha 0] GETGLOBAL  R21 _G['_G']
+  0393 [linha 0] GETTABLE   R21 R21 K('lua')
+  0394 [linha 0] GETTABLE   R21 R21 K('Class')
+  0395 [linha 0] GETTABLE   R21 R21 K('create')
+  0396 [linha 0] GETGLOBAL  R22 _G['Slingshot']
+  0397 [linha 0] CALL       R21 args=1 results=1
+  0398 [linha 0] SETGLOBAL  R21 _G['AdventureModeSlingshot']
+  0399 [linha 0] GETGLOBAL  R21 _G['AdventureModeSlingshot']
+  0400 [linha 0] CLOSURE    R22 proto#88
+  0401 [linha 0] SETTABLE   R21 K('init') R22
+  0402 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='requireFile', 2='lua/Vector2.lua', 3='lua', 4='Vector2', 5='SlingshotSystem', 6=0, 7='x', 8='y', 9=2.2, 10=3.2, 11=2, 12=1, 13='disableSlingshotForCurrentLevel', 14='isSlingshotDisabledForCurrentLevel', 15='getStretchFactor', 16='getShootRange', 17='getRubberBandMaxLength', 18='isRubberBandAtRest', 19='getRubberBandPosition', 20='getSlingshotBasePosition', 21='getLevelStartPosition', 22='isBirdDragged', 23='getDraggedBird', 24='setDraggedBird', 25='instance', 26='init', 27='setSlingshot', 28='getSlingshot', 29='setPositionByStartObject', 30='levelLoadReset', 31='cancelBirdDrag', 32='resetRubberBand', 33='setBirdReloadDelay', 34='setNextBirdReloadDelay', 35='playSlingshotLaunchSound', 36='playScopeSound', 37='setRubberBandForSittingBird', 38='getDistanceToRestPosition', 39='getVectorToRestPosition', 40='updateSlingshotDeltaVector', 41='resetSlingshotDeltaVector', 42='isStretchedEnoughToShootBird', 43='calculateRubberBand', 44='drawRubberBandLine', 45='drawBackPart', 46='touchingCrane', 47='drawCrane', 48='drawSlingHolder', 49='drawFrontPart', 50=1500, 51=50, 52='updateRubberBandWobble', 53='stretchRubberBand', 54='releaseRubberBandToLaunchBird', 55='discardBirdFromSlingshot', 56='launchBird', 57='launchBirdWithImpulse', 58='attachParticleSpawnersToShotBird', 59='setBirdReloadFunction', 60='gameUpdate', 61='updateCrane', 62='updateKeepingBirdInSlingshot', 63='updateBirdReload', 64='defaultAnimateBirdToSlingShot', 65='replaceBird', 66='spawnBird', 67='activateCooldown', 68='resetCooldown', 69='isSlingshotAvailable', 70='isSlingshotVisible', 71='setScopeEnabled', 72='getSlingshotPower', 73='addSlingshotBaseParticles', 74='addSlingshotTopParticles', 75='getLaunchVelocity', 76='drawSlingScope', 77='drawSlingScopeAccessories', 78='drawSlingScopeTrajectory', 79='updateSlingScope', 80='hasAlternativeSlingshots', 81='setAlternativeSlingshots', 82='changeActiveSlingshot', 83='updateSlingShotTransition', 84='canChangeActiveSlingshot', 85='isSlingshotStreched', 86='Slingshot', 87='Class', 88='create', 89='activate', 90='refreshSprites', 91='setExtraTrajectoryDrawEnabled', 92='shouldDrawExtraTrajectory', 93='update', 94='drawExtras', 95='getPower', 96='getBackSprite', 97='getSlingHolderSprite', 98='getFrontSprite', 99='getRubberBandColor', 100='getLaunchSound', 101='rubberBandStretchabilityFactor', 102='AdventureModeSlingshot'
+
+== função principal/proto#0 (linha 45-47, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] LOADBOOL   R1 True
+  0001 [linha 0] SETUPVAL   1 0 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#1 (linha 49-51, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#2 (linha 53-55, 1 parâmetros, 2 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['clamp']
+  0001 [linha 0] GETUPVAL   2 0 0
+  0002 [linha 0] GETUPVAL   3 1 0
+  0003 [linha 0] DIV        2 R2 R3
+  0004 [linha 0] LOADK      R3 K(0)
+  0005 [linha 0] LOADK      R4 K(1)
+  0006 [linha 0] TAILCALL   1 4 0
+  0007 [linha 0] RETURN     1 0 0
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='clamp', 1=0, 2=1
+
+== função principal/proto#3 (linha 57-59, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#4 (linha 61-63, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#5 (linha 65-67, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] EQ         1 R1 K(0)
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] LOADBOOL   R1 False
+  0004 [linha 0] LOADBOOL   R1 True
+  0005 [linha 0] RETURN     1 2 0
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0=0
+
+== função principal/proto#6 (linha 69-71, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#7 (linha 73-75, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#8 (linha 77-79, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#9 (linha 81-83, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] EQ         0 R1 K(None)
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] LOADBOOL   R1 False
+  0004 [linha 0] LOADBOOL   R1 True
+  0005 [linha 0] RETURN     1 2 0
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0=None
+
+== função principal/proto#10 (linha 85-87, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#11 (linha 89-94, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] TEST       1 0 0
+  0001 [linha 0] JMP        -> 5
+  0002 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0003 [linha 0] SELF       R2 R2 K('stopMovement')
+  0004 [linha 0] CALL       R2 args=1 results=0
+  0005 [linha 0] SETUPVAL   1 0 0
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0='cameraSystem', 1='stopMovement'
+
+== função principal/proto#12 (linha 100-111, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 1
+  0002 [linha 0] JMP        -> 14
+  0003 [linha 0] NEWTABLE   1 0 0
+  0004 [linha 0] SETUPVAL   1 0 0
+  0005 [linha 0] GETGLOBAL  R1 _G['_G']
+  0006 [linha 0] GETTABLE   R1 R1 K('setmetatable')
+  0007 [linha 0] GETUPVAL   2 0 0
+  0008 [linha 0] MOVE       3 0 0
+  0009 [linha 0] CALL       R1 args=2 results=0
+  0010 [linha 0] SETTABLE   R0 K('__index') R0
+  0011 [linha 0] GETUPVAL   1 0 0
+  0012 [linha 0] SELF       R1 R1 K('init')
+  0013 [linha 0] CALL       R1 args=1 results=0
+  0014 [linha 0] GETUPVAL   1 0 0
+  0015 [linha 0] RETURN     1 2 0
+  0016 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='setmetatable', 2='__index', 3='init'
+
+== função principal/proto#13 (linha 113-121, 1 parâmetros, 4 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['modeSystem']
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 10
+  0003 [linha 0] GETGLOBAL  R1 _G['modeSystem']
+  0004 [linha 0] SELF       R1 R1 K('getDefaultSlingshotClass')
+  0005 [linha 0] CALL       R1 args=1 results=1
+  0006 [linha 0] SELF       R1 R1 K('new')
+  0007 [linha 0] CALL       R1 args=1 results=1
+  0008 [linha 0] TEST       1 0 1
+  0009 [linha 0] JMP        -> 13
+  0010 [linha 0] GETGLOBAL  R1 _G['Slingshot']
+  0011 [linha 0] SELF       R1 R1 K('new')
+  0012 [linha 0] CALL       R1 args=1 results=1
+  0013 [linha 0] SETTABLE   R0 K('slingshot') R1
+  0014 [linha 0] SETTABLE   R0 K('craneLimitUp') K(15)
+  0015 [linha 0] NEWTABLE   1 0 2
+  0016 [linha 0] SETTABLE   R1 K('x') K(0)
+  0017 [linha 0] SETTABLE   R1 K('y') K(0)
+  0018 [linha 0] SETUPVAL   1 0 0
+  0019 [linha 0] LOADK      R1 K(0)
+  0020 [linha 0] SETUPVAL   1 1 0
+  0021 [linha 0] NEWTABLE   1 0 2
+  0022 [linha 0] SETTABLE   R1 K('x') K(0)
+  0023 [linha 0] SETTABLE   R1 K('y') K(0)
+  0024 [linha 0] SETUPVAL   1 2 0
+  0025 [linha 0] NEWTABLE   1 0 2
+  0026 [linha 0] SETTABLE   R1 K('x') K(0)
+  0027 [linha 0] SETTABLE   R1 K('y') K(0)
+  0028 [linha 0] SETUPVAL   1 3 0
+  0029 [linha 0] SELF       R1 R0 K('resetCooldown')
+  0030 [linha 0] CALL       R1 args=1 results=0
+  0031 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshot', 1='modeSystem', 2='getDefaultSlingshotClass', 3='new', 4='Slingshot', 5='craneLimitUp', 6=15, 7='x', 8=0, 9='y', 10='resetCooldown'
+
+== função principal/proto#14 (linha 123-133, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] TEST       1 0 0
+  0001 [linha 0] JMP        -> 14
+  0002 [linha 0] SETTABLE   R0 K('slingshot') R1
+  0003 [linha 0] GETGLOBAL  R2 _G['powerupManager']
+  0004 [linha 0] SELF       R2 R2 K('isPowerupInUse')
+  0005 [linha 0] LOADK      R4 K('slingscope')
+  0006 [linha 0] CALL       R2 args=2 results=1
+  0007 [linha 0] GETTABLE   R3 R0 K('slingshot')
+  0008 [linha 0] SELF       R3 R3 K('setScopeEnabled')
+  0009 [linha 0] MOVE       5 2 0
+  0010 [linha 0] CALL       R3 args=2 results=0
+  0011 [linha 0] GETTABLE   R3 R0 K('slingshot')
+  0012 [linha 0] SELF       R3 R3 K('activate')
+  0013 [linha 0] CALL       R3 args=1 results=0
+  0014 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshot', 1='powerupManager', 2='isPowerupInUse', 3='slingscope', 4='setScopeEnabled', 5='activate'
+
+== função principal/proto#15 (linha 135-137, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('slingshot')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshot'
+
+== função principal/proto#16 (linha 139-155, 2 parâmetros, 3 upvalues) ==
+  0000 [linha 0] EQ         1 R1 K(None)
+  0001 [linha 0] JMP        -> 52
+  0002 [linha 0] GETGLOBAL  R2 _G['_G']
+  0003 [linha 0] GETTABLE   R2 R2 K('res')
+  0004 [linha 0] GETTABLE   R2 R2 K('getSpritePivot')
+  0005 [linha 0] LOADK      R3 K('')
+  0006 [linha 0] LOADK      R4 K('SLING_SHOT_01_BACK')
+  0007 [linha 0] CALL       R2 args=2 results=2
+  0008 [linha 0] GETGLOBAL  R4 _G['_G']
+  0009 [linha 0] GETTABLE   R4 R4 K('res')
+  0010 [linha 0] GETTABLE   R4 R4 K('getSpriteBounds')
+  0011 [linha 0] LOADK      R5 K('')
+  0012 [linha 0] LOADK      R6 K('SLING_SHOT_01_BACK')
+  0013 [linha 0] CALL       R4 args=2 results=2
+  0014 [linha 0] GETTABLE   R6 R1 K('radius')
+  0015 [linha 0] TEST       6 0 1
+  0016 [linha 0] JMP        -> 18
+  0017 [linha 0] LOADK      R6 K(0)
+  0018 [linha 0] SETTABLE   R0 K('pos') K(None)
+  0019 [linha 0] SETTABLE   R0 K('craneLiftCumulative') K(0)
+  0020 [linha 0] GETUPVAL   7 0 0
+  0021 [linha 0] GETTABLE   R8 R1 K('x')
+  0022 [linha 0] SETTABLE   R7 K('x') R8
+  0023 [linha 0] GETUPVAL   7 0 0
+  0024 [linha 0] GETTABLE   R8 R1 K('y')
+  0025 [linha 0] SUB        9 R5 R3
+  0026 [linha 0] GETGLOBAL  R10 _G['physicsScale']
+  0027 [linha 0] MUL        9 R9 R10
+  0028 [linha 0] SUB        8 R8 R9
+  0029 [linha 0] ADD        8 R8 R6
+  0030 [linha 0] ADD        8 R8 K(0.2)
+  0031 [linha 0] SETTABLE   R7 K('y') R8
+  0032 [linha 0] GETUPVAL   7 1 0
+  0033 [linha 0] GETTABLE   R8 R1 K('x')
+  0034 [linha 0] SETTABLE   R7 K('x') R8
+  0035 [linha 0] GETUPVAL   7 1 0
+  0036 [linha 0] GETTABLE   R8 R1 K('y')
+  0037 [linha 0] ADD        8 R8 R6
+  0038 [linha 0] SETTABLE   R7 K('y') R8
+  0039 [linha 0] GETUPVAL   7 2 0
+  0040 [linha 0] GETUPVAL   8 0 0
+  0041 [linha 0] GETTABLE   R8 R8 K('x')
+  0042 [linha 0] SUB        8 R8 K(0.1)
+  0043 [linha 0] SETTABLE   R7 K('x') R8
+  0044 [linha 0] GETUPVAL   7 2 0
+  0045 [linha 0] GETUPVAL   8 0 0
+  0046 [linha 0] GETTABLE   R8 R8 K('y')
+  0047 [linha 0] SUB        8 R8 K(0.1)
+  0048 [linha 0] SETTABLE   R7 K('y') R8
+  0049 [linha 0] GETUPVAL   7 0 0
+  0050 [linha 0] GETTABLE   R7 R7 K('y')
+  0051 [linha 0] SETTABLE   R0 K('cranePositionY') R7
+  0052 [linha 0] RETURN     0 1 0
+  constantes: 0=None, 1='_G', 2='res', 3='getSpritePivot', 4='', 5='SLING_SHOT_01_BACK', 6='getSpriteBounds', 7='radius', 8=0, 9='pos', 10='craneLiftCumulative', 11='x', 12='y', 13='physicsScale', 14=0.2, 15=0.1, 16='cranePositionY'
+
+== função principal/proto#17 (linha 157-195, 1 parâmetros, 5 upvalues) ==
+  0000 [linha 0] LOADBOOL   R1 False
+  0001 [linha 0] SETUPVAL   1 0 0
+  0002 [linha 0] NEWTABLE   1 0 5
+  0003 [linha 0] SETTABLE   R1 K('timer') K(0)
+  0004 [linha 0] GETGLOBAL  R2 _G['_G']
+  0005 [linha 0] GETTABLE   R2 R2 K('math')
+  0006 [linha 0] GETTABLE   R2 R2 K('pi')
+  0007 [linha 0] MUL        2 K(0.75) R2
+  0008 [linha 0] SETTABLE   R1 K('angle') R2
+  0009 [linha 0] SETTABLE   R1 K('height') K(0)
+  0010 [linha 0] SETTABLE   R1 K('startX') K(0)
+  0011 [linha 0] SETTABLE   R1 K('startY') K(0)
+  0012 [linha 0] SETTABLE   R0 K('birdReloadAnimation') R1
+  0013 [linha 0] LOADNIL    1 1 0
+  0014 [linha 0] SETGLOBAL  R1 _G['birdToSlingshotBirdName']
+  0015 [linha 0] SETTABLE   R0 K('craneLiftCumulative') K(0)
+  0016 [linha 0] SELF       R1 R0 K('setBirdReloadFunction')
+  0017 [linha 0] CALL       R1 args=1 results=0
+  0018 [linha 0] SELF       R1 R0 K('setBirdReloadDelay')
+  0019 [linha 0] CALL       R1 args=1 results=0
+  0020 [linha 0] SETTABLE   R0 K('cranePositionY') K(0)
+  0021 [linha 0] GETUPVAL   1 1 0
+  0022 [linha 0] SETTABLE   R1 K('x') K(0)
+  0023 [linha 0] GETUPVAL   1 1 0
+  0024 [linha 0] SETTABLE   R1 K('y') K(0)
+  0025 [linha 0] GETUPVAL   1 2 0
+  0026 [linha 0] SETTABLE   R1 K('x') K(0)
+  0027 [linha 0] GETUPVAL   1 2 0
+  0028 [linha 0] SETTABLE   R1 K('y') K(0)
+  0029 [linha 0] SETTABLE   R0 K('pos') K(None)
+  0030 [linha 0] GETGLOBAL  R1 _G['modeSystem']
+  0031 [linha 0] SELF       R1 R1 K('getDefaultSlingshotClass')
+  0032 [linha 0] CALL       R1 args=1 results=1
+  0033 [linha 0] SELF       R1 R1 K('new')
+  0034 [linha 0] CALL       R1 args=1 results=1
+  0035 [linha 0] SETTABLE   R0 K('slingshot') R1
+  0036 [linha 0] GETGLOBAL  R1 _G['worldToPhysicsTransform']
+  0037 [linha 0] GETGLOBAL  R2 _G['_G']
+  0038 [linha 0] GETTABLE   R2 R2 K('res')
+  0039 [linha 0] GETTABLE   R2 R2 K('getSpriteBounds')
+  0040 [linha 0] LOADK      R3 K('')
+  0041 [linha 0] LOADK      R4 K('SLING_TELESCOPE_1')
+  0042 [linha 0] CALL       R2 args=2 results=-1
+  0043 [linha 0] CALL       R1 args=-1 results=2
+  0044 [linha 0] MUL        3 K(2.72) R2
+  0045 [linha 0] SETTABLE   R0 K('craneLimitUp') R3
+  0046 [linha 0] SETTABLE   R0 K('craneActive') K(False)
+  0047 [linha 0] SELF       R3 R0 K('resetRubberBand')
+  0048 [linha 0] CALL       R3 args=1 results=0
+  0049 [linha 0] SELF       R3 R0 K('resetCooldown')
+  0050 [linha 0] CALL       R3 args=1 results=0
+  0051 [linha 0] LOADNIL    3 3 0
+  0052 [linha 0] SETUPVAL   3 3 0
+  0053 [linha 0] LOADBOOL   R3 False
+  0054 [linha 0] SETUPVAL   3 4 0
+  0055 [linha 0] LOADBOOL   R3 False
+  0056 [linha 0] SETGLOBAL  R3 _G['fillInNextBird']
+  0057 [linha 0] LOADBOOL   R3 False
+  0058 [linha 0] SETGLOBAL  R3 _G['birdFired']
+  0059 [linha 0] LOADBOOL   R3 False
+  0060 [linha 0] SETGLOBAL  R3 _G['birdReady']
+  0061 [linha 0] SETTABLE   R0 K('nextBirdTimer') K(0.5)
+  0062 [linha 0] RETURN     0 1 0
+  constantes: 0='birdReloadAnimation', 1='timer', 2=0, 3='angle', 4='_G', 5='math', 6='pi', 7=0.75, 8='height', 9='startX', 10='startY', 11='birdToSlingshotBirdName', 12='craneLiftCumulative', 13='setBirdReloadFunction', 14='setBirdReloadDelay', 15='cranePositionY', 16='x', 17='y', 18='pos', 19=None, 20='slingshot', 21='modeSystem', 22='getDefaultSlingshotClass', 23='new', 24='worldToPhysicsTransform', 25='res', 26='getSpriteBounds', 27='', 28='SLING_TELESCOPE_1', 29='craneLimitUp', 30=2.72, 31='craneActive', 32=False, 33='resetRubberBand', 34='resetCooldown', 35='fillInNextBird', 36='birdFired', 37='birdReady', 38='nextBirdTimer', 39=0.5
+
+== função principal/proto#18 (linha 197-206, 1 parâmetros, 2 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 15
+  0003 [linha 0] SELF       R1 R0 K('getLevelStartPosition')
+  0004 [linha 0] CALL       R1 args=1 results=1
+  0005 [linha 0] GETGLOBAL  R2 _G['setPosition']
+  0006 [linha 0] GETUPVAL   3 0 0
+  0007 [linha 0] GETTABLE   R3 R3 K('name')
+  0008 [linha 0] GETTABLE   R4 R1 K('x')
+  0009 [linha 0] GETTABLE   R5 R1 K('y')
+  0010 [linha 0] CALL       R2 args=3 results=0
+  0011 [linha 0] LOADNIL    2 2 0
+  0012 [linha 0] SETUPVAL   2 0 0
+  0013 [linha 0] LOADBOOL   R2 False
+  0014 [linha 0] SETUPVAL   2 1 0
+  0015 [linha 0] SELF       R1 R0 K('resetRubberBand')
+  0016 [linha 0] CALL       R1 args=1 results=0
+  0017 [linha 0] RETURN     0 1 0
+  constantes: 0='getLevelStartPosition', 1='setPosition', 2='name', 3='x', 4='y', 5='resetRubberBand'
+
+== função principal/proto#19 (linha 211-222, 1 parâmetros, 7 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] GETUPVAL   2 1 0
+  0002 [linha 0] GETTABLE   R2 R2 K('x')
+  0003 [linha 0] SETTABLE   R1 K('x') R2
+  0004 [linha 0] GETUPVAL   1 0 0
+  0005 [linha 0] GETUPVAL   2 1 0
+  0006 [linha 0] GETTABLE   R2 R2 K('y')
+  0007 [linha 0] SETTABLE   R1 K('y') R2
+  0008 [linha 0] LOADK      R1 K(0)
+  0009 [linha 0] SETUPVAL   1 2 0
+  0010 [linha 0] LOADK      R1 K(0)
+  0011 [linha 0] SETUPVAL   1 3 0
+  0012 [linha 0] LOADK      R1 K(0)
+  0013 [linha 0] SETUPVAL   1 4 0
+  0014 [linha 0] LOADK      R1 K(0)
+  0015 [linha 0] SETUPVAL   1 5 0
+  0016 [linha 0] GETGLOBAL  R1 _G['_G']
+  0017 [linha 0] GETTABLE   R1 R1 K('res')
+  0018 [linha 0] GETTABLE   R1 R1 K('isAudioPlaying')
+  0019 [linha 0] LOADK      R2 K('laser_sight')
+  0020 [linha 0] CALL       R1 args=1 results=1
+  0021 [linha 0] TEST       1 0 1
+  0022 [linha 0] JMP        -> 25
+  0023 [linha 0] LOADBOOL   R1 True
+  0024 [linha 0] SETUPVAL   1 6 0
+  0025 [linha 0] RETURN     0 1 0
+  constantes: 0='x', 1='y', 2=0, 3='_G', 4='res', 5='isAudioPlaying', 6='laser_sight'
+
+== função principal/proto#20 (linha 224-226, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] TESTSET    2 1 1
+  0001 [linha 0] JMP        -> 3
+  0002 [linha 0] GETUPVAL   2 0 0
+  0003 [linha 0] SETTABLE   R0 K('birdReloadDelay') R2
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='birdReloadDelay'
+
+== função principal/proto#21 (linha 228-232, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] TEST       1 0 0
+  0001 [linha 0] JMP        -> 3
+  0002 [linha 0] SETTABLE   R0 K('nextBirdTimer') R1
+  0003 [linha 0] RETURN     0 1 0
+  constantes: 0='nextBirdTimer'
+
+== função principal/proto#22 (linha 236-239, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['playAudio']
+  0001 [linha 0] GETTABLE   R2 R0 K('slingshot')
+  0002 [linha 0] SELF       R2 R2 K('getLaunchSound')
+  0003 [linha 0] CALL       R2 args=1 results=1
+  0004 [linha 0] LOADK      R3 K(1)
+  0005 [linha 0] LOADBOOL   R4 False
+  0006 [linha 0] CALL       R1 args=3 results=0
+  0007 [linha 0] LOADBOOL   R1 True
+  0008 [linha 0] SETUPVAL   1 0 0
+  0009 [linha 0] RETURN     0 1 0
+  constantes: 0='playAudio', 1='slingshot', 2='getLaunchSound', 3=1
+
+== função principal/proto#23 (linha 241-246, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 12
+  0003 [linha 0] GETGLOBAL  R1 _G['_G']
+  0004 [linha 0] GETTABLE   R1 R1 K('res')
+  0005 [linha 0] GETTABLE   R1 R1 K('playAudio')
+  0006 [linha 0] LOADK      R2 K('laser_sight')
+  0007 [linha 0] LOADK      R3 K(1)
+  0008 [linha 0] LOADBOOL   R4 False
+  0009 [linha 0] CALL       R1 args=3 results=0
+  0010 [linha 0] LOADBOOL   R1 False
+  0011 [linha 0] SETUPVAL   1 0 0
+  0012 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='res', 2='playAudio', 3='laser_sight', 4=1
+
+== função principal/proto#24 (linha 252-255, 1 parâmetros, 3 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] GETUPVAL   2 0 0
+  0002 [linha 0] GETUPVAL   3 1 0
+  0003 [linha 0] GETTABLE   R3 R3 K('x')
+  0004 [linha 0] SUB        3 R3 K(0.1)
+  0005 [linha 0] GETUPVAL   4 1 0
+  0006 [linha 0] GETTABLE   R4 R4 K('y')
+  0007 [linha 0] SUB        4 R4 K(0.1)
+  0008 [linha 0] SETTABLE   R2 K('y') R4
+  0009 [linha 0] SETTABLE   R1 K('x') R3
+  0010 [linha 0] GETGLOBAL  R1 _G['_G']
+  0011 [linha 0] GETTABLE   R1 R1 K('math')
+  0012 [linha 0] GETTABLE   R1 R1 K('atan2')
+  0013 [linha 0] LOADK      R2 K(-0.1)
+  0014 [linha 0] LOADK      R3 K(0.1)
+  0015 [linha 0] CALL       R1 args=2 results=1
+  0016 [linha 0] SETUPVAL   1 2 0
+  0017 [linha 0] RETURN     0 1 0
+  constantes: 0='x', 1='y', 2=0.1, 3='_G', 4='math', 5='atan2', 6=-0.1
+
+== função principal/proto#25 (linha 257-260, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('getVectorToRestPosition')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] GETGLOBAL  R2 _G['vLength']
+  0003 [linha 0] GETTABLE   R3 R1 K('x')
+  0004 [linha 0] GETTABLE   R4 R1 K('y')
+  0005 [linha 0] TAILCALL   2 3 0
+  0006 [linha 0] RETURN     2 0 0
+  0007 [linha 0] RETURN     0 1 0
+  constantes: 0='getVectorToRestPosition', 1='vLength', 2='x', 3='y'
+
+== função principal/proto#26 (linha 262-268, 1 parâmetros, 3 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['g_deltaBasedSlingshot']
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 11
+  0003 [linha 0] GETUPVAL   1 0 0
+  0004 [linha 0] TEST       1 0 1
+  0005 [linha 0] JMP        -> 9
+  0006 [linha 0] NEWTABLE   1 0 2
+  0007 [linha 0] SETTABLE   R1 K('x') K(0)
+  0008 [linha 0] SETTABLE   R1 K('y') K(0)
+  0009 [linha 0] RETURN     1 2 0
+  0010 [linha 0] JMP        -> 25
+  0011 [linha 0] NEWTABLE   1 0 2
+  0012 [linha 0] GETUPVAL   2 1 0
+  0013 [linha 0] GETTABLE   R2 R2 K('x')
+  0014 [linha 0] GETUPVAL   3 2 0
+  0015 [linha 0] GETTABLE   R3 R3 K('x')
+  0016 [linha 0] SUB        2 R2 R3
+  0017 [linha 0] SETTABLE   R1 K('x') R2
+  0018 [linha 0] GETUPVAL   2 1 0
+  0019 [linha 0] GETTABLE   R2 R2 K('y')
+  0020 [linha 0] GETUPVAL   3 2 0
+  0021 [linha 0] GETTABLE   R3 R3 K('y')
+  0022 [linha 0] SUB        2 R2 R3
+  0023 [linha 0] SETTABLE   R1 K('y') R2
+  0024 [linha 0] RETURN     1 2 0
+  0025 [linha 0] RETURN     0 1 0
+  constantes: 0='g_deltaBasedSlingshot', 1='x', 2=0, 3='y'
+
+== função principal/proto#27 (linha 270-284, 4 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R4 _G['g_deltaBasedSlingshot']
+  0001 [linha 0] TEST       4 0 0
+  0002 [linha 0] JMP        -> 49
+  0003 [linha 0] GETUPVAL   4 0 0
+  0004 [linha 0] GETUPVAL   5 0 0
+  0005 [linha 0] GETTABLE   R5 R5 K('x')
+  0006 [linha 0] GETGLOBAL  R6 _G['screenDistanceToPhysicsScale']
+  0007 [linha 0] MOVE       7 1 0
+  0008 [linha 0] CALL       R6 args=1 results=1
+  0009 [linha 0] GETGLOBAL  R7 _G['g_slingshotSensitivity']
+  0010 [linha 0] MUL        6 R6 R7
+  0011 [linha 0] SUB        5 R5 R6
+  0012 [linha 0] SETTABLE   R4 K('x') R5
+  0013 [linha 0] GETUPVAL   4 0 0
+  0014 [linha 0] GETUPVAL   5 0 0
+  0015 [linha 0] GETTABLE   R5 R5 K('y')
+  0016 [linha 0] GETGLOBAL  R6 _G['screenDistanceToPhysicsScale']
+  0017 [linha 0] MOVE       7 2 0
+  0018 [linha 0] CALL       R6 args=1 results=1
+  0019 [linha 0] GETGLOBAL  R7 _G['g_slingshotSensitivity']
+  0020 [linha 0] MUL        6 R6 R7
+  0021 [linha 0] SUB        5 R5 R6
+  0022 [linha 0] SETTABLE   R4 K('y') R5
+  0023 [linha 0] GETGLOBAL  R4 _G['slingshotSystem']
+  0024 [linha 0] SELF       R4 R4 K('getShootRange')
+  0025 [linha 0] CALL       R4 args=1 results=1
+  0026 [linha 0] ADD        4 R4 K(3.2)
+  0027 [linha 0] GETGLOBAL  R5 _G['vLength']
+  0028 [linha 0] GETUPVAL   6 0 0
+  0029 [linha 0] GETTABLE   R6 R6 K('x')
+  0030 [linha 0] GETUPVAL   7 0 0
+  0031 [linha 0] GETTABLE   R7 R7 K('y')
+  0032 [linha 0] CALL       R5 args=2 results=1
+  0033 [linha 0] LT         0 R4 R5
+  0034 [linha 0] JMP        -> 47
+  0035 [linha 0] GETUPVAL   6 0 0
+  0036 [linha 0] GETUPVAL   7 0 0
+  0037 [linha 0] GETTABLE   R7 R7 K('x')
+  0038 [linha 0] DIV        8 R4 R5
+  0039 [linha 0] MUL        7 R7 R8
+  0040 [linha 0] SETTABLE   R6 K('x') R7
+  0041 [linha 0] GETUPVAL   6 0 0
+  0042 [linha 0] GETUPVAL   7 0 0
+  0043 [linha 0] GETTABLE   R7 R7 K('y')
+  0044 [linha 0] DIV        8 R4 R5
+  0045 [linha 0] MUL        7 R7 R8
+  0046 [linha 0] SETTABLE   R6 K('y') R7
+  0047 [linha 0] GETUPVAL   6 0 0
+  0048 [linha 0] RETURN     6 2 0
+  0049 [linha 0] RETURN     0 1 0
+  constantes: 0='g_deltaBasedSlingshot', 1='x', 2='screenDistanceToPhysicsScale', 3='g_slingshotSensitivity', 4='y', 5='slingshotSystem', 6='getShootRange', 7=3.2, 8='vLength'
+
+== função principal/proto#28 (linha 286-290, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['g_deltaBasedSlingshot']
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 7
+  0003 [linha 0] NEWTABLE   1 0 2
+  0004 [linha 0] SETTABLE   R1 K('x') K(0)
+  0005 [linha 0] SETTABLE   R1 K('y') K(0)
+  0006 [linha 0] SETUPVAL   1 0 0
+  0007 [linha 0] RETURN     0 1 0
+  constantes: 0='g_deltaBasedSlingshot', 1='x', 2=0, 3='y'
+
+== função principal/proto#29 (linha 293-295, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('getDistanceToRestPosition')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] GETUPVAL   2 0 0
+  0003 [linha 0] LT         1 R2 R1
+  0004 [linha 0] JMP        -> 6
+  0005 [linha 0] LOADBOOL   R1 False
+  0006 [linha 0] LOADBOOL   R1 True
+  0007 [linha 0] RETURN     1 2 0
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='getDistanceToRestPosition'
+
+== função principal/proto#30 (linha 297-324, 1 parâmetros, 4 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['physicsToWorldTransform']
+  0001 [linha 0] GETUPVAL   2 0 0
+  0002 [linha 0] GETTABLE   R2 R2 K('x')
+  0003 [linha 0] GETUPVAL   3 0 0
+  0004 [linha 0] GETTABLE   R3 R3 K('y')
+  0005 [linha 0] CALL       R1 args=2 results=2
+  0006 [linha 0] GETTABLE   R3 R0 K('pos')
+  0007 [linha 0] TEST       3 0 1
+  0008 [linha 0] JMP        -> 19
+  0009 [linha 0] GETGLOBAL  R3 _G['physicsToWorldTransform']
+  0010 [linha 0] GETUPVAL   4 1 0
+  0011 [linha 0] GETTABLE   R4 R4 K('x')
+  0012 [linha 0] GETUPVAL   5 1 0
+  0013 [linha 0] GETTABLE   R5 R5 K('y')
+  0014 [linha 0] CALL       R3 args=2 results=2
+  0015 [linha 0] NEWTABLE   5 0 2
+  0016 [linha 0] SETTABLE   R5 K('x') R3
+  0017 [linha 0] SETTABLE   R5 K('y') R4
+  0018 [linha 0] SETTABLE   R0 K('pos') R5
+  0019 [linha 0] NEWTABLE   3 0 2
+  0020 [linha 0] SETTABLE   R3 K('x') R1
+  0021 [linha 0] SETTABLE   R3 K('y') R2
+  0022 [linha 0] SETTABLE   R0 K('stretchPos') R3
+  0023 [linha 0] GETUPVAL   3 2 0
+  0024 [linha 0] SETTABLE   R0 K('rubberBandAngle') R3
+  0025 [linha 0] GETGLOBAL  R3 _G['currentBirdName']
+  0026 [linha 0] EQ         1 R3 K(None)
+  0027 [linha 0] JMP        -> 69
+  0028 [linha 0] GETGLOBAL  R3 _G['objects']
+  0029 [linha 0] GETTABLE   R3 R3 K('world')
+  0030 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0031 [linha 0] GETTABLE   R3 R3 R4
+  0032 [linha 0] GETTABLE   R3 R3 K('radius')
+  0033 [linha 0] EQ         1 R3 K(None)
+  0034 [linha 0] JMP        -> 42
+  0035 [linha 0] GETGLOBAL  R4 _G['objects']
+  0036 [linha 0] GETTABLE   R4 R4 K('world')
+  0037 [linha 0] GETGLOBAL  R5 _G['currentBirdName']
+  0038 [linha 0] GETTABLE   R4 R4 R5
+  0039 [linha 0] GETTABLE   R4 R4 K('type')
+  0040 [linha 0] EQ         0 R4 K('box')
+  0041 [linha 0] JMP        -> 48
+  0042 [linha 0] GETGLOBAL  R4 _G['objects']
+  0043 [linha 0] GETTABLE   R4 R4 K('world')
+  0044 [linha 0] GETGLOBAL  R5 _G['currentBirdName']
+  0045 [linha 0] GETTABLE   R4 R4 R5
+  0046 [linha 0] GETTABLE   R4 R4 K('width')
+  0047 [linha 0] MUL        3 R4 K(0.5)
+  0048 [linha 0] ADD        4 R3 K(0.05)
+  0049 [linha 0] GETGLOBAL  R5 _G['physicsToWorld']
+  0050 [linha 0] MUL        4 R4 R5
+  0051 [linha 0] GETTABLE   R5 R0 K('stretchPos')
+  0052 [linha 0] GETGLOBAL  R6 _G['_G']
+  0053 [linha 0] GETTABLE   R6 R6 K('math')
+  0054 [linha 0] GETTABLE   R6 R6 K('cos')
+  0055 [linha 0] GETTABLE   R7 R0 K('rubberBandAngle')
+  0056 [linha 0] CALL       R6 args=1 results=1
+  0057 [linha 0] MUL        6 R4 R6
+  0058 [linha 0] SUB        6 R1 R6
+  0059 [linha 0] SETTABLE   R5 K('x') R6
+  0060 [linha 0] GETTABLE   R5 R0 K('stretchPos')
+  0061 [linha 0] GETGLOBAL  R6 _G['_G']
+  0062 [linha 0] GETTABLE   R6 R6 K('math')
+  0063 [linha 0] GETTABLE   R6 R6 K('sin')
+  0064 [linha 0] GETTABLE   R7 R0 K('rubberBandAngle')
+  0065 [linha 0] CALL       R6 args=1 results=1
+  0066 [linha 0] MUL        6 R4 R6
+  0067 [linha 0] SUB        6 R2 R6
+  0068 [linha 0] SETTABLE   R5 K('y') R6
+  0069 [linha 0] LOADK      R3 K(25)
+  0070 [linha 0] GETUPVAL   4 3 0
+  0071 [linha 0] LT         0 K(0) R4
+  0072 [linha 0] JMP        -> 80
+  0073 [linha 0] GETGLOBAL  R4 _G['clamp']
+  0074 [linha 0] GETUPVAL   5 3 0
+  0075 [linha 0] DIV        5 K(50) R5
+  0076 [linha 0] LOADK      R6 K(10)
+  0077 [linha 0] LOADK      R7 K(25)
+  0078 [linha 0] CALL       R4 args=3 results=1
+  0079 [linha 0] MOVE       3 4 0
+  0080 [linha 0] SETTABLE   R0 K('rubberBandWidth') R3
+  0081 [linha 0] RETURN     0 1 0
+  constantes: 0='physicsToWorldTransform', 1='x', 2='y', 3='pos', 4='stretchPos', 5='rubberBandAngle', 6='currentBirdName', 7=None, 8='objects', 9='world', 10='radius', 11='type', 12='box', 13='width', 14=0.5, 15=0.05, 16='physicsToWorld', 17='_G', 18='math', 19='cos', 20='sin', 21=25, 22=0, 23='clamp', 24=50, 25=10, 26='rubberBandWidth'
+
+== função principal/proto#31 (linha 326-337, 6 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R6 _G['g_isPC']
+  0001 [linha 0] TEST       6 0 1
+  0002 [linha 0] JMP        -> 6
+  0003 [linha 0] GETGLOBAL  R6 _G['deviceModel']
+  0004 [linha 0] EQ         0 R6 K('wp7')
+  0005 [linha 0] JMP        -> 21
+  0006 [linha 0] GETTABLE   R6 R0 K('slingshot')
+  0007 [linha 0] SELF       R6 R6 K('getRubberBandColor')
+  0008 [linha 0] CALL       R6 args=1 results=1
+  0009 [linha 0] GETGLOBAL  R7 _G['drawLine2D']
+  0010 [linha 0] MOVE       8 1 0
+  0011 [linha 0] MOVE       9 2 0
+  0012 [linha 0] MOVE       10 3 0
+  0013 [linha 0] MOVE       11 4 0
+  0014 [linha 0] MOVE       12 5 0
+  0015 [linha 0] GETTABLE   R13 R6 K('r')
+  0016 [linha 0] GETTABLE   R14 R6 K('g')
+  0017 [linha 0] GETTABLE   R15 R6 K('b')
+  0018 [linha 0] LOADK      R16 K(255)
+  0019 [linha 0] CALL       R7 args=9 results=0
+  0020 [linha 0] JMP        -> 42
+  0021 [linha 0] GETGLOBAL  R6 _G['cameraSystem']
+  0022 [linha 0] SELF       R6 R6 K('getScreenLeftForRendering')
+  0023 [linha 0] CALL       R6 args=1 results=1
+  0024 [linha 0] GETGLOBAL  R7 _G['cameraSystem']
+  0025 [linha 0] SELF       R7 R7 K('getScreenTopForRendering')
+  0026 [linha 0] CALL       R7 args=1 results=1
+  0027 [linha 0] GETGLOBAL  R8 _G['cameraSystem']
+  0028 [linha 0] SELF       R8 R8 K('getZoomScale')
+  0029 [linha 0] CALL       R8 args=1 results=1
+  0030 [linha 0] GETGLOBAL  R9 _G['drawRubberband']
+  0031 [linha 0] SUB        10 R1 R6
+  0032 [linha 0] MUL        10 R10 R8
+  0033 [linha 0] SUB        11 R2 R7
+  0034 [linha 0] MUL        11 R11 R8
+  0035 [linha 0] SUB        12 R3 R6
+  0036 [linha 0] MUL        12 R12 R8
+  0037 [linha 0] SUB        13 R4 R7
+  0038 [linha 0] MUL        13 R13 R8
+  0039 [linha 0] MUL        14 R5 R8
+  0040 [linha 0] LOADK      R15 K('SLINGSHOT_PIXEL')
+  0041 [linha 0] CALL       R9 args=6 results=0
+  0042 [linha 0] RETURN     0 1 0
+  constantes: 0='g_isPC', 1='deviceModel', 2='wp7', 3='slingshot', 4='getRubberBandColor', 5='drawLine2D', 6='r', 7='g', 8='b', 9=255, 10='cameraSystem', 11='getScreenLeftForRendering', 12='getScreenTopForRendering', 13='getZoomScale', 14='drawRubberband', 15='SLINGSHOT_PIXEL'
+
+== função principal/proto#32 (linha 339-373, 1 parâmetros, 2 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] RETURN     0 1 0
+  0004 [linha 0] GETGLOBAL  R1 _G['cameraSystem']
+  0005 [linha 0] SELF       R1 R1 K('getScreenLeftForRendering')
+  0006 [linha 0] CALL       R1 args=1 results=1
+  0007 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0008 [linha 0] SELF       R2 R2 K('getScreenTopForRendering')
+  0009 [linha 0] CALL       R2 args=1 results=1
+  0010 [linha 0] GETGLOBAL  R3 _G['cameraSystem']
+  0011 [linha 0] SELF       R3 R3 K('getZoomScale')
+  0012 [linha 0] CALL       R3 args=1 results=1
+  0013 [linha 0] GETGLOBAL  R4 _G['g_useProtos']
+  0014 [linha 0] TEST       4 0 0
+  0015 [linha 0] JMP        -> 93
+  0016 [linha 0] GETTABLE   R4 R0 K('craneLiftCumulative')
+  0017 [linha 0] TEST       4 0 0
+  0018 [linha 0] JMP        -> 93
+  0019 [linha 0] GETGLOBAL  R4 _G['_G']
+  0020 [linha 0] GETTABLE   R4 R4 K('res')
+  0021 [linha 0] GETTABLE   R4 R4 K('getClipRect')
+  0022 [linha 0] CALL       R4 args=0 results=4
+  0023 [linha 0] GETGLOBAL  R8 _G['physicsToWorldTransform']
+  0024 [linha 0] LOADK      R9 K(0)
+  0025 [linha 0] GETUPVAL   10 1 0
+  0026 [linha 0] GETTABLE   R10 R10 K('y')
+  0027 [linha 0] CALL       R8 args=2 results=2
+  0028 [linha 0] GETGLOBAL  R10 _G['worldToScreenTransform']
+  0029 [linha 0] LOADK      R11 K(0)
+  0030 [linha 0] MOVE       12 9 0
+  0031 [linha 0] CALL       R10 args=2 results=2
+  0032 [linha 0] GETGLOBAL  R12 _G['_G']
+  0033 [linha 0] GETTABLE   R12 R12 K('res')
+  0034 [linha 0] GETTABLE   R12 R12 K('setClipRect')
+  0035 [linha 0] LOADK      R13 K(0)
+  0036 [linha 0] LOADK      R14 K(0)
+  0037 [linha 0] GETGLOBAL  R15 _G['screenWidth']
+  0038 [linha 0] MOVE       16 11 0
+  0039 [linha 0] CALL       R12 args=4 results=0
+  0040 [linha 0] GETGLOBAL  R12 _G['setRenderState']
+  0041 [linha 0] UNM        13 1 0
+  0042 [linha 0] UNM        14 2 0
+  0043 [linha 0] MOVE       15 3 0
+  0044 [linha 0] MOVE       16 3 0
+  0045 [linha 0] LOADK      R17 K(0)
+  0046 [linha 0] LOADK      R18 K(0)
+  0047 [linha 0] LOADK      R19 K(0)
+  0048 [linha 0] CALL       R12 args=7 results=0
+  0049 [linha 0] GETGLOBAL  R12 _G['worldToPhysicsTransform']
+  0050 [linha 0] GETGLOBAL  R13 _G['_G']
+  0051 [linha 0] GETTABLE   R13 R13 K('res')
+  0052 [linha 0] GETTABLE   R13 R13 K('getSpriteBounds')
+  0053 [linha 0] LOADK      R14 K('')
+  0054 [linha 0] LOADK      R15 K('SLING_TELESCOPE_1')
+  0055 [linha 0] CALL       R13 args=2 results=-1
+  0056 [linha 0] CALL       R12 args=-1 results=2
+  0057 [linha 0] LOADK      R14 K(3)
+  0058 [linha 0] LOADK      R15 K(1)
+  0059 [linha 0] LOADK      R16 K(-1)
+  0060 [linha 0] FORPREP    14 256 22
+  0061 [linha 0] GETTABLE   R18 R0 K('craneLiftCumulative')
+  0062 [linha 0] MUL        19 R17 R13
+  0063 [linha 0] MUL        19 R19 K(0.9)
+  0064 [linha 0] LT         0 R19 R18
+  0065 [linha 0] JMP        -> 68
+  0066 [linha 0] MUL        19 R17 R13
+  0067 [linha 0] MUL        18 R19 K(0.9)
+  0068 [linha 0] GETGLOBAL  R19 _G['physicsToWorldTransform']
+  0069 [linha 0] LOADK      R20 K(0)
+  0070 [linha 0] GETUPVAL   21 1 0
+  0071 [linha 0] GETTABLE   R21 R21 K('y')
+  0072 [linha 0] SUB        21 R21 R18
+  0073 [linha 0] CALL       R19 args=2 results=2
+  0074 [linha 0] GETGLOBAL  R21 _G['_G']
+  0075 [linha 0] GETTABLE   R21 R21 K('res')
+  0076 [linha 0] GETTABLE   R21 R21 K('drawSprite')
+  0077 [linha 0] LOADK      R22 K('SLING_TELESCOPE_')
+  0078 [linha 0] MOVE       23 17 0
+  0079 [linha 0] CONCAT     22 22 23
+  0080 [linha 0] GETTABLE   R23 R0 K('pos')
+  0081 [linha 0] GETTABLE   R23 R23 K('x')
+  0082 [linha 0] MOVE       24 20 0
+  0083 [linha 0] CALL       R21 args=3 results=0
+  0084 [linha 0] FORLOOP    14 255 487
+  0085 [linha 0] GETGLOBAL  R14 _G['_G']
+  0086 [linha 0] GETTABLE   R14 R14 K('res')
+  0087 [linha 0] GETTABLE   R14 R14 K('setClipRect')
+  0088 [linha 0] MOVE       15 4 0
+  0089 [linha 0] MOVE       16 5 0
+  0090 [linha 0] MOVE       17 6 0
+  0091 [linha 0] MOVE       18 7 0
+  0092 [linha 0] CALL       R14 args=4 results=0
+  0093 [linha 0] GETGLOBAL  R4 _G['setRenderState']
+  0094 [linha 0] UNM        5 1 0
+  0095 [linha 0] UNM        6 2 0
+  0096 [linha 0] MOVE       7 3 0
+  0097 [linha 0] MOVE       8 3 0
+  0098 [linha 0] LOADK      R9 K(0)
+  0099 [linha 0] LOADK      R10 K(0)
+  0100 [linha 0] LOADK      R11 K(0)
+  0101 [linha 0] CALL       R4 args=7 results=0
+  0102 [linha 0] GETGLOBAL  R4 _G['_G']
+  0103 [linha 0] GETTABLE   R4 R4 K('res')
+  0104 [linha 0] GETTABLE   R4 R4 K('drawSprite')
+  0105 [linha 0] GETTABLE   R5 R0 K('slingshot')
+  0106 [linha 0] SELF       R5 R5 K('getBackSprite')
+  0107 [linha 0] CALL       R5 args=1 results=1
+  0108 [linha 0] GETTABLE   R6 R0 K('pos')
+  0109 [linha 0] GETTABLE   R6 R6 K('x')
+  0110 [linha 0] GETTABLE   R7 R0 K('pos')
+  0111 [linha 0] GETTABLE   R7 R7 K('y')
+  0112 [linha 0] CALL       R4 args=3 results=0
+  0113 [linha 0] SELF       R4 R0 K('drawRubberBandLine')
+  0114 [linha 0] GETTABLE   R6 R0 K('pos')
+  0115 [linha 0] GETTABLE   R6 R6 K('x')
+  0116 [linha 0] ADD        6 R6 K(20)
+  0117 [linha 0] GETTABLE   R7 R0 K('pos')
+  0118 [linha 0] GETTABLE   R7 R7 K('y')
+  0119 [linha 0] GETTABLE   R8 R0 K('stretchPos')
+  0120 [linha 0] GETTABLE   R8 R8 K('x')
+  0121 [linha 0] GETTABLE   R9 R0 K('stretchPos')
+  0122 [linha 0] GETTABLE   R9 R9 K('y')
+  0123 [linha 0] GETTABLE   R10 R0 K('rubberBandWidth')
+  0124 [linha 0] CALL       R4 args=6 results=0
+  0125 [linha 0] GETTABLE   R4 R0 K('slingshot')
+  0126 [linha 0] SELF       R4 R4 K('drawExtras')
+  0127 [linha 0] CALL       R4 args=1 results=0
+  0128 [linha 0] RETURN     0 1 0
+  constantes: 0='cameraSystem', 1='getScreenLeftForRendering', 2='getScreenTopForRendering', 3='getZoomScale', 4='g_useProtos', 5='craneLiftCumulative', 6='_G', 7='res', 8='getClipRect', 9='physicsToWorldTransform', 10=0, 11='y', 12='worldToScreenTransform', 13='setClipRect', 14='screenWidth', 15='setRenderState', 16='worldToPhysicsTransform', 17='getSpriteBounds', 18='', 19='SLING_TELESCOPE_1', 20=3, 21=1, 22=-1, 23=0.9, 24='drawSprite', 25='SLING_TELESCOPE_', 26='pos', 27='x', 28='slingshot', 29='getBackSprite', 30='drawRubberBandLine', 31=20, 32='stretchPos', 33='rubberBandWidth', 34='drawExtras'
+
+== função principal/proto#33 (linha 375-377, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['g_useProtos']
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 6
+  0003 [linha 0] GETTABLE   R1 R0 K('craneActive')
+  0004 [linha 0] TEST       1 0 1
+  0005 [linha 0] JMP        -> 7
+  0006 [linha 0] LOADBOOL   R1 False
+  0007 [linha 0] RETURN     1 2 0
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='g_useProtos', 1='craneActive'
+
+== função principal/proto#34 (linha 379-389, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['g_useProtos']
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 51
+  0003 [linha 0] GETGLOBAL  R1 _G['cameraSystem']
+  0004 [linha 0] SELF       R1 R1 K('getScreenLeftForRendering')
+  0005 [linha 0] CALL       R1 args=1 results=1
+  0006 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0007 [linha 0] SELF       R2 R2 K('getScreenTopForRendering')
+  0008 [linha 0] CALL       R2 args=1 results=1
+  0009 [linha 0] GETGLOBAL  R3 _G['cameraSystem']
+  0010 [linha 0] SELF       R3 R3 K('getZoomScale')
+  0011 [linha 0] CALL       R3 args=1 results=1
+  0012 [linha 0] GETGLOBAL  R4 _G['setRenderState']
+  0013 [linha 0] UNM        5 1 0
+  0014 [linha 0] UNM        6 2 0
+  0015 [linha 0] MOVE       7 3 0
+  0016 [linha 0] MOVE       8 3 0
+  0017 [linha 0] GETTABLE   R9 R0 K('craneLiftCumulative')
+  0018 [linha 0] TEST       9 0 1
+  0019 [linha 0] JMP        -> 21
+  0020 [linha 0] LOADK      R9 K(0)
+  0021 [linha 0] GETGLOBAL  R10 _G['_G']
+  0022 [linha 0] GETTABLE   R10 R10 K('res')
+  0023 [linha 0] GETTABLE   R10 R10 K('getSpritePivot')
+  0024 [linha 0] LOADK      R11 K('')
+  0025 [linha 0] LOADK      R12 K('SLING_CRANE')
+  0026 [linha 0] CALL       R10 args=2 results=-1
+  0027 [linha 0] CALL       R4 args=-1 results=0
+  0028 [linha 0] GETGLOBAL  R4 _G['physicsToWorldTransform']
+  0029 [linha 0] GETUPVAL   5 0 0
+  0030 [linha 0] GETTABLE   R5 R5 K('x')
+  0031 [linha 0] ADD        5 R5 K(2)
+  0032 [linha 0] GETTABLE   R6 R0 K('cranePositionY')
+  0033 [linha 0] ADD        6 R6 K(10)
+  0034 [linha 0] CALL       R4 args=2 results=2
+  0035 [linha 0] GETGLOBAL  R6 _G['_G']
+  0036 [linha 0] GETTABLE   R6 R6 K('res')
+  0037 [linha 0] GETTABLE   R6 R6 K('drawSprite')
+  0038 [linha 0] LOADK      R7 K('SLING_CRANE')
+  0039 [linha 0] MOVE       8 4 0
+  0040 [linha 0] MOVE       9 5 0
+  0041 [linha 0] CALL       R6 args=3 results=0
+  0042 [linha 0] GETGLOBAL  R6 _G['setRenderState']
+  0043 [linha 0] LOADK      R7 K(0)
+  0044 [linha 0] LOADK      R8 K(0)
+  0045 [linha 0] LOADK      R9 K(1)
+  0046 [linha 0] LOADK      R10 K(1)
+  0047 [linha 0] LOADK      R11 K(0)
+  0048 [linha 0] LOADK      R12 K(0)
+  0049 [linha 0] LOADK      R13 K(0)
+  0050 [linha 0] CALL       R6 args=7 results=0
+  0051 [linha 0] RETURN     0 1 0
+  constantes: 0='g_useProtos', 1='cameraSystem', 2='getScreenLeftForRendering', 3='getScreenTopForRendering', 4='getZoomScale', 5='setRenderState', 6='craneLiftCumulative', 7=0, 8='_G', 9='res', 10='getSpritePivot', 11='', 12='SLING_CRANE', 13='physicsToWorldTransform', 14='x', 15=2, 16='cranePositionY', 17=10, 18='drawSprite', 19=1
+
+== função principal/proto#35 (linha 391-414, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] RETURN     0 1 0
+  0004 [linha 0] GETGLOBAL  R1 _G['cameraSystem']
+  0005 [linha 0] SELF       R1 R1 K('getScreenLeftForRendering')
+  0006 [linha 0] CALL       R1 args=1 results=1
+  0007 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0008 [linha 0] SELF       R2 R2 K('getScreenTopForRendering')
+  0009 [linha 0] CALL       R2 args=1 results=1
+  0010 [linha 0] GETGLOBAL  R3 _G['cameraSystem']
+  0011 [linha 0] SELF       R3 R3 K('getZoomScale')
+  0012 [linha 0] CALL       R3 args=1 results=1
+  0013 [linha 0] GETGLOBAL  R4 _G['setRenderState']
+  0014 [linha 0] UNM        5 1 0
+  0015 [linha 0] UNM        6 2 0
+  0016 [linha 0] MOVE       7 3 0
+  0017 [linha 0] MOVE       8 3 0
+  0018 [linha 0] LOADK      R9 K(0)
+  0019 [linha 0] LOADK      R10 K(0)
+  0020 [linha 0] LOADK      R11 K(0)
+  0021 [linha 0] CALL       R4 args=7 results=0
+  0022 [linha 0] GETTABLE   R4 R0 K('slingshot')
+  0023 [linha 0] SELF       R4 R4 K('getSlingHolderSprite')
+  0024 [linha 0] CALL       R4 args=1 results=1
+  0025 [linha 0] GETTABLE   R5 R0 K('stretchPos')
+  0026 [linha 0] GETTABLE   R5 R5 K('x')
+  0027 [linha 0] GETTABLE   R6 R0 K('stretchPos')
+  0028 [linha 0] GETTABLE   R6 R6 K('y')
+  0029 [linha 0] SELF       R7 R0 K('isBirdDragged')
+  0030 [linha 0] CALL       R7 args=1 results=1
+  0031 [linha 0] TEST       7 0 1
+  0032 [linha 0] JMP        -> 40
+  0033 [linha 0] GETGLOBAL  R7 _G['_G']
+  0034 [linha 0] GETTABLE   R7 R7 K('res')
+  0035 [linha 0] GETTABLE   R7 R7 K('drawSprite')
+  0036 [linha 0] MOVE       8 4 0
+  0037 [linha 0] MOVE       9 5 0
+  0038 [linha 0] MOVE       10 6 0
+  0039 [linha 0] CALL       R7 args=3 results=0
+  0040 [linha 0] SELF       R7 R0 K('drawRubberBandLine')
+  0041 [linha 0] GETTABLE   R9 R0 K('pos')
+  0042 [linha 0] GETTABLE   R9 R9 K('x')
+  0043 [linha 0] SUB        9 R9 K(21)
+  0044 [linha 0] GETTABLE   R10 R0 K('pos')
+  0045 [linha 0] GETTABLE   R10 R10 K('y')
+  0046 [linha 0] SUB        10 R10 K(3)
+  0047 [linha 0] MOVE       11 5 0
+  0048 [linha 0] MOVE       12 6 0
+  0049 [linha 0] GETTABLE   R13 R0 K('rubberBandWidth')
+  0050 [linha 0] CALL       R7 args=6 results=0
+  0051 [linha 0] SELF       R7 R0 K('isBirdDragged')
+  0052 [linha 0] CALL       R7 args=1 results=1
+  0053 [linha 0] TEST       7 0 0
+  0054 [linha 0] JMP        -> 83
+  0055 [linha 0] GETGLOBAL  R7 _G['setRenderState']
+  0056 [linha 0] UNM        8 1 0
+  0057 [linha 0] UNM        9 2 0
+  0058 [linha 0] MOVE       10 3 0
+  0059 [linha 0] MOVE       11 3 0
+  0060 [linha 0] GETTABLE   R12 R0 K('rubberBandAngle')
+  0061 [linha 0] GETGLOBAL  R13 _G['_G']
+  0062 [linha 0] GETTABLE   R13 R13 K('res')
+  0063 [linha 0] GETTABLE   R13 R13 K('getSpritePivot')
+  0064 [linha 0] MOVE       14 4 0
+  0065 [linha 0] CALL       R13 args=1 results=-1
+  0066 [linha 0] CALL       R7 args=-1 results=0
+  0067 [linha 0] GETGLOBAL  R7 _G['_G']
+  0068 [linha 0] GETTABLE   R7 R7 K('res')
+  0069 [linha 0] GETTABLE   R7 R7 K('drawSprite')
+  0070 [linha 0] MOVE       8 4 0
+  0071 [linha 0] MOVE       9 5 0
+  0072 [linha 0] MOVE       10 6 0
+  0073 [linha 0] CALL       R7 args=3 results=0
+  0074 [linha 0] GETGLOBAL  R7 _G['setRenderState']
+  0075 [linha 0] UNM        8 1 0
+  0076 [linha 0] UNM        9 2 0
+  0077 [linha 0] MOVE       10 3 0
+  0078 [linha 0] MOVE       11 3 0
+  0079 [linha 0] LOADK      R12 K(0)
+  0080 [linha 0] LOADK      R13 K(0)
+  0081 [linha 0] LOADK      R14 K(0)
+  0082 [linha 0] CALL       R7 args=7 results=0
+  0083 [linha 0] RETURN     0 1 0
+  constantes: 0='cameraSystem', 1='getScreenLeftForRendering', 2='getScreenTopForRendering', 3='getZoomScale', 4='setRenderState', 5=0, 6='slingshot', 7='getSlingHolderSprite', 8='stretchPos', 9='x', 10='y', 11='isBirdDragged', 12='_G', 13='res', 14='drawSprite', 15='drawRubberBandLine', 16='pos', 17=21, 18=3, 19='rubberBandWidth', 20='rubberBandAngle', 21='getSpritePivot'
+
+== função principal/proto#36 (linha 416-430, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] RETURN     0 1 0
+  0004 [linha 0] GETGLOBAL  R1 _G['cameraSystem']
+  0005 [linha 0] SELF       R1 R1 K('getZoomScale')
+  0006 [linha 0] CALL       R1 args=1 results=1
+  0007 [linha 0] GETGLOBAL  R2 _G['cameraSystem']
+  0008 [linha 0] SELF       R2 R2 K('getScreenLeftForRendering')
+  0009 [linha 0] CALL       R2 args=1 results=1
+  0010 [linha 0] GETGLOBAL  R3 _G['cameraSystem']
+  0011 [linha 0] SELF       R3 R3 K('getScreenTopForRendering')
+  0012 [linha 0] CALL       R3 args=1 results=1
+  0013 [linha 0] GETGLOBAL  R4 _G['setRenderState']
+  0014 [linha 0] UNM        5 2 0
+  0015 [linha 0] UNM        6 3 0
+  0016 [linha 0] MOVE       7 1 0
+  0017 [linha 0] MOVE       8 1 0
+  0018 [linha 0] LOADK      R9 K(0)
+  0019 [linha 0] LOADK      R10 K(0)
+  0020 [linha 0] LOADK      R11 K(0)
+  0021 [linha 0] CALL       R4 args=7 results=0
+  0022 [linha 0] GETGLOBAL  R4 _G['_G']
+  0023 [linha 0] GETTABLE   R4 R4 K('res')
+  0024 [linha 0] GETTABLE   R4 R4 K('drawSprite')
+  0025 [linha 0] GETTABLE   R5 R0 K('slingshot')
+  0026 [linha 0] SELF       R5 R5 K('getFrontSprite')
+  0027 [linha 0] CALL       R5 args=1 results=1
+  0028 [linha 0] GETTABLE   R6 R0 K('pos')
+  0029 [linha 0] GETTABLE   R6 R6 K('x')
+  0030 [linha 0] GETTABLE   R7 R0 K('pos')
+  0031 [linha 0] GETTABLE   R7 R7 K('y')
+  0032 [linha 0] CALL       R4 args=3 results=0
+  0033 [linha 0] GETGLOBAL  R4 _G['setRenderState']
+  0034 [linha 0] LOADK      R5 K(0)
+  0035 [linha 0] LOADK      R6 K(0)
+  0036 [linha 0] LOADK      R7 K(1)
+  0037 [linha 0] LOADK      R8 K(1)
+  0038 [linha 0] LOADK      R9 K(0)
+  0039 [linha 0] LOADK      R10 K(0)
+  0040 [linha 0] LOADK      R11 K(0)
+  0041 [linha 0] CALL       R4 args=7 results=0
+  0042 [linha 0] RETURN     0 1 0
+  constantes: 0='cameraSystem', 1='getZoomScale', 2='getScreenLeftForRendering', 3='getScreenTopForRendering', 4='setRenderState', 5=0, 6='_G', 7='res', 8='drawSprite', 9='slingshot', 10='getFrontSprite', 11='pos', 12='x', 13='y', 14=1
+
+== função principal/proto#37 (linha 437-467, 2 parâmetros, 7 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['birdFired']
+  0001 [linha 0] TEST       2 0 0
+  0002 [linha 0] JMP        -> 90
+  0003 [linha 0] MOVE       2 1 0
+  0004 [linha 0] LOADNIL    3 3 0
+  0005 [linha 0] LT         0 K(0) R2
+  0006 [linha 0] JMP        -> 90
+  0007 [linha 0] LT         0 R2 K(0.05)
+  0008 [linha 0] JMP        -> 11
+  0009 [linha 0] MOVE       3 2 0
+  0010 [linha 0] JMP        -> 12
+  0011 [linha 0] LOADK      R3 K(0.05)
+  0012 [linha 0] SUB        2 R2 R3
+  0013 [linha 0] GETGLOBAL  R4 _G['distance']
+  0014 [linha 0] GETUPVAL   5 0 0
+  0015 [linha 0] GETTABLE   R5 R5 K('x')
+  0016 [linha 0] GETUPVAL   6 0 0
+  0017 [linha 0] GETTABLE   R6 R6 K('y')
+  0018 [linha 0] GETUPVAL   7 1 0
+  0019 [linha 0] GETTABLE   R7 R7 K('x')
+  0020 [linha 0] GETUPVAL   8 1 0
+  0021 [linha 0] GETTABLE   R8 R8 K('y')
+  0022 [linha 0] CALL       R4 args=4 results=1
+  0023 [linha 0] NEWTABLE   5 0 2
+  0024 [linha 0] GETUPVAL   6 0 0
+  0025 [linha 0] GETTABLE   R6 R6 K('x')
+  0026 [linha 0] GETUPVAL   7 1 0
+  0027 [linha 0] GETTABLE   R7 R7 K('x')
+  0028 [linha 0] SUB        6 R6 R7
+  0029 [linha 0] SETTABLE   R5 K('x') R6
+  0030 [linha 0] GETUPVAL   6 0 0
+  0031 [linha 0] GETTABLE   R6 R6 K('y')
+  0032 [linha 0] GETUPVAL   7 1 0
+  0033 [linha 0] GETTABLE   R7 R7 K('y')
+  0034 [linha 0] SUB        6 R6 R7
+  0035 [linha 0] SETTABLE   R5 K('y') R6
+  0036 [linha 0] GETGLOBAL  R6 _G['_G']
+  0037 [linha 0] GETTABLE   R6 R6 K('math')
+  0038 [linha 0] GETTABLE   R6 R6 K('atan2')
+  0039 [linha 0] GETTABLE   R7 R5 K('y')
+  0040 [linha 0] GETTABLE   R8 R5 K('x')
+  0041 [linha 0] CALL       R6 args=2 results=1
+  0042 [linha 0] SETUPVAL   6 2 0
+  0043 [linha 0] SETUPVAL   4 3 0
+  0044 [linha 0] GETUPVAL   6 4 0
+  0045 [linha 0] GETGLOBAL  R7 _G['dampedSpring']
+  0046 [linha 0] GETUPVAL   8 5 0
+  0047 [linha 0] GETUPVAL   9 6 0
+  0048 [linha 0] MOVE       10 4 0
+  0049 [linha 0] GETUPVAL   11 4 0
+  0050 [linha 0] CALL       R7 args=4 results=1
+  0051 [linha 0] MUL        7 R7 K(0.05)
+  0052 [linha 0] GETGLOBAL  R8 _G['physicsScale']
+  0053 [linha 0] MUL        7 R7 R8
+  0054 [linha 0] ADD        6 R6 R7
+  0055 [linha 0] SETUPVAL   6 4 0
+  0056 [linha 0] LT         0 K(0) R4
+  0057 [linha 0] JMP        -> 5
+  0058 [linha 0] GETUPVAL   6 1 0
+  0059 [linha 0] GETUPVAL   7 1 0
+  0060 [linha 0] GETTABLE   R7 R7 K('x')
+  0061 [linha 0] GETTABLE   R8 R5 K('x')
+  0062 [linha 0] DIV        8 R8 R4
+  0063 [linha 0] GETUPVAL   9 4 0
+  0064 [linha 0] MUL        8 R8 R9
+  0065 [linha 0] MUL        8 R8 R3
+  0066 [linha 0] ADD        7 R7 R8
+  0067 [linha 0] SETTABLE   R6 K('x') R7
+  0068 [linha 0] GETUPVAL   6 1 0
+  0069 [linha 0] GETUPVAL   7 1 0
+  0070 [linha 0] GETTABLE   R7 R7 K('y')
+  0071 [linha 0] GETTABLE   R8 R5 K('y')
+  0072 [linha 0] DIV        8 R8 R4
+  0073 [linha 0] GETUPVAL   9 4 0
+  0074 [linha 0] MUL        8 R8 R9
+  0075 [linha 0] MUL        8 R8 R3
+  0076 [linha 0] ADD        7 R7 R8
+  0077 [linha 0] SETTABLE   R6 K('y') R7
+  0078 [linha 0] GETGLOBAL  R6 _G['distance']
+  0079 [linha 0] GETUPVAL   7 0 0
+  0080 [linha 0] GETTABLE   R7 R7 K('x')
+  0081 [linha 0] GETUPVAL   8 0 0
+  0082 [linha 0] GETTABLE   R8 R8 K('y')
+  0083 [linha 0] GETUPVAL   9 1 0
+  0084 [linha 0] GETTABLE   R9 R9 K('x')
+  0085 [linha 0] GETUPVAL   10 1 0
+  0086 [linha 0] GETTABLE   R10 R10 K('y')
+  0087 [linha 0] CALL       R6 args=4 results=1
+  0088 [linha 0] SETUPVAL   6 3 0
+  0089 [linha 0] JMP        -> 5
+  0090 [linha 0] RETURN     0 1 0
+  constantes: 0='birdFired', 1=0, 2=0.05, 3='distance', 4='x', 5='y', 6='_G', 7='math', 8='atan2', 9='dampedSpring', 10='physicsScale'
+
+== função principal/proto#38 (linha 472-480, 2 parâmetros, 4 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['_G']
+  0001 [linha 0] GETTABLE   R2 R2 K('assert')
+  0002 [linha 0] GETTABLE   R3 R1 K('x')
+  0003 [linha 0] EQ         1 R3 K(None)
+  0004 [linha 0] JMP        -> 8
+  0005 [linha 0] GETTABLE   R3 R1 K('y')
+  0006 [linha 0] EQ         0 R3 K(None)
+  0007 [linha 0] JMP        -> 9
+  0008 [linha 0] LOADBOOL   R3 False
+  0009 [linha 0] LOADBOOL   R3 True
+  0010 [linha 0] LOADK      R4 K('displacement vector missing x/y members')
+  0011 [linha 0] CALL       R2 args=2 results=0
+  0012 [linha 0] GETTABLE   R2 R0 K('slingshot')
+  0013 [linha 0] SELF       R2 R2 K('stretchRubberBand')
+  0014 [linha 0] MOVE       4 1 0
+  0015 [linha 0] CALL       R2 args=2 results=1
+  0016 [linha 0] SETUPVAL   2 0 0
+  0017 [linha 0] GETUPVAL   2 0 0
+  0018 [linha 0] GETUPVAL   3 0 0
+  0019 [linha 0] GETTABLE   R3 R3 K('y')
+  0020 [linha 0] SETTABLE   R2 K('y') R3
+  0021 [linha 0] GETGLOBAL  R2 _G['distance']
+  0022 [linha 0] GETUPVAL   3 2 0
+  0023 [linha 0] GETTABLE   R3 R3 K('x')
+  0024 [linha 0] GETUPVAL   4 2 0
+  0025 [linha 0] GETTABLE   R4 R4 K('y')
+  0026 [linha 0] GETUPVAL   5 0 0
+  0027 [linha 0] GETTABLE   R5 R5 K('x')
+  0028 [linha 0] GETUPVAL   6 0 0
+  0029 [linha 0] GETTABLE   R6 R6 K('y')
+  0030 [linha 0] CALL       R2 args=4 results=1
+  0031 [linha 0] SETUPVAL   2 1 0
+  0032 [linha 0] GETUPVAL   2 1 0
+  0033 [linha 0] SETUPVAL   2 3 0
+  0034 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='assert', 2='x', 3=None, 4='y', 5='displacement vector missing x/y members', 6='slingshot', 7='stretchRubberBand', 8='distance'
+
+== função principal/proto#39 (linha 482-488, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('isStretchedEnoughToShootBird')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] TEST       1 0 0
+  0003 [linha 0] JMP        -> 7
+  0004 [linha 0] SELF       R1 R0 K('launchBird')
+  0005 [linha 0] CALL       R1 args=1 results=0
+  0006 [linha 0] JMP        -> 9
+  0007 [linha 0] SELF       R1 R0 K('cancelBirdDrag')
+  0008 [linha 0] CALL       R1 args=1 results=0
+  0009 [linha 0] RETURN     0 1 0
+  constantes: 0='isStretchedEnoughToShootBird', 1='launchBird', 2='cancelBirdDrag'
+
+== função principal/proto#40 (linha 491-496, 3 parâmetros, 1 upvalues) ==
+  0000 [linha 0] EQ         1 R1 K(None)
+  0001 [linha 0] JMP        -> 3
+  0002 [linha 0] SETUPVAL   1 0 0
+  0003 [linha 0] SELF       R3 R0 K('launchBird')
+  0004 [linha 0] TESTSET    5 2 1
+  0005 [linha 0] JMP        -> 9
+  0006 [linha 0] NEWTABLE   5 0 2
+  0007 [linha 0] SETTABLE   R5 K('x') K(1)
+  0008 [linha 0] SETTABLE   R5 K('y') K(1)
+  0009 [linha 0] CALL       R3 args=2 results=0
+  0010 [linha 0] RETURN     0 1 0
+  constantes: 0=None, 1='launchBird', 2='x', 3=1, 4='y'
+
+== função principal/proto#41 (linha 501-525, 2 parâmetros, 2 upvalues) ==
+  0000 [linha 0] TEST       1 0 0
+  0001 [linha 0] JMP        -> 8
+  0002 [linha 0] GETGLOBAL  R3 _G['vLength']
+  0003 [linha 0] GETTABLE   R4 R1 K('x')
+  0004 [linha 0] GETTABLE   R5 R1 K('y')
+  0005 [linha 0] CALL       R3 args=2 results=1
+  0006 [linha 0] MOVE       2 3 0
+  0007 [linha 0] JMP        -> 14
+  0008 [linha 0] SELF       R3 R0 K('getVectorToRestPosition')
+  0009 [linha 0] CALL       R3 args=1 results=1
+  0010 [linha 0] MOVE       1 3 0
+  0011 [linha 0] SELF       R3 R0 K('getDistanceToRestPosition')
+  0012 [linha 0] CALL       R3 args=1 results=1
+  0013 [linha 0] MOVE       2 3 0
+  0014 [linha 0] GETGLOBAL  R3 _G['eagleBaitLaunched']
+  0015 [linha 0] EQ         1 R3 K(True)
+  0016 [linha 0] JMP        -> 26
+  0017 [linha 0] GETGLOBAL  R3 _G['g_special_game_mode']
+  0018 [linha 0] TEST       3 0 1
+  0019 [linha 0] JMP        -> 26
+  0020 [linha 0] GETTABLE   R3 R1 K('x')
+  0021 [linha 0] LT         0 R3 K(0)
+  0022 [linha 0] JMP        -> 26
+  0023 [linha 0] GETGLOBAL  R3 _G['settingsWrapper']
+  0024 [linha 0] SELF       R3 R3 K('incrementBackwardsBirdCount')
+  0025 [linha 0] CALL       R3 args=1 results=0
+  0026 [linha 0] GETGLOBAL  R3 _G['settingsWrapper']
+  0027 [linha 0] SELF       R3 R3 K('incrementBirdsShot')
+  0028 [linha 0] CALL       R3 args=1 results=0
+  0029 [linha 0] SELF       R3 R0 K('getStretchFactor')
+  0030 [linha 0] CALL       R3 args=1 results=1
+  0031 [linha 0] GETGLOBAL  R4 _G['getObjectDefinition']
+  0032 [linha 0] GETUPVAL   5 0 0
+  0033 [linha 0] GETTABLE   R5 R5 K('name')
+  0034 [linha 0] CALL       R4 args=1 results=1
+  0035 [linha 0] GETTABLE   R4 R4 K('slingshotLaunchForce')
+  0036 [linha 0] TEST       4 0 1
+  0037 [linha 0] JMP        -> 39
+  0038 [linha 0] GETGLOBAL  R4 _G['defaultForce']
+  0039 [linha 0] UNM        4 4 0
+  0040 [linha 0] GETGLOBAL  R5 _G['physicsScale']
+  0041 [linha 0] MUL        4 R4 R5
+  0042 [linha 0] GETUPVAL   5 0 0
+  0043 [linha 0] GETTABLE   R5 R5 K('mass')
+  0044 [linha 0] MUL        4 R4 R5
+  0045 [linha 0] SELF       R5 R0 K('getSlingshotPower')
+  0046 [linha 0] CALL       R5 args=1 results=1
+  0047 [linha 0] MUL        4 R4 R5
+  0048 [linha 0] GETTABLE   R5 R1 K('x')
+  0049 [linha 0] DIV        5 R5 R2
+  0050 [linha 0] MUL        5 R5 R4
+  0051 [linha 0] MUL        5 R5 R3
+  0052 [linha 0] GETTABLE   R6 R1 K('y')
+  0053 [linha 0] DIV        6 R6 R2
+  0054 [linha 0] MUL        6 R6 R4
+  0055 [linha 0] MUL        6 R6 R3
+  0056 [linha 0] SELF       R7 R0 K('launchBirdWithImpulse')
+  0057 [linha 0] SELF       R9 R0 K('getRubberBandPosition')
+  0058 [linha 0] CALL       R9 args=1 results=1
+  0059 [linha 0] GETUPVAL   10 1 0
+  0060 [linha 0] SELF       R10 R10 K('new')
+  0061 [linha 0] MOVE       12 5 0
+  0062 [linha 0] MOVE       13 6 0
+  0063 [linha 0] CALL       R10 args=3 results=-1
+  0064 [linha 0] CALL       R7 args=-1 results=0
+  0065 [linha 0] RETURN     0 1 0
+  constantes: 0='vLength', 1='x', 2='y', 3='getVectorToRestPosition', 4='getDistanceToRestPosition', 5='eagleBaitLaunched', 6=True, 7='g_special_game_mode', 8=0, 9='settingsWrapper', 10='incrementBackwardsBirdCount', 11='incrementBirdsShot', 12='getStretchFactor', 13='getObjectDefinition', 14='name', 15='slingshotLaunchForce', 16='defaultForce', 17='physicsScale', 18='mass', 19='getSlingshotPower', 20='launchBirdWithImpulse', 21='getRubberBandPosition', 22='new'
+
+== função principal/proto#42 (linha 527-614, 3 parâmetros, 2 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['setPosition']
+  0001 [linha 0] GETUPVAL   4 0 0
+  0002 [linha 0] GETTABLE   R4 R4 K('name')
+  0003 [linha 0] GETTABLE   R5 R1 K('x')
+  0004 [linha 0] GETTABLE   R6 R1 K('y')
+  0005 [linha 0] CALL       R3 args=3 results=0
+  0006 [linha 0] GETGLOBAL  R3 _G['setVelocity']
+  0007 [linha 0] GETUPVAL   4 0 0
+  0008 [linha 0] GETTABLE   R4 R4 K('name')
+  0009 [linha 0] LOADK      R5 K(0)
+  0010 [linha 0] LOADK      R6 K(0)
+  0011 [linha 0] CALL       R3 args=3 results=0
+  0012 [linha 0] GETGLOBAL  R3 _G['eventManager']
+  0013 [linha 0] SELF       R3 R3 K('notify')
+  0014 [linha 0] NEWTABLE   5 0 5
+  0015 [linha 0] GETGLOBAL  R6 _G['events']
+  0016 [linha 0] GETTABLE   R6 R6 K('EID_BIRD_SHOT')
+  0017 [linha 0] SETTABLE   R5 K('id') R6
+  0018 [linha 0] GETGLOBAL  R6 _G['settingsWrapper']
+  0019 [linha 0] SELF       R6 R6 K('getBirdsShot')
+  0020 [linha 0] CALL       R6 args=1 results=1
+  0021 [linha 0] SETTABLE   R5 K('birdsShooted') R6
+  0022 [linha 0] GETGLOBAL  R6 _G['settingsWrapper']
+  0023 [linha 0] SELF       R6 R6 K('getBackwardsBirdCount')
+  0024 [linha 0] CALL       R6 args=1 results=1
+  0025 [linha 0] SETTABLE   R5 K('backwardsBirdCount') R6
+  0026 [linha 0] SETTABLE   R5 K('launchImpulse') R2
+  0027 [linha 0] SETTABLE   R5 K('launchPosition') R1
+  0028 [linha 0] CALL       R3 args=2 results=0
+  0029 [linha 0] GETGLOBAL  R3 _G['applyImpulse']
+  0030 [linha 0] GETUPVAL   4 0 0
+  0031 [linha 0] GETTABLE   R4 R4 K('name')
+  0032 [linha 0] GETTABLE   R5 R2 K('x')
+  0033 [linha 0] GETTABLE   R6 R2 K('y')
+  0034 [linha 0] GETUPVAL   7 0 0
+  0035 [linha 0] GETTABLE   R7 R7 K('x')
+  0036 [linha 0] GETUPVAL   8 0 0
+  0037 [linha 0] GETTABLE   R8 R8 K('y')
+  0038 [linha 0] CALL       R3 args=5 results=0
+  0039 [linha 0] GETUPVAL   3 0 0
+  0040 [linha 0] GETTABLE   R4 R2 K('x')
+  0041 [linha 0] SETTABLE   R3 K('startImpulseX') R4
+  0042 [linha 0] GETUPVAL   3 0 0
+  0043 [linha 0] GETTABLE   R4 R2 K('y')
+  0044 [linha 0] SETTABLE   R3 K('startImpulseY') R4
+  0045 [linha 0] GETGLOBAL  R3 _G['g_level_scripts']
+  0046 [linha 0] GETGLOBAL  R4 _G['levelName']
+  0047 [linha 0] GETTABLE   R3 R3 R4
+  0048 [linha 0] TEST       3 0 0
+  0049 [linha 0] JMP        -> 62
+  0050 [linha 0] GETGLOBAL  R3 _G['g_level_scripts']
+  0051 [linha 0] GETGLOBAL  R4 _G['levelName']
+  0052 [linha 0] GETTABLE   R3 R3 R4
+  0053 [linha 0] GETTABLE   R3 R3 K('onBirdShot')
+  0054 [linha 0] TEST       3 0 0
+  0055 [linha 0] JMP        -> 62
+  0056 [linha 0] GETGLOBAL  R3 _G['g_level_scripts']
+  0057 [linha 0] GETGLOBAL  R4 _G['levelName']
+  0058 [linha 0] GETTABLE   R3 R3 R4
+  0059 [linha 0] GETTABLE   R3 R3 K('onBirdShot')
+  0060 [linha 0] GETUPVAL   4 0 0
+  0061 [linha 0] CALL       R3 args=1 results=0
+  0062 [linha 0] GETUPVAL   3 0 0
+  0063 [linha 0] SETGLOBAL  R3 _G['flyingBird']
+  0064 [linha 0] GETGLOBAL  R3 _G['getObjectDefinition']
+  0065 [linha 0] GETGLOBAL  R4 _G['flyingBird']
+  0066 [linha 0] GETTABLE   R4 R4 K('name')
+  0067 [linha 0] CALL       R3 args=1 results=1
+  0068 [linha 0] GETGLOBAL  R4 _G['_G']
+  0069 [linha 0] GETTABLE   R4 R4 K('getfenv')
+  0070 [linha 0] LOADK      R5 K(1)
+  0071 [linha 0] CALL       R4 args=1 results=1
+  0072 [linha 0] GETTABLE   R5 R3 K('onBirdShot')
+  0073 [linha 0] TEST       5 0 0
+  0074 [linha 0] JMP        -> 79
+  0075 [linha 0] GETTABLE   R5 R3 K('onBirdShot')
+  0076 [linha 0] GETTABLE   R5 R4 R5
+  0077 [linha 0] GETGLOBAL  R6 _G['flyingBird']
+  0078 [linha 0] CALL       R5 args=1 results=0
+  0079 [linha 0] LOADK      R5 K(0)
+  0080 [linha 0] SETGLOBAL  R5 _G['extraTutorialTimer']
+  0081 [linha 0] GETUPVAL   5 0 0
+  0082 [linha 0] SETTABLE   R5 K('shot') K(True)
+  0083 [linha 0] GETUPVAL   5 0 0
+  0084 [linha 0] SETTABLE   R5 K('hasCollided') K(False)
+  0085 [linha 0] LOADBOOL   R5 True
+  0086 [linha 0] SETGLOBAL  R5 _G['birdSpecialtyAvailable']
+  0087 [linha 0] LOADBOOL   R5 True
+  0088 [linha 0] SETGLOBAL  R5 _G['hasMovingObjectsAboveTolerance']
+  0089 [linha 0] LOADBOOL   R5 False
+  0090 [linha 0] SETUPVAL   5 1 0
+  0091 [linha 0] LOADBOOL   R5 False
+  0092 [linha 0] SETGLOBAL  R5 _G['birdReady']
+  0093 [linha 0] LOADBOOL   R5 True
+  0094 [linha 0] SETGLOBAL  R5 _G['birdFired']
+  0095 [linha 0] GETGLOBAL  R5 _G['birdsShot']
+  0096 [linha 0] ADD        5 R5 K(1)
+  0097 [linha 0] SETGLOBAL  R5 _G['birdsShot']
+  0098 [linha 0] GETTABLE   R5 R0 K('birdReloadDelay')
+  0099 [linha 0] SETTABLE   R0 K('nextBirdTimer') R5
+  0100 [linha 0] LOADNIL    5 5 0
+  0101 [linha 0] SETGLOBAL  R5 _G['currentBirdName']
+  0102 [linha 0] GETGLOBAL  R5 _G['birdsShot']
+  0103 [linha 0] GETGLOBAL  R6 _G['birdCount']
+  0104 [linha 0] EQ         0 R5 R6
+  0105 [linha 0] JMP        -> 117
+  0106 [linha 0] GETGLOBAL  R5 _G['time']
+  0107 [linha 0] SETGLOBAL  R5 _G['lastScoreTime']
+  0108 [linha 0] GETGLOBAL  R5 _G['score']
+  0109 [linha 0] SETGLOBAL  R5 _G['oldScore']
+  0110 [linha 0] GETGLOBAL  R5 _G['eventManager']
+  0111 [linha 0] SELF       R5 R5 K('notify')
+  0112 [linha 0] NEWTABLE   7 0 1
+  0113 [linha 0] GETGLOBAL  R8 _G['events']
+  0114 [linha 0] GETTABLE   R8 R8 K('EID_ALL_BIRDS_SHOT')
+  0115 [linha 0] SETTABLE   R7 K('id') R8
+  0116 [linha 0] CALL       R5 args=2 results=0
+  0117 [linha 0] NEWTABLE   5 0 0
+  0118 [linha 0] SETGLOBAL  R5 _G['otherBirds']
+  0119 [linha 0] GETGLOBAL  R5 _G['getObjectDefinition']
+  0120 [linha 0] GETGLOBAL  R6 _G['flyingBird']
+  0121 [linha 0] GETTABLE   R6 R6 K('name')
+  0122 [linha 0] CALL       R5 args=1 results=1
+  0123 [linha 0] GETTABLE   R5 R5 K('spriteFlying')
+  0124 [linha 0] TEST       5 0 0
+  0125 [linha 0] JMP        -> 143
+  0126 [linha 0] GETGLOBAL  R5 _G['flyingBird']
+  0127 [linha 0] GETTABLE   R5 R5 K('overrideDrawing')
+  0128 [linha 0] TEST       5 0 1
+  0129 [linha 0] JMP        -> 143
+  0130 [linha 0] GETGLOBAL  R5 _G['flyingBird']
+  0131 [linha 0] GETGLOBAL  R6 _G['getObjectDefinition']
+  0132 [linha 0] GETGLOBAL  R7 _G['flyingBird']
+  0133 [linha 0] GETTABLE   R7 R7 K('name')
+  0134 [linha 0] CALL       R6 args=1 results=1
+  0135 [linha 0] GETTABLE   R6 R6 K('spriteFlying')
+  0136 [linha 0] SETTABLE   R5 K('sprite') R6
+  0137 [linha 0] GETGLOBAL  R5 _G['setSprite']
+  0138 [linha 0] GETGLOBAL  R6 _G['flyingBird']
+  0139 [linha 0] GETTABLE   R6 R6 K('name')
+  0140 [linha 0] GETGLOBAL  R7 _G['flyingBird']
+  0141 [linha 0] GETTABLE   R7 R7 K('sprite')
+  0142 [linha 0] CALL       R5 args=2 results=0
+  0143 [linha 0] SELF       R5 R0 K('attachParticleSpawnersToShotBird')
+  0144 [linha 0] GETUPVAL   7 0 0
+  0145 [linha 0] CALL       R5 args=2 results=0
+  0146 [linha 0] GETGLOBAL  R5 _G['getObjectDefinition']
+  0147 [linha 0] GETUPVAL   6 0 0
+  0148 [linha 0] GETTABLE   R6 R6 K('name')
+  0149 [linha 0] CALL       R5 args=1 results=1
+  0150 [linha 0] GETTABLE   R5 R5 K('launchSound')
+  0151 [linha 0] EQ         1 R5 K(None)
+  0152 [linha 0] JMP        -> 166
+  0153 [linha 0] GETGLOBAL  R5 _G['playAudio']
+  0154 [linha 0] GETGLOBAL  R6 _G['getAudioName']
+  0155 [linha 0] GETGLOBAL  R7 _G['getObjectDefinition']
+  0156 [linha 0] GETUPVAL   8 0 0
+  0157 [linha 0] GETTABLE   R8 R8 K('name')
+  0158 [linha 0] CALL       R7 args=1 results=1
+  0159 [linha 0] GETTABLE   R7 R7 K('launchSound')
+  0160 [linha 0] CALL       R6 args=1 results=1
+  0161 [linha 0] LOADK      R7 K(1)
+  0162 [linha 0] LOADBOOL   R8 False
+  0163 [linha 0] CALL       R5 args=3 results=0
+  0164 [linha 0] SELF       R5 R0 K('playSlingshotLaunchSound')
+  0165 [linha 0] CALL       R5 args=1 results=0
+  0166 [linha 0] GETUPVAL   5 0 0
+  0167 [linha 0] GETTABLE   R5 R5 K('gameObjectScript')
+  0168 [linha 0] TEST       5 0 0
+  0169 [linha 0] JMP        -> 178
+  0170 [linha 0] GETUPVAL   5 0 0
+  0171 [linha 0] GETTABLE   R5 R5 K('gameObjectScript')
+  0172 [linha 0] SELF       R5 R5 K('onLaunch')
+  0173 [linha 0] GETUPVAL   7 0 0
+  0174 [linha 0] GETTABLE   R7 R7 K('mass')
+  0175 [linha 0] DIV        7 K(1) R7
+  0176 [linha 0] MUL        7 R7 R2
+  0177 [linha 0] CALL       R5 args=2 results=0
+  0178 [linha 0] GETUPVAL   5 0 0
+  0179 [linha 0] GETUPVAL   6 0 0
+  0180 [linha 0] GETTABLE   R6 R6 K('mass')
+  0181 [linha 0] DIV        6 K(1) R6
+  0182 [linha 0] MUL        6 R6 R2
+  0183 [linha 0] SETTABLE   R5 K('launchVelocity') R6
+  0184 [linha 0] LOADNIL    5 5 0
+  0185 [linha 0] SETUPVAL   5 0 0
+  0186 [linha 0] GETGLOBAL  R5 _G['isLeagueMode']
+  0187 [linha 0] CALL       R5 args=0 results=1
+  0188 [linha 0] TEST       5 0 0
+  0189 [linha 0] JMP        -> 197
+  0190 [linha 0] GETGLOBAL  R5 _G['stickerBook']
+  0191 [linha 0] TEST       5 0 0
+  0192 [linha 0] JMP        -> 197
+  0193 [linha 0] GETGLOBAL  R5 _G['stickerBook']
+  0194 [linha 0] SELF       R5 R5 K('addScore')
+  0195 [linha 0] LOADK      R7 K('hot_shot')
+  0196 [linha 0] CALL       R5 args=2 results=0
+  0197 [linha 0] RETURN     0 1 0
+  constantes: 0='setPosition', 1='name', 2='x', 3='y', 4='setVelocity', 5=0, 6='eventManager', 7='notify', 8='id', 9='events', 10='EID_BIRD_SHOT', 11='birdsShooted', 12='settingsWrapper', 13='getBirdsShot', 14='backwardsBirdCount', 15='getBackwardsBirdCount', 16='launchImpulse', 17='launchPosition', 18='applyImpulse', 19='startImpulseX', 20='startImpulseY', 21='g_level_scripts', 22='levelName', 23='onBirdShot', 24='flyingBird', 25='getObjectDefinition', 26='_G', 27='getfenv', 28=1, 29='extraTutorialTimer', 30='shot', 31=True, 32='hasCollided', 33=False, 34='birdSpecialtyAvailable', 35='hasMovingObjectsAboveTolerance', 36='birdReady', 37='birdFired', 38='birdsShot', 39='nextBirdTimer', 40='birdReloadDelay', 41='currentBirdName', 42='birdCount', 43='lastScoreTime', 44='time', 45='oldScore', 46='score', 47='EID_ALL_BIRDS_SHOT', 48='otherBirds', 49='spriteFlying', 50='overrideDrawing', 51='sprite', 52='setSprite', 53='attachParticleSpawnersToShotBird', 54='launchSound', 55=None, 56='playAudio', 57='getAudioName', 58='playSlingshotLaunchSound', 59='gameObjectScript', 60='onLaunch', 61='mass', 62='launchVelocity', 63='isLeagueMode', 64='stickerBook', 65='addScore', 66='hot_shot'
+
+== função principal/proto#43 (linha 616-671, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] LOADBOOL   R2 False
+  0001 [linha 0] LOADBOOL   R3 False
+  0002 [linha 0] GETGLOBAL  R4 _G['g_powerups_enabled']
+  0003 [linha 0] TEST       4 0 0
+  0004 [linha 0] JMP        -> 14
+  0005 [linha 0] GETGLOBAL  R4 _G['powerupManager']
+  0006 [linha 0] SELF       R4 R4 K('hasPowerupBeenUsedInLevel')
+  0007 [linha 0] LOADK      R6 K('kingsling')
+  0008 [linha 0] CALL       R4 args=2 results=1
+  0009 [linha 0] MOVE       2 4 0
+  0010 [linha 0] GETTABLE   R4 R1 K('usedPowerPotion')
+  0011 [linha 0] TESTSET    3 4 1
+  0012 [linha 0] JMP        -> 14
+  0013 [linha 0] LOADBOOL   R3 False
+  0014 [linha 0] SETTABLE   R1 K('shotWithKingSling') R2
+  0015 [linha 0] SETTABLE   R1 K('shotWithPowerPotion') R3
+  0016 [linha 0] GETTABLE   R4 R1 K('name')
+  0017 [linha 0] NEWTABLE   5 0 7
+  0018 [linha 0] CLOSURE    R6 proto#0
+  0019 [linha 0] MOVE       0 4 0
+  0020 [linha 0] SETTABLE   R5 K('positionFunction') R6
+  0021 [linha 0] CLOSURE    R6 proto#1
+  0022 [linha 0] SETTABLE   R5 K('isActive') R6
+  0023 [linha 0] SETTABLE   R5 K('timeBetweenSpawns') K(0.025)
+  0024 [linha 0] SETTABLE   R5 K('spawnAmount') K(1)
+  0025 [linha 0] SETTABLE   R5 K('ignoreLimits') K(False)
+  0026 [linha 0] SETTABLE   R5 K('startImmediately') K(True)
+  0027 [linha 0] SETTABLE   R5 K('menu') K(False)
+  0028 [linha 0] GETTABLE   R6 R1 K('shotWithPowerPotion')
+  0029 [linha 0] TEST       6 0 0
+  0030 [linha 0] JMP        -> 63
+  0031 [linha 0] GETGLOBAL  R6 _G['deepCopy']
+  0032 [linha 0] MOVE       7 5 0
+  0033 [linha 0] CALL       R6 args=1 results=1
+  0034 [linha 0] LOADK      R7 K('PowerPotionTrailSpawner_')
+  0035 [linha 0] MOVE       8 4 0
+  0036 [linha 0] CONCAT     7 7 8
+  0037 [linha 0] SETTABLE   R6 K('id') R7
+  0038 [linha 0] SETTABLE   R6 K('particleDefinition') K('powerPotionTrail')
+  0039 [linha 0] CLOSURE    R7 proto#2
+  0040 [linha 0] MOVE       0 4 0
+  0041 [linha 0] SETTABLE   R6 K('shouldBeRemoved') R7
+  0042 [linha 0] GETGLOBAL  R7 _G['ParticleSpawner']
+  0043 [linha 0] SELF       R7 R7 K('new')
+  0044 [linha 0] MOVE       9 6 0
+  0045 [linha 0] CALL       R7 args=2 results=1
+  0046 [linha 0] GETGLOBAL  R8 _G['deepCopy']
+  0047 [linha 0] GETTABLE   R9 R1 K('gameObjectScript')
+  0048 [linha 0] SELF       R9 R9 K('get')
+  0049 [linha 0] LOADK      R11 K('particles')
+  0050 [linha 0] CALL       R9 args=2 results=-1
+  0051 [linha 0] CALL       R8 args=-1 results=1
+  0052 [linha 0] GETTABLE   R9 R8 K('collision')
+  0053 [linha 0] GETTABLE   R9 R9 K('smokeBuff')
+  0054 [linha 0] SETTABLE   R9 K('definition') K('smokeBuffBirdsPurple')
+  0055 [linha 0] GETTABLE   R9 R8 K('removal')
+  0056 [linha 0] GETTABLE   R9 R9 K('smokeBuff')
+  0057 [linha 0] SETTABLE   R9 K('definition') K('smokeBuffBirdsPurple')
+  0058 [linha 0] GETTABLE   R9 R1 K('gameObjectScript')
+  0059 [linha 0] SELF       R9 R9 K('set')
+  0060 [linha 0] LOADK      R11 K('particles')
+  0061 [linha 0] MOVE       12 8 0
+  0062 [linha 0] CALL       R9 args=3 results=0
+  0063 [linha 0] GETTABLE   R6 R1 K('shotWithKingSling')
+  0064 [linha 0] TEST       6 0 0
+  0065 [linha 0] JMP        -> 81
+  0066 [linha 0] GETGLOBAL  R6 _G['deepCopy']
+  0067 [linha 0] MOVE       7 5 0
+  0068 [linha 0] CALL       R6 args=1 results=1
+  0069 [linha 0] LOADK      R7 K('KingSlingTrailSpawner_')
+  0070 [linha 0] MOVE       8 4 0
+  0071 [linha 0] CONCAT     7 7 8
+  0072 [linha 0] SETTABLE   R6 K('id') R7
+  0073 [linha 0] SETTABLE   R6 K('particleDefinition') K('superSlingTrail')
+  0074 [linha 0] CLOSURE    R7 proto#3
+  0075 [linha 0] MOVE       0 4 0
+  0076 [linha 0] SETTABLE   R6 K('shouldBeRemoved') R7
+  0077 [linha 0] GETGLOBAL  R7 _G['ParticleSpawner']
+  0078 [linha 0] SELF       R7 R7 K('new')
+  0079 [linha 0] MOVE       9 6 0
+  0080 [linha 0] CALL       R7 args=2 results=1
+  0081 [linha 0] RETURN     0 1 0
+  constantes: 0='g_powerups_enabled', 1='powerupManager', 2='hasPowerupBeenUsedInLevel', 3='kingsling', 4='usedPowerPotion', 5='shotWithKingSling', 6='shotWithPowerPotion', 7='name', 8='positionFunction', 9='isActive', 10='timeBetweenSpawns', 11=0.025, 12='spawnAmount', 13=1, 14='ignoreLimits', 15=False, 16='startImmediately', 17=True, 18='menu', 19='deepCopy', 20='id', 21='PowerPotionTrailSpawner_', 22='particleDefinition', 23='powerPotionTrail', 24='shouldBeRemoved', 25='ParticleSpawner', 26='new', 27='gameObjectScript', 28='get', 29='particles', 30='collision', 31='smokeBuff', 32='definition', 33='smokeBuffBirdsPurple', 34='removal', 35='set', 36='KingSlingTrailSpawner_', 37='superSlingTrail'
+
+== função principal/proto#43/proto#0 (linha 630-635, 0 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['objects']
+  0001 [linha 0] GETTABLE   R0 R0 K('world')
+  0002 [linha 0] GETUPVAL   1 0 0
+  0003 [linha 0] GETTABLE   R0 R0 R1
+  0004 [linha 0] GETGLOBAL  R1 _G['_G']
+  0005 [linha 0] GETTABLE   R1 R1 K('math')
+  0006 [linha 0] GETTABLE   R1 R1 K('random')
+  0007 [linha 0] CALL       R1 args=0 results=1
+  0008 [linha 0] MUL        1 R1 K(2)
+  0009 [linha 0] SUB        1 R1 K(1)
+  0010 [linha 0] GETTABLE   R2 R0 K('radius')
+  0011 [linha 0] MUL        1 R1 R2
+  0012 [linha 0] GETGLOBAL  R2 _G['_G']
+  0013 [linha 0] GETTABLE   R2 R2 K('math')
+  0014 [linha 0] GETTABLE   R2 R2 K('random')
+  0015 [linha 0] CALL       R2 args=0 results=1
+  0016 [linha 0] MUL        2 R2 K(2)
+  0017 [linha 0] SUB        2 R2 K(1)
+  0018 [linha 0] GETTABLE   R3 R0 K('radius')
+  0019 [linha 0] MUL        2 R2 R3
+  0020 [linha 0] GETGLOBAL  R3 _G['physicsToWorldTransform']
+  0021 [linha 0] GETTABLE   R4 R0 K('x')
+  0022 [linha 0] ADD        4 R4 R1
+  0023 [linha 0] GETTABLE   R5 R0 K('y')
+  0024 [linha 0] ADD        5 R5 R2
+  0025 [linha 0] TAILCALL   3 3 0
+  0026 [linha 0] RETURN     3 0 0
+  0027 [linha 0] RETURN     0 1 0
+  constantes: 0='objects', 1='world', 2='_G', 3='math', 4='random', 5=2, 6=1, 7='radius', 8='physicsToWorldTransform', 9='x', 10='y'
+
+== função principal/proto#43/proto#1 (linha 636-638, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['isPhysicsEnabled']
+  0001 [linha 0] TAILCALL   0 1 0
+  0002 [linha 0] RETURN     0 0 0
+  0003 [linha 0] RETURN     0 1 0
+  constantes: 0='isPhysicsEnabled'
+
+== função principal/proto#43/proto#2 (linha 649-652, 0 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['objects']
+  0001 [linha 0] GETTABLE   R0 R0 K('world')
+  0002 [linha 0] GETUPVAL   1 0 0
+  0003 [linha 0] GETTABLE   R0 R0 R1
+  0004 [linha 0] TEST       0 0 0
+  0005 [linha 0] JMP        -> 13
+  0006 [linha 0] GETTABLE   R1 R0 K('hasCollided')
+  0007 [linha 0] TEST       1 0 1
+  0008 [linha 0] JMP        -> 14
+  0009 [linha 0] GETTABLE   R1 R0 K('shotWithPowerPotion')
+  0010 [linha 0] NOT        1 1 0
+  0011 [linha 0] JMP        -> 14
+  0012 [linha 0] LOADBOOL   R1 False
+  0013 [linha 0] LOADBOOL   R1 True
+  0014 [linha 0] RETURN     1 2 0
+  0015 [linha 0] RETURN     0 1 0
+  constantes: 0='objects', 1='world', 2='hasCollided', 3='shotWithPowerPotion'
+
+== função principal/proto#43/proto#3 (linha 665-668, 0 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['objects']
+  0001 [linha 0] GETTABLE   R0 R0 K('world')
+  0002 [linha 0] GETUPVAL   1 0 0
+  0003 [linha 0] GETTABLE   R0 R0 R1
+  0004 [linha 0] TEST       0 0 0
+  0005 [linha 0] JMP        -> 13
+  0006 [linha 0] GETTABLE   R1 R0 K('hasCollided')
+  0007 [linha 0] TEST       1 0 1
+  0008 [linha 0] JMP        -> 14
+  0009 [linha 0] GETTABLE   R1 R0 K('shotWithKingSling')
+  0010 [linha 0] NOT        1 1 0
+  0011 [linha 0] JMP        -> 14
+  0012 [linha 0] LOADBOOL   R1 False
+  0013 [linha 0] LOADBOOL   R1 True
+  0014 [linha 0] RETURN     1 2 0
+  0015 [linha 0] RETURN     0 1 0
+  constantes: 0='objects', 1='world', 2='hasCollided', 3='shotWithKingSling'
+
+== função principal/proto#44 (linha 673-679, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] EQ         1 R1 K(None)
+  0001 [linha 0] JMP        -> 8
+  0002 [linha 0] GETGLOBAL  R2 _G['_G']
+  0003 [linha 0] GETTABLE   R2 R2 K('type')
+  0004 [linha 0] MOVE       3 1 0
+  0005 [linha 0] CALL       R2 args=1 results=1
+  0006 [linha 0] EQ         1 R2 K('function')
+  0007 [linha 0] JMP        -> 12
+  0008 [linha 0] CLOSURE    R2 proto#0
+  0009 [linha 0] MOVE       0 0 0
+  0010 [linha 0] SETTABLE   R0 K('reloadBirdFunc') R2
+  0011 [linha 0] JMP        -> 13
+  0012 [linha 0] SETTABLE   R0 K('reloadBirdFunc') R1
+  0013 [linha 0] RETURN     0 1 0
+  constantes: 0=None, 1='_G', 2='type', 3='function', 4='reloadBirdFunc'
+
+== função principal/proto#44/proto#0 (linha 675-675, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] SELF       R1 R1 K('defaultAnimateBirdToSlingShot')
+  0002 [linha 0] MOVE       3 0 0
+  0003 [linha 0] CALL       R1 args=2 results=0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='defaultAnimateBirdToSlingShot'
+
+== função principal/proto#45 (linha 684-693, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R2 R0 K('updateKeepingBirdInSlingshot')
+  0001 [linha 0] MOVE       4 1 0
+  0002 [linha 0] CALL       R2 args=2 results=0
+  0003 [linha 0] SELF       R2 R0 K('updateBirdReload')
+  0004 [linha 0] MOVE       4 1 0
+  0005 [linha 0] CALL       R2 args=2 results=0
+  0006 [linha 0] GETTABLE   R2 R0 K('slingshot')
+  0007 [linha 0] SELF       R2 R2 K('update')
+  0008 [linha 0] MOVE       4 1 0
+  0009 [linha 0] CALL       R2 args=2 results=0
+  0010 [linha 0] SELF       R2 R0 K('updateSlingShotTransition')
+  0011 [linha 0] MOVE       4 1 0
+  0012 [linha 0] CALL       R2 args=2 results=0
+  0013 [linha 0] GETGLOBAL  R2 _G['g_useProtos']
+  0014 [linha 0] TEST       2 0 0
+  0015 [linha 0] JMP        -> 19
+  0016 [linha 0] SELF       R2 R0 K('updateCrane')
+  0017 [linha 0] MOVE       4 1 0
+  0018 [linha 0] CALL       R2 args=2 results=0
+  0019 [linha 0] RETURN     0 1 0
+  constantes: 0='updateKeepingBirdInSlingshot', 1='updateBirdReload', 2='slingshot', 3='update', 4='updateSlingShotTransition', 5='g_useProtos', 6='updateCrane'
+
+== função principal/proto#46 (linha 695-721, 2 parâmetros, 2 upvalues) ==
+  0000 [linha 0] NEWTABLE   2 0 2
+  0001 [linha 0] GETUPVAL   3 0 0
+  0002 [linha 0] GETTABLE   R3 R3 K('x')
+  0003 [linha 0] ADD        3 R3 K(2)
+  0004 [linha 0] SETTABLE   R2 K('x') R3
+  0005 [linha 0] GETTABLE   R3 R0 K('cranePositionY')
+  0006 [linha 0] ADD        3 R3 K(10)
+  0007 [linha 0] SETTABLE   R2 K('y') R3
+  0008 [linha 0] NEWTABLE   3 0 2
+  0009 [linha 0] GETGLOBAL  R4 _G['cursorPhysics']
+  0010 [linha 0] GETTABLE   R4 R4 K('x')
+  0011 [linha 0] SETTABLE   R3 K('x') R4
+  0012 [linha 0] GETGLOBAL  R4 _G['cursorPhysics']
+  0013 [linha 0] GETTABLE   R4 R4 K('y')
+  0014 [linha 0] SETTABLE   R3 K('y') R4
+  0015 [linha 0] GETGLOBAL  R4 _G['distance']
+  0016 [linha 0] GETTABLE   R5 R2 K('x')
+  0017 [linha 0] GETTABLE   R6 R2 K('y')
+  0018 [linha 0] GETTABLE   R7 R3 K('x')
+  0019 [linha 0] GETTABLE   R8 R3 K('y')
+  0020 [linha 0] CALL       R4 args=4 results=1
+  0021 [linha 0] GETGLOBAL  R5 _G['keyHold']
+  0022 [linha 0] GETTABLE   R5 R5 K('LBUTTON')
+  0023 [linha 0] TEST       5 0 1
+  0024 [linha 0] JMP        -> 29
+  0025 [linha 0] GETGLOBAL  R5 _G['keyPressed']
+  0026 [linha 0] GETTABLE   R5 R5 K('LBUTTON')
+  0027 [linha 0] TEST       5 0 0
+  0028 [linha 0] JMP        -> 33
+  0029 [linha 0] LT         1 R4 K(2)
+  0030 [linha 0] JMP        -> 32
+  0031 [linha 0] LOADBOOL   R5 False
+  0032 [linha 0] LOADBOOL   R5 True
+  0033 [linha 0] SETTABLE   R0 K('craneActive') R5
+  0034 [linha 0] GETGLOBAL  R5 _G['keyReleased']
+  0035 [linha 0] GETTABLE   R5 R5 K('LBUTTON')
+  0036 [linha 0] TEST       5 0 0
+  0037 [linha 0] JMP        -> 39
+  0038 [linha 0] SETTABLE   R0 K('previousCraneVector') K(None)
+  0039 [linha 0] GETTABLE   R5 R0 K('craneActive')
+  0040 [linha 0] TEST       5 0 0
+  0041 [linha 0] JMP        -> 96
+  0042 [linha 0] GETTABLE   R5 R0 K('pos')
+  0043 [linha 0] TEST       5 0 0
+  0044 [linha 0] JMP        -> 96
+  0045 [linha 0] SELF       R5 R0 K('cancelBirdDrag')
+  0046 [linha 0] CALL       R5 args=1 results=0
+  0047 [linha 0] GETTABLE   R5 R3 K('x')
+  0048 [linha 0] GETTABLE   R6 R2 K('x')
+  0049 [linha 0] LT         0 R6 R5
+  0050 [linha 0] JMP        -> 54
+  0051 [linha 0] LOADK      R5 K(0.4)
+  0052 [linha 0] TEST       5 0 1
+  0053 [linha 0] JMP        -> 55
+  0054 [linha 0] LOADK      R5 K(-0.4)
+  0055 [linha 0] GETTABLE   R6 R0 K('craneLiftCumulative')
+  0056 [linha 0] TEST       6 0 1
+  0057 [linha 0] JMP        -> 59
+  0058 [linha 0] LOADK      R6 K(0)
+  0059 [linha 0] ADD        6 R6 R5
+  0060 [linha 0] SETTABLE   R0 K('craneLiftCumulative') R6
+  0061 [linha 0] GETTABLE   R6 R0 K('craneLiftCumulative')
+  0062 [linha 0] GETTABLE   R7 R0 K('craneLimitUp')
+  0063 [linha 0] LT         0 R7 R6
+  0064 [linha 0] JMP        -> 69
+  0065 [linha 0] GETTABLE   R6 R0 K('craneLimitUp')
+  0066 [linha 0] SETTABLE   R0 K('craneLiftCumulative') R6
+  0067 [linha 0] LOADK      R5 K(0)
+  0068 [linha 0] JMP        -> 74
+  0069 [linha 0] GETTABLE   R6 R0 K('craneLiftCumulative')
+  0070 [linha 0] LT         0 R6 K(0)
+  0071 [linha 0] JMP        -> 74
+  0072 [linha 0] SETTABLE   R0 K('craneLiftCumulative') K(0)
+  0073 [linha 0] LOADK      R5 K(0)
+  0074 [linha 0] GETGLOBAL  R6 _G['physicsToWorldTransform']
+  0075 [linha 0] LOADK      R7 K(0)
+  0076 [linha 0] MOVE       8 5 0
+  0077 [linha 0] CALL       R6 args=2 results=2
+  0078 [linha 0] GETTABLE   R8 R0 K('pos')
+  0079 [linha 0] GETTABLE   R9 R0 K('pos')
+  0080 [linha 0] GETTABLE   R9 R9 K('y')
+  0081 [linha 0] SUB        9 R9 R7
+  0082 [linha 0] SETTABLE   R8 K('y') R9
+  0083 [linha 0] GETUPVAL   8 1 0
+  0084 [linha 0] GETUPVAL   9 1 0
+  0085 [linha 0] GETTABLE   R9 R9 K('y')
+  0086 [linha 0] SUB        9 R9 R5
+  0087 [linha 0] SETTABLE   R8 K('y') R9
+  0088 [linha 0] GETUPVAL   8 0 0
+  0089 [linha 0] GETUPVAL   9 0 0
+  0090 [linha 0] GETTABLE   R9 R9 K('y')
+  0091 [linha 0] SUB        9 R9 R5
+  0092 [linha 0] SETTABLE   R8 K('y') R9
+  0093 [linha 0] GETGLOBAL  R8 _G['cameraSystem']
+  0094 [linha 0] SELF       R8 R8 K('stopMovement')
+  0095 [linha 0] CALL       R8 args=1 results=0
+  0096 [linha 0] GETGLOBAL  R5 _G['cameraSystem']
+  0097 [linha 0] SELF       R5 R5 K('setCameraInputEnabled')
+  0098 [linha 0] GETTABLE   R7 R0 K('craneActive')
+  0099 [linha 0] NOT        7 7 0
+  0100 [linha 0] CALL       R5 args=2 results=0
+  0101 [linha 0] RETURN     0 1 0
+  constantes: 0='x', 1=2, 2='y', 3='cranePositionY', 4=10, 5='cursorPhysics', 6='distance', 7='craneActive', 8='keyHold', 9='LBUTTON', 10='keyPressed', 11='keyReleased', 12='previousCraneVector', 13=None, 14='pos', 15='cancelBirdDrag', 16=0.4, 17=-0.4, 18='craneLiftCumulative', 19=0, 20='craneLimitUp', 21='physicsToWorldTransform', 22='cameraSystem', 23='stopMovement', 24='setCameraInputEnabled'
+
+== função principal/proto#47 (linha 724-740, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['birdReady']
+  0001 [linha 0] EQ         0 R2 K(True)
+  0002 [linha 0] JMP        -> 60
+  0003 [linha 0] GETGLOBAL  R2 _G['currentBirdName']
+  0004 [linha 0] EQ         1 R2 K(None)
+  0005 [linha 0] JMP        -> 60
+  0006 [linha 0] SELF       R2 R0 K('getRubberBandPosition')
+  0007 [linha 0] CALL       R2 args=1 results=1
+  0008 [linha 0] GETGLOBAL  R3 _G['setPosition']
+  0009 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0010 [linha 0] GETTABLE   R5 R2 K('x')
+  0011 [linha 0] GETTABLE   R6 R2 K('y')
+  0012 [linha 0] CALL       R3 args=3 results=0
+  0013 [linha 0] GETGLOBAL  R3 _G['setVelocity']
+  0014 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0015 [linha 0] LOADK      R5 K(0)
+  0016 [linha 0] LOADK      R6 K(0)
+  0017 [linha 0] CALL       R3 args=3 results=0
+  0018 [linha 0] GETGLOBAL  R3 _G['setRotation']
+  0019 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0020 [linha 0] LOADK      R5 K(0)
+  0021 [linha 0] CALL       R3 args=2 results=0
+  0022 [linha 0] GETGLOBAL  R3 _G['setAngularVelocity']
+  0023 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0024 [linha 0] LOADK      R5 K(0)
+  0025 [linha 0] CALL       R3 args=2 results=0
+  0026 [linha 0] GETGLOBAL  R3 _G['g_birdHats']
+  0027 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0028 [linha 0] GETTABLE   R3 R3 R4
+  0029 [linha 0] TEST       3 0 0
+  0030 [linha 0] JMP        -> 60
+  0031 [linha 0] GETGLOBAL  R3 _G['g_birdHats']
+  0032 [linha 0] GETGLOBAL  R4 _G['currentBirdName']
+  0033 [linha 0] GETTABLE   R3 R3 R4
+  0034 [linha 0] GETGLOBAL  R4 _G['objects']
+  0035 [linha 0] GETTABLE   R4 R4 K('world')
+  0036 [linha 0] GETTABLE   R5 R3 K('hat')
+  0037 [linha 0] GETTABLE   R4 R4 R5
+  0038 [linha 0] GETGLOBAL  R5 _G['objects']
+  0039 [linha 0] GETTABLE   R5 R5 K('world')
+  0040 [linha 0] GETGLOBAL  R6 _G['currentBirdName']
+  0041 [linha 0] GETTABLE   R5 R5 R6
+  0042 [linha 0] GETGLOBAL  R6 _G['setPosition']
+  0043 [linha 0] GETTABLE   R7 R3 K('hat')
+  0044 [linha 0] GETTABLE   R8 R2 K('x')
+  0045 [linha 0] GETTABLE   R9 R3 K('dx')
+  0046 [linha 0] ADD        8 R8 R9
+  0047 [linha 0] GETTABLE   R9 R2 K('y')
+  0048 [linha 0] GETTABLE   R10 R3 K('dy')
+  0049 [linha 0] ADD        9 R9 R10
+  0050 [linha 0] CALL       R6 args=3 results=0
+  0051 [linha 0] GETGLOBAL  R6 _G['setVelocity']
+  0052 [linha 0] GETTABLE   R7 R3 K('hat')
+  0053 [linha 0] LOADK      R8 K(0)
+  0054 [linha 0] LOADK      R9 K(0)
+  0055 [linha 0] CALL       R6 args=3 results=0
+  0056 [linha 0] GETGLOBAL  R6 _G['setAngularVelocity']
+  0057 [linha 0] GETTABLE   R7 R3 K('hat')
+  0058 [linha 0] LOADK      R8 K(0)
+  0059 [linha 0] CALL       R6 args=2 results=0
+  0060 [linha 0] RETURN     0 1 0
+  constantes: 0='birdReady', 1=True, 2='currentBirdName', 3=None, 4='getRubberBandPosition', 5='setPosition', 6='x', 7='y', 8='setVelocity', 9=0, 10='setRotation', 11='setAngularVelocity', 12='g_birdHats', 13='objects', 14='world', 15='hat', 16='dx', 17='dy'
+
+== função principal/proto#48 (linha 742-747, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R2 R0 K('reloadBirdFunc')
+  0001 [linha 0] EQ         0 R2 K(None)
+  0002 [linha 0] JMP        -> 5
+  0003 [linha 0] SELF       R2 R0 K('setBirdReloadFunction')
+  0004 [linha 0] CALL       R2 args=1 results=0
+  0005 [linha 0] GETTABLE   R2 R0 K('reloadBirdFunc')
+  0006 [linha 0] MOVE       3 1 0
+  0007 [linha 0] CALL       R2 args=1 results=0
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='reloadBirdFunc', 1=None, 2='setBirdReloadFunction'
+
+== função principal/proto#49 (linha 753-853, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['currentBirdIndex']
+  0001 [linha 0] ADD        2 R2 K(1)
+  0002 [linha 0] GETTABLE   R3 R0 K('nextBirdTimer')
+  0003 [linha 0] LT         0 K(0) R3
+  0004 [linha 0] JMP        -> 28
+  0005 [linha 0] GETTABLE   R3 R0 K('nextBirdTimer')
+  0006 [linha 0] SUB        3 R3 R1
+  0007 [linha 0] SETTABLE   R0 K('nextBirdTimer') R3
+  0008 [linha 0] GETTABLE   R3 R0 K('nextBirdTimer')
+  0009 [linha 0] LE         0 R3 K(0)
+  0010 [linha 0] JMP        -> 28
+  0011 [linha 0] GETGLOBAL  R3 _G['getNextBird']
+  0012 [linha 0] MOVE       4 2 0
+  0013 [linha 0] CALL       R3 args=1 results=1
+  0014 [linha 0] EQ         1 R3 K(None)
+  0015 [linha 0] JMP        -> 26
+  0016 [linha 0] GETGLOBAL  R3 _G['birdFired']
+  0017 [linha 0] TEST       3 0 0
+  0018 [linha 0] JMP        -> 28
+  0019 [linha 0] LOADBOOL   R3 False
+  0020 [linha 0] SETGLOBAL  R3 _G['birdFired']
+  0021 [linha 0] LOADBOOL   R3 True
+  0022 [linha 0] SETGLOBAL  R3 _G['fillInNextBird']
+  0023 [linha 0] LOADNIL    3 3 0
+  0024 [linha 0] SETUPVAL   3 0 0
+  0025 [linha 0] JMP        -> 28
+  0026 [linha 0] LOADBOOL   R3 False
+  0027 [linha 0] SETGLOBAL  R3 _G['allowResetToBirdCamera']
+  0028 [linha 0] GETTABLE   R3 R0 K('birdReloadAnimation')
+  0029 [linha 0] GETGLOBAL  R4 _G['fillInNextBird']
+  0030 [linha 0] EQ         0 R4 K(True)
+  0031 [linha 0] JMP        -> 288
+  0032 [linha 0] SELF       R4 R0 K('getLevelStartPosition')
+  0033 [linha 0] CALL       R4 args=1 results=1
+  0034 [linha 0] GETGLOBAL  R5 _G['birdToSlingshotBirdName']
+  0035 [linha 0] EQ         0 R5 K(None)
+  0036 [linha 0] JMP        -> 117
+  0037 [linha 0] SETTABLE   R3 K('timer') K(0)
+  0038 [linha 0] GETGLOBAL  R5 _G['getNextBird']
+  0039 [linha 0] MOVE       6 2 0
+  0040 [linha 0] CALL       R5 args=1 results=1
+  0041 [linha 0] SETGLOBAL  R5 _G['birdToSlingshotBirdName']
+  0042 [linha 0] GETGLOBAL  R5 _G['birdToSlingshotBirdName']
+  0043 [linha 0] EQ         0 R5 K(None)
+  0044 [linha 0] JMP        -> 49
+  0045 [linha 0] GETGLOBAL  R5 _G['_G']
+  0046 [linha 0] GETTABLE   R5 R5 K('error')
+  0047 [linha 0] LOADK      R6 K('Next bird not found! Please make sure all the birds are correctly numbered in the level.')
+  0048 [linha 0] CALL       R5 args=1 results=0
+  0049 [linha 0] GETGLOBAL  R5 _G['objects']
+  0050 [linha 0] GETTABLE   R5 R5 K('world')
+  0051 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0052 [linha 0] GETTABLE   R5 R5 R6
+  0053 [linha 0] SETTABLE   R5 K('jumpTimer') K(10000)
+  0054 [linha 0] GETGLOBAL  R5 _G['objects']
+  0055 [linha 0] GETTABLE   R5 R5 K('world')
+  0056 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0057 [linha 0] GETTABLE   R5 R5 R6
+  0058 [linha 0] GETTABLE   R5 R5 K('jumpOn')
+  0059 [linha 0] EQ         0 R5 K(True)
+  0060 [linha 0] JMP        -> 82
+  0061 [linha 0] GETGLOBAL  R5 _G['objects']
+  0062 [linha 0] GETTABLE   R5 R5 K('world')
+  0063 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0064 [linha 0] GETTABLE   R5 R5 R6
+  0065 [linha 0] GETTABLE   R5 R5 K('oldY')
+  0066 [linha 0] SETTABLE   R3 K('startY') R5
+  0067 [linha 0] GETGLOBAL  R5 _G['objects']
+  0068 [linha 0] GETTABLE   R5 R5 K('world')
+  0069 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0070 [linha 0] GETTABLE   R5 R5 R6
+  0071 [linha 0] GETGLOBAL  R6 _G['objects']
+  0072 [linha 0] GETTABLE   R6 R6 K('world')
+  0073 [linha 0] GETGLOBAL  R7 _G['birdToSlingshotBirdName']
+  0074 [linha 0] GETTABLE   R6 R6 R7
+  0075 [linha 0] GETTABLE   R6 R6 K('oldY')
+  0076 [linha 0] SETTABLE   R5 K('y') R6
+  0077 [linha 0] GETGLOBAL  R5 _G['objects']
+  0078 [linha 0] GETTABLE   R5 R5 K('world')
+  0079 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0080 [linha 0] GETTABLE   R5 R5 R6
+  0081 [linha 0] SETTABLE   R5 K('jumpOn') K(False)
+  0082 [linha 0] GETGLOBAL  R5 _G['objects']
+  0083 [linha 0] GETTABLE   R5 R5 K('world')
+  0084 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0085 [linha 0] GETTABLE   R5 R5 R6
+  0086 [linha 0] GETTABLE   R5 R5 K('x')
+  0087 [linha 0] SETTABLE   R3 K('startX') R5
+  0088 [linha 0] GETGLOBAL  R5 _G['objects']
+  0089 [linha 0] GETTABLE   R5 R5 K('world')
+  0090 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0091 [linha 0] GETTABLE   R5 R5 R6
+  0092 [linha 0] GETTABLE   R5 R5 K('y')
+  0093 [linha 0] SETTABLE   R3 K('startY') R5
+  0094 [linha 0] GETTABLE   R5 R4 K('y')
+  0095 [linha 0] GETGLOBAL  R6 _G['objects']
+  0096 [linha 0] GETTABLE   R6 R6 K('world')
+  0097 [linha 0] GETGLOBAL  R7 _G['birdToSlingshotBirdName']
+  0098 [linha 0] GETTABLE   R6 R6 R7
+  0099 [linha 0] GETTABLE   R6 R6 K('y')
+  0100 [linha 0] SUB        5 R5 R6
+  0101 [linha 0] MUL        5 R5 K(1.33)
+  0102 [linha 0] SETTABLE   R3 K('height') R5
+  0103 [linha 0] GETGLOBAL  R5 _G['objects']
+  0104 [linha 0] GETTABLE   R5 R5 K('world')
+  0105 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0106 [linha 0] GETTABLE   R5 R5 R6
+  0107 [linha 0] GETTABLE   R5 R5 K('gameObjectScript')
+  0108 [linha 0] TEST       5 0 0
+  0109 [linha 0] JMP        -> 117
+  0110 [linha 0] GETGLOBAL  R5 _G['objects']
+  0111 [linha 0] GETTABLE   R5 R5 K('world')
+  0112 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0113 [linha 0] GETTABLE   R5 R5 R6
+  0114 [linha 0] GETTABLE   R5 R5 K('gameObjectScript')
+  0115 [linha 0] SELF       R5 R5 K('onStartToSlingshotMove')
+  0116 [linha 0] CALL       R5 args=1 results=0
+  0117 [linha 0] GETTABLE   R5 R3 K('timer')
+  0118 [linha 0] ADD        5 R5 R1
+  0119 [linha 0] SETTABLE   R3 K('timer') R5
+  0120 [linha 0] GETGLOBAL  R5 _G['objects']
+  0121 [linha 0] GETTABLE   R5 R5 K('world')
+  0122 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0123 [linha 0] GETTABLE   R5 R5 R6
+  0124 [linha 0] EQ         0 R5 K(None)
+  0125 [linha 0] JMP        -> 127
+  0126 [linha 0] RETURN     0 1 0
+  0127 [linha 0] GETGLOBAL  R6 _G['setPosition']
+  0128 [linha 0] GETTABLE   R7 R5 K('name')
+  0129 [linha 0] GETTABLE   R8 R3 K('startX')
+  0130 [linha 0] GETTABLE   R9 R3 K('timer')
+  0131 [linha 0] SUB        9 K(1) R9
+  0132 [linha 0] MUL        8 R8 R9
+  0133 [linha 0] GETTABLE   R9 R4 K('x')
+  0134 [linha 0] GETTABLE   R10 R3 K('timer')
+  0135 [linha 0] MUL        9 R9 R10
+  0136 [linha 0] ADD        8 R8 R9
+  0137 [linha 0] GETTABLE   R9 R3 K('startY')
+  0138 [linha 0] GETGLOBAL  R10 _G['_G']
+  0139 [linha 0] GETTABLE   R10 R10 K('math')
+  0140 [linha 0] GETTABLE   R10 R10 K('sin')
+  0141 [linha 0] GETTABLE   R11 R3 K('angle')
+  0142 [linha 0] GETTABLE   R12 R3 K('timer')
+  0143 [linha 0] MUL        11 R11 R12
+  0144 [linha 0] CALL       R10 args=1 results=1
+  0145 [linha 0] GETTABLE   R11 R3 K('height')
+  0146 [linha 0] MUL        10 R10 R11
+  0147 [linha 0] ADD        9 R9 R10
+  0148 [linha 0] CALL       R6 args=3 results=0
+  0149 [linha 0] GETGLOBAL  R6 _G['setRotation']
+  0150 [linha 0] GETTABLE   R7 R5 K('name')
+  0151 [linha 0] GETTABLE   R8 R5 K('angle')
+  0152 [linha 0] GETGLOBAL  R9 _G['_G']
+  0153 [linha 0] GETTABLE   R9 R9 K('math')
+  0154 [linha 0] GETTABLE   R9 R9 K('pi')
+  0155 [linha 0] MUL        9 R9 K(2)
+  0156 [linha 0] MUL        9 R9 R1
+  0157 [linha 0] ADD        8 R8 R9
+  0158 [linha 0] CALL       R6 args=2 results=0
+  0159 [linha 0] GETGLOBAL  R6 _G['g_birdHats']
+  0160 [linha 0] GETTABLE   R7 R5 K('name')
+  0161 [linha 0] GETTABLE   R6 R6 R7
+  0162 [linha 0] TEST       6 0 0
+  0163 [linha 0] JMP        -> 199
+  0164 [linha 0] GETGLOBAL  R6 _G['g_birdHats']
+  0165 [linha 0] GETTABLE   R7 R5 K('name')
+  0166 [linha 0] GETTABLE   R6 R6 R7
+  0167 [linha 0] GETGLOBAL  R7 _G['objects']
+  0168 [linha 0] GETTABLE   R7 R7 K('world')
+  0169 [linha 0] GETTABLE   R8 R6 K('hat')
+  0170 [linha 0] GETTABLE   R7 R7 R8
+  0171 [linha 0] GETGLOBAL  R8 _G['objects']
+  0172 [linha 0] GETTABLE   R8 R8 K('world')
+  0173 [linha 0] GETTABLE   R9 R5 K('name')
+  0174 [linha 0] GETTABLE   R8 R8 R9
+  0175 [linha 0] GETGLOBAL  R9 _G['setPosition']
+  0176 [linha 0] GETTABLE   R10 R6 K('hat')
+  0177 [linha 0] GETTABLE   R11 R8 K('x')
+  0178 [linha 0] GETTABLE   R12 R6 K('dx')
+  0179 [linha 0] ADD        11 R11 R12
+  0180 [linha 0] GETTABLE   R12 R8 K('y')
+  0181 [linha 0] GETTABLE   R13 R6 K('dy')
+  0182 [linha 0] ADD        12 R12 R13
+  0183 [linha 0] GETGLOBAL  R13 _G['_G']
+  0184 [linha 0] GETTABLE   R13 R13 K('math')
+  0185 [linha 0] GETTABLE   R13 R13 K('sin')
+  0186 [linha 0] GETGLOBAL  R14 _G['_G']
+  0187 [linha 0] GETTABLE   R14 R14 K('math')
+  0188 [linha 0] GETTABLE   R14 R14 K('min')
+  0189 [linha 0] GETTABLE   R15 R3 K('timer')
+  0190 [linha 0] LOADK      R16 K(1)
+  0191 [linha 0] CALL       R14 args=2 results=1
+  0192 [linha 0] GETGLOBAL  R15 _G['_G']
+  0193 [linha 0] GETTABLE   R15 R15 K('math')
+  0194 [linha 0] GETTABLE   R15 R15 K('pi')
+  0195 [linha 0] MUL        14 R14 R15
+  0196 [linha 0] CALL       R13 args=1 results=1
+  0197 [linha 0] SUB        12 R12 R13
+  0198 [linha 0] CALL       R9 args=3 results=0
+  0199 [linha 0] GETTABLE   R6 R3 K('timer')
+  0200 [linha 0] LE         0 K(1) R6
+  0201 [linha 0] JMP        -> 288
+  0202 [linha 0] LOADNIL    6 6 0
+  0203 [linha 0] SETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0204 [linha 0] SETTABLE   R3 K('timer') K(0)
+  0205 [linha 0] LOADBOOL   R6 False
+  0206 [linha 0] SETGLOBAL  R6 _G['fillInNextBird']
+  0207 [linha 0] LOADBOOL   R6 True
+  0208 [linha 0] SETGLOBAL  R6 _G['birdReady']
+  0209 [linha 0] GETGLOBAL  R6 _G['currentBirdIndex']
+  0210 [linha 0] ADD        6 R6 K(1)
+  0211 [linha 0] SETGLOBAL  R6 _G['currentBirdIndex']
+  0212 [linha 0] GETGLOBAL  R6 _G['getNextBird']
+  0213 [linha 0] GETGLOBAL  R7 _G['currentBirdIndex']
+  0214 [linha 0] CALL       R6 args=1 results=1
+  0215 [linha 0] SETGLOBAL  R6 _G['currentBirdName']
+  0216 [linha 0] GETGLOBAL  R6 _G['setPosition']
+  0217 [linha 0] GETGLOBAL  R7 _G['currentBirdName']
+  0218 [linha 0] GETTABLE   R8 R4 K('x')
+  0219 [linha 0] SUB        8 R8 K(0.1)
+  0220 [linha 0] GETTABLE   R9 R4 K('y')
+  0221 [linha 0] SUB        9 R9 K(0.1)
+  0222 [linha 0] CALL       R6 args=3 results=0
+  0223 [linha 0] SELF       R6 R0 K('setRubberBandForSittingBird')
+  0224 [linha 0] CALL       R6 args=1 results=0
+  0225 [linha 0] GETGLOBAL  R6 _G['cameraSystem']
+  0226 [linha 0] SELF       R6 R6 K('getDistanceBetweenSnapPoints')
+  0227 [linha 0] LOADK      R8 K('castle')
+  0228 [linha 0] LOADK      R9 K('bird')
+  0229 [linha 0] CALL       R6 args=3 results=1
+  0230 [linha 0] GETGLOBAL  R7 _G['cameraSystem']
+  0231 [linha 0] SELF       R7 R7 K('getDistanceToSnapPoint')
+  0232 [linha 0] LOADK      R9 K('bird')
+  0233 [linha 0] CALL       R7 args=2 results=1
+  0234 [linha 0] GETGLOBAL  R8 _G['_G']
+  0235 [linha 0] GETTABLE   R8 R8 K('math')
+  0236 [linha 0] GETTABLE   R8 R8 K('min')
+  0237 [linha 0] LOADK      R9 K(1)
+  0238 [linha 0] GETGLOBAL  R10 _G['_G']
+  0239 [linha 0] GETTABLE   R10 R10 K('math')
+  0240 [linha 0] GETTABLE   R10 R10 K('max')
+  0241 [linha 0] LOADK      R11 K(0.25)
+  0242 [linha 0] DIV        12 R7 R6
+  0243 [linha 0] SUB        12 K(1) R12
+  0244 [linha 0] CALL       R10 args=2 results=-1
+  0245 [linha 0] CALL       R8 args=-1 results=1
+  0246 [linha 0] GETGLOBAL  R9 _G['_G']
+  0247 [linha 0] GETTABLE   R9 R9 K('res')
+  0248 [linha 0] GETTABLE   R9 R9 K('playAudio')
+  0249 [linha 0] GETGLOBAL  R10 _G['getAudioName']
+  0250 [linha 0] GETGLOBAL  R11 _G['g_sound_next_bird']
+  0251 [linha 0] CALL       R10 args=1 results=1
+  0252 [linha 0] MOVE       11 8 0
+  0253 [linha 0] LOADBOOL   R12 False
+  0254 [linha 0] CALL       R9 args=3 results=0
+  0255 [linha 0] GETGLOBAL  R9 _G['setObjectBodyDynamic']
+  0256 [linha 0] GETGLOBAL  R10 _G['currentBirdName']
+  0257 [linha 0] CALL       R9 args=1 results=0
+  0258 [linha 0] GETGLOBAL  R9 _G['setRotation']
+  0259 [linha 0] GETGLOBAL  R10 _G['currentBirdName']
+  0260 [linha 0] LOADK      R11 K(0)
+  0261 [linha 0] CALL       R9 args=2 results=0
+  0262 [linha 0] GETGLOBAL  R9 _G['g_birdHats']
+  0263 [linha 0] GETGLOBAL  R10 _G['currentBirdName']
+  0264 [linha 0] GETTABLE   R9 R9 R10
+  0265 [linha 0] TEST       9 0 0
+  0266 [linha 0] JMP        -> 273
+  0267 [linha 0] GETGLOBAL  R9 _G['setObjectBodyDynamic']
+  0268 [linha 0] GETGLOBAL  R10 _G['g_birdHats']
+  0269 [linha 0] GETGLOBAL  R11 _G['currentBirdName']
+  0270 [linha 0] GETTABLE   R10 R10 R11
+  0271 [linha 0] GETTABLE   R10 R10 K('hat')
+  0272 [linha 0] CALL       R9 args=1 results=0
+  0273 [linha 0] GETTABLE   R9 R5 K('gameObjectScript')
+  0274 [linha 0] TEST       9 0 0
+  0275 [linha 0] JMP        -> 279
+  0276 [linha 0] GETTABLE   R9 R5 K('gameObjectScript')
+  0277 [linha 0] SELF       R9 R9 K('onEndToSlingshotMove')
+  0278 [linha 0] CALL       R9 args=1 results=0
+  0279 [linha 0] GETGLOBAL  R9 _G['eventManager']
+  0280 [linha 0] SELF       R9 R9 K('notify')
+  0281 [linha 0] NEWTABLE   11 0 2
+  0282 [linha 0] GETGLOBAL  R12 _G['events']
+  0283 [linha 0] GETTABLE   R12 R12 K('EID_BIRD_PUT_TO_SLINGSHOT')
+  0284 [linha 0] SETTABLE   R11 K('id') R12
+  0285 [linha 0] GETGLOBAL  R12 _G['currentBirdName']
+  0286 [linha 0] SETTABLE   R11 K('name') R12
+  0287 [linha 0] CALL       R9 args=2 results=0
+  0288 [linha 0] RETURN     0 1 0
+  constantes: 0='currentBirdIndex', 1=1, 2='nextBirdTimer', 3=0, 4='getNextBird', 5=None, 6='birdFired', 7='fillInNextBird', 8='allowResetToBirdCamera', 9='birdReloadAnimation', 10=True, 11='getLevelStartPosition', 12='birdToSlingshotBirdName', 13='timer', 14='_G', 15='error', 16='Next bird not found! Please make sure all the birds are correctly numbered in the level.', 17='objects', 18='world', 19='jumpTimer', 20=10000, 21='jumpOn', 22='startY', 23='oldY', 24='y', 25=False, 26='startX', 27='x', 28='height', 29=1.33, 30='gameObjectScript', 31='onStartToSlingshotMove', 32='setPosition', 33='name', 34='math', 35='sin', 36='angle', 37='setRotation', 38='pi', 39=2, 40='g_birdHats', 41='hat', 42='dx', 43='dy', 44='min', 45='birdReady', 46='currentBirdName', 47=0.1, 48='setRubberBandForSittingBird', 49='cameraSystem', 50='getDistanceBetweenSnapPoints', 51='castle', 52='bird', 53='getDistanceToSnapPoint', 54='max', 55=0.25, 56='res', 57='playAudio', 58='getAudioName', 59='g_sound_next_bird', 60='setObjectBodyDynamic', 61='onEndToSlingshotMove', 62='eventManager', 63='notify', 64='id', 65='events', 66='EID_BIRD_PUT_TO_SLINGSHOT'
+
+== função principal/proto#50 (linha 855-964, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['_G']
+  0001 [linha 0] GETTABLE   R3 R3 K('print')
+  0002 [linha 0] LOADK      R4 K('replacing ')
+  0003 [linha 0] GETGLOBAL  R5 _G['_G']
+  0004 [linha 0] GETTABLE   R5 R5 K('tostring')
+  0005 [linha 0] GETGLOBAL  R6 _G['currentBirdName']
+  0006 [linha 0] CALL       R5 args=1 results=1
+  0007 [linha 0] LOADK      R6 K(' with ')
+  0008 [linha 0] MOVE       7 1 0
+  0009 [linha 0] CONCAT     4 4 7
+  0010 [linha 0] CALL       R3 args=1 results=0
+  0011 [linha 0] SELF       R3 R0 K('cancelBirdDrag')
+  0012 [linha 0] CALL       R3 args=1 results=0
+  0013 [linha 0] GETGLOBAL  R3 _G['currentBirdName']
+  0014 [linha 0] EQ         0 R3 K(None)
+  0015 [linha 0] JMP        -> 20
+  0016 [linha 0] GETGLOBAL  R3 _G['birdToSlingshotBirdName']
+  0017 [linha 0] EQ         0 R3 K(None)
+  0018 [linha 0] JMP        -> 20
+  0019 [linha 0] LOADBOOL   R3 False
+  0020 [linha 0] LOADBOOL   R3 True
+  0021 [linha 0] LOADBOOL   R4 False
+  0022 [linha 0] LOADNIL    5 5 0
+  0023 [linha 0] GETGLOBAL  R6 _G['currentBirdName']
+  0024 [linha 0] TEST       6 0 0
+  0025 [linha 0] JMP        -> 35
+  0026 [linha 0] GETGLOBAL  R6 _G['objects']
+  0027 [linha 0] GETTABLE   R6 R6 K('world')
+  0028 [linha 0] GETGLOBAL  R7 _G['currentBirdName']
+  0029 [linha 0] GETTABLE   R6 R6 R7
+  0030 [linha 0] GETTABLE   R6 R6 K('shot')
+  0031 [linha 0] TEST       6 0 1
+  0032 [linha 0] JMP        -> 35
+  0033 [linha 0] GETGLOBAL  R5 _G['currentBirdName']
+  0034 [linha 0] JMP        -> 39
+  0035 [linha 0] GETGLOBAL  R6 _G['birdToSlingshotBird']
+  0036 [linha 0] TEST       6 0 0
+  0037 [linha 0] JMP        -> 39
+  0038 [linha 0] GETGLOBAL  R5 _G['birdToSlingshotBirdName']
+  0039 [linha 0] TEST       5 0 0
+  0040 [linha 0] JMP        -> 104
+  0041 [linha 0] GETGLOBAL  R6 _G['objects']
+  0042 [linha 0] GETTABLE   R6 R6 K('world')
+  0043 [linha 0] GETTABLE   R6 R6 R5
+  0044 [linha 0] TEST       2 0 0
+  0045 [linha 0] JMP        -> 51
+  0046 [linha 0] GETGLOBAL  R7 _G['removeBird']
+  0047 [linha 0] MOVE       8 6 0
+  0048 [linha 0] CALL       R7 args=1 results=0
+  0049 [linha 0] LOADBOOL   R4 True
+  0050 [linha 0] JMP        -> 104
+  0051 [linha 0] GETGLOBAL  R7 _G['objects']
+  0052 [linha 0] GETTABLE   R7 R7 K('birdZeroPosX')
+  0053 [linha 0] TEST       7 0 0
+  0054 [linha 0] JMP        -> 89
+  0055 [linha 0] GETGLOBAL  R7 _G['objects']
+  0056 [linha 0] GETTABLE   R7 R7 K('birdZeroPosY')
+  0057 [linha 0] TEST       7 0 0
+  0058 [linha 0] JMP        -> 89
+  0059 [linha 0] GETGLOBAL  R7 _G['_G']
+  0060 [linha 0] GETTABLE   R7 R7 K('res')
+  0061 [linha 0] GETTABLE   R7 R7 K('getSpriteBounds')
+  0062 [linha 0] LOADK      R8 K('')
+  0063 [linha 0] GETTABLE   R9 R6 K('sprite')
+  0064 [linha 0] CALL       R7 args=2 results=2
+  0065 [linha 0] GETGLOBAL  R9 _G['_G']
+  0066 [linha 0] GETTABLE   R9 R9 K('res')
+  0067 [linha 0] GETTABLE   R9 R9 K('getSpritePivot')
+  0068 [linha 0] LOADK      R10 K('')
+  0069 [linha 0] GETTABLE   R11 R6 K('sprite')
+  0070 [linha 0] CALL       R9 args=2 results=2
+  0071 [linha 0] GETGLOBAL  R11 _G['objects']
+  0072 [linha 0] GETTABLE   R11 R11 K('birdZeroPosX')
+  0073 [linha 0] GETGLOBAL  R12 _G['objects']
+  0074 [linha 0] GETTABLE   R12 R12 K('birdZeroPosY')
+  0075 [linha 0] SUB        13 R8 R10
+  0076 [linha 0] SUB        12 R12 R13
+  0077 [linha 0] GETGLOBAL  R13 _G['worldToPhysicsTransform']
+  0078 [linha 0] MOVE       14 11 0
+  0079 [linha 0] MOVE       15 12 0
+  0080 [linha 0] CALL       R13 args=2 results=2
+  0081 [linha 0] MOVE       12 14 0
+  0082 [linha 0] MOVE       11 13 0
+  0083 [linha 0] GETGLOBAL  R13 _G['setPosition']
+  0084 [linha 0] MOVE       14 5 0
+  0085 [linha 0] MOVE       15 11 0
+  0086 [linha 0] MOVE       16 12 0
+  0087 [linha 0] CALL       R13 args=3 results=0
+  0088 [linha 0] JMP        -> 97
+  0089 [linha 0] SELF       R7 R0 K('getSlingshotBasePosition')
+  0090 [linha 0] CALL       R7 args=1 results=1
+  0091 [linha 0] GETGLOBAL  R8 _G['setPosition']
+  0092 [linha 0] MOVE       9 5 0
+  0093 [linha 0] GETTABLE   R10 R7 K('x')
+  0094 [linha 0] SUB        10 R10 K(2)
+  0095 [linha 0] GETTABLE   R11 R7 K('y')
+  0096 [linha 0] CALL       R8 args=3 results=0
+  0097 [linha 0] GETGLOBAL  R7 _G['setRotation']
+  0098 [linha 0] MOVE       8 5 0
+  0099 [linha 0] LOADK      R9 K(0)
+  0100 [linha 0] CALL       R7 args=2 results=0
+  0101 [linha 0] GETGLOBAL  R7 _G['setObjectBodyStatic']
+  0102 [linha 0] MOVE       8 5 0
+  0103 [linha 0] CALL       R7 args=1 results=0
+  0104 [linha 0] GETGLOBAL  R6 _G['flyingBird']
+  0105 [linha 0] EQ         1 R6 K(None)
+  0106 [linha 0] JMP        -> 113
+  0107 [linha 0] GETGLOBAL  R6 _G['objects']
+  0108 [linha 0] GETTABLE   R6 R6 K('world')
+  0109 [linha 0] GETGLOBAL  R7 _G['flyingBird']
+  0110 [linha 0] GETTABLE   R7 R7 K('name')
+  0111 [linha 0] GETTABLE   R6 R6 R7
+  0112 [linha 0] SETTABLE   R6 K('startNumber') K(0)
+  0113 [linha 0] LOADNIL    6 6 0
+  0114 [linha 0] SETGLOBAL  R6 _G['birdToSlingshotBirdName']
+  0115 [linha 0] LOADNIL    6 6 0
+  0116 [linha 0] SETGLOBAL  R6 _G['currentBirdName']
+  0117 [linha 0] GETGLOBAL  R6 _G['cameraSystem']
+  0118 [linha 0] SELF       R6 R6 K('makeDefaultPowerupActivationTransition')
+  0119 [linha 0] CALL       R6 args=1 results=0
+  0120 [linha 0] SELF       R6 R0 K('getLevelStartPosition')
+  0121 [linha 0] CALL       R6 args=1 results=1
+  0122 [linha 0] NEWTABLE   7 0 5
+  0123 [linha 0] GETTABLE   R8 R6 K('x')
+  0124 [linha 0] SETTABLE   R7 K('x') R8
+  0125 [linha 0] GETTABLE   R8 R6 K('y')
+  0126 [linha 0] SETTABLE   R7 K('y') R8
+  0127 [linha 0] SETTABLE   R7 K('startNumber') K(None)
+  0128 [linha 0] SETTABLE   R7 K('angle') K(0)
+  0129 [linha 0] SETTABLE   R7 K('definition') R1
+  0130 [linha 0] TEST       4 0 1
+  0131 [linha 0] JMP        -> 151
+  0132 [linha 0] GETGLOBAL  R8 _G['_G']
+  0133 [linha 0] GETTABLE   R8 R8 K('pairs')
+  0134 [linha 0] GETGLOBAL  R9 _G['birds']
+  0135 [linha 0] CALL       R8 args=1 results=3
+  0136 [linha 0] JMP        -> 149
+  0137 [linha 0] GETTABLE   R13 R12 K('shot')
+  0138 [linha 0] TEST       13 0 0
+  0139 [linha 0] JMP        -> 143
+  0140 [linha 0] GETTABLE   R13 R12 K('shot')
+  0141 [linha 0] EQ         0 R13 K(False)
+  0142 [linha 0] JMP        -> 149
+  0143 [linha 0] GETTABLE   R13 R12 K('startNumber')
+  0144 [linha 0] TEST       13 0 0
+  0145 [linha 0] JMP        -> 149
+  0146 [linha 0] GETTABLE   R13 R12 K('startNumber')
+  0147 [linha 0] ADD        13 R13 K(1)
+  0148 [linha 0] SETTABLE   R12 K('startNumber') R13
+  0149 [linha 0] TFORLOOP   8 0 2
+  0150 [linha 0] JMP        -> 137
+  0151 [linha 0] SELF       R8 R0 K('spawnBird')
+  0152 [linha 0] LOADNIL    10 10 0
+  0153 [linha 0] GETTABLE   R11 R7 K('definition')
+  0154 [linha 0] GETTABLE   R12 R7 K('x')
+  0155 [linha 0] GETGLOBAL  R13 _G['scaleFactor']
+  0156 [linha 0] MUL        12 R12 R13
+  0157 [linha 0] GETTABLE   R13 R7 K('y')
+  0158 [linha 0] GETGLOBAL  R14 _G['scaleFactor']
+  0159 [linha 0] MUL        13 R13 R14
+  0160 [linha 0] LOADK      R14 K(1)
+  0161 [linha 0] LOADK      R15 K(0.1)
+  0162 [linha 0] LOADK      R16 K('DEFAULT')
+  0163 [linha 0] CALL       R8 args=8 results=1
+  0164 [linha 0] LOADNIL    9 9 0
+  0165 [linha 0] SETGLOBAL  R9 _G['birdToSlingshotBirdName']
+  0166 [linha 0] GETGLOBAL  R9 _G['objects']
+  0167 [linha 0] GETTABLE   R9 R9 K('world')
+  0168 [linha 0] GETTABLE   R9 R9 R8
+  0169 [linha 0] GETGLOBAL  R10 _G['currentBirdIndex']
+  0170 [linha 0] SETTABLE   R9 K('startNumber') R10
+  0171 [linha 0] TEST       4 0 0
+  0172 [linha 0] JMP        -> 176
+  0173 [linha 0] GETGLOBAL  R9 _G['birdsCounter']
+  0174 [linha 0] SUB        9 R9 K(1)
+  0175 [linha 0] SETGLOBAL  R9 _G['birdsCounter']
+  0176 [linha 0] GETGLOBAL  R9 _G['objects']
+  0177 [linha 0] GETTABLE   R9 R9 K('world')
+  0178 [linha 0] GETTABLE   R9 R9 R8
+  0179 [linha 0] SETTABLE   R9 K('controllable') K(True)
+  0180 [linha 0] SETGLOBAL  R8 _G['currentBirdName']
+  0181 [linha 0] GETTABLE   R9 R0 K('birdReloadAnimation')
+  0182 [linha 0] GETGLOBAL  R10 _G['objects']
+  0183 [linha 0] GETTABLE   R10 R10 K('world')
+  0184 [linha 0] GETTABLE   R10 R10 R8
+  0185 [linha 0] GETTABLE   R10 R10 K('x')
+  0186 [linha 0] SETTABLE   R9 K('startX') R10
+  0187 [linha 0] GETTABLE   R9 R0 K('birdReloadAnimation')
+  0188 [linha 0] GETGLOBAL  R10 _G['objects']
+  0189 [linha 0] GETTABLE   R10 R10 K('world')
+  0190 [linha 0] GETTABLE   R10 R10 R8
+  0191 [linha 0] GETTABLE   R10 R10 K('y')
+  0192 [linha 0] SETTABLE   R9 K('startY') R10
+  0193 [linha 0] GETTABLE   R9 R0 K('birdReloadAnimation')
+  0194 [linha 0] SETTABLE   R9 K('height') K(0)
+  0195 [linha 0] GETTABLE   R9 R0 K('birdReloadAnimation')
+  0196 [linha 0] SETTABLE   R9 K('timer') K(1)
+  0197 [linha 0] GETGLOBAL  R9 _G['setRotation']
+  0198 [linha 0] MOVE       10 8 0
+  0199 [linha 0] LOADK      R11 K(0)
+  0200 [linha 0] CALL       R9 args=2 results=0
+  0201 [linha 0] GETGLOBAL  R9 _G['objects']
+  0202 [linha 0] GETTABLE   R9 R9 K('world')
+  0203 [linha 0] GETTABLE   R9 R9 R8
+  0204 [linha 0] GETTABLE   R9 R9 K('texture')
+  0205 [linha 0] EQ         1 R9 K(None)
+  0206 [linha 0] JMP        -> 215
+  0207 [linha 0] GETGLOBAL  R9 _G['blockTable']
+  0208 [linha 0] GETTABLE   R9 R9 K('themes')
+  0209 [linha 0] GETTABLE   R9 R9 R8
+  0210 [linha 0] GETTABLE   R9 R9 K('texture')
+  0211 [linha 0] GETGLOBAL  R10 _G['setTexture']
+  0212 [linha 0] MOVE       11 8 0
+  0213 [linha 0] MOVE       12 9 0
+  0214 [linha 0] CALL       R10 args=2 results=0
+  0215 [linha 0] GETGLOBAL  R9 _G['blockTable']
+  0216 [linha 0] GETTABLE   R9 R9 K('blocks')
+  0217 [linha 0] GETTABLE   R9 R9 R1
+  0218 [linha 0] GETGLOBAL  R10 _G['settingsWrapper']
+  0219 [linha 0] SELF       R10 R10 K('getTutorialsForItem')
+  0220 [linha 0] GETGLOBAL  R12 _G['objects']
+  0221 [linha 0] GETTABLE   R12 R12 K('world')
+  0222 [linha 0] GETTABLE   R12 R12 R8
+  0223 [linha 0] GETTABLE   R12 R12 K('sprite')
+  0224 [linha 0] CALL       R10 args=2 results=1
+  0225 [linha 0] TEST       10 0 1
+  0226 [linha 0] JMP        -> 256
+  0227 [linha 0] GETGLOBAL  R10 _G['settingsWrapper']
+  0228 [linha 0] SELF       R10 R10 K('createTutorialForItem')
+  0229 [linha 0] GETGLOBAL  R12 _G['objects']
+  0230 [linha 0] GETTABLE   R12 R12 K('world')
+  0231 [linha 0] GETTABLE   R12 R12 R8
+  0232 [linha 0] GETTABLE   R12 R12 K('sprite')
+  0233 [linha 0] GETGLOBAL  R13 _G['blockTable']
+  0234 [linha 0] GETTABLE   R13 R13 K('blocks')
+  0235 [linha 0] GETGLOBAL  R14 _G['objects']
+  0236 [linha 0] GETTABLE   R14 R14 K('world')
+  0237 [linha 0] GETTABLE   R14 R14 R8
+  0238 [linha 0] GETTABLE   R14 R14 K('definition')
+  0239 [linha 0] GETTABLE   R13 R13 R14
+  0240 [linha 0] GETTABLE   R13 R13 K('tutorialInfo')
+  0241 [linha 0] CALL       R10 args=3 results=0
+  0242 [linha 0] GETGLOBAL  R10 _G['_G']
+  0243 [linha 0] GETTABLE   R10 R10 K('table')
+  0244 [linha 0] GETTABLE   R10 R10 K('insert')
+  0245 [linha 0] GETGLOBAL  R11 _G['blockTutorialPopups']
+  0246 [linha 0] GETGLOBAL  R12 _G['blockTable']
+  0247 [linha 0] GETTABLE   R12 R12 K('blocks')
+  0248 [linha 0] GETGLOBAL  R13 _G['objects']
+  0249 [linha 0] GETTABLE   R13 R13 K('world')
+  0250 [linha 0] GETTABLE   R13 R13 R8
+  0251 [linha 0] GETTABLE   R13 R13 K('definition')
+  0252 [linha 0] GETTABLE   R12 R12 R13
+  0253 [linha 0] GETTABLE   R12 R12 K('tutorialInfo')
+  0254 [linha 0] CALL       R10 args=2 results=0
+  0255 [linha 0] JMP        -> 289
+  0256 [linha 0] EQ         0 R1 K('RedsMightyFeathersBird')
+  0257 [linha 0] JMP        -> 289
+  0258 [linha 0] GETGLOBAL  R10 _G['settingsWrapper']
+  0259 [linha 0] SELF       R10 R10 K('getTutorialsForItem')
+  0260 [linha 0] LOADK      R12 K('BIRD_RED_FEATHERS')
+  0261 [linha 0] CALL       R10 args=2 results=1
+  0262 [linha 0] TEST       10 0 1
+  0263 [linha 0] JMP        -> 289
+  0264 [linha 0] GETGLOBAL  R10 _G['settingsWrapper']
+  0265 [linha 0] SELF       R10 R10 K('createTutorialForItem')
+  0266 [linha 0] LOADK      R12 K('BIRD_RED_FEATHERS')
+  0267 [linha 0] GETGLOBAL  R13 _G['blockTable']
+  0268 [linha 0] GETTABLE   R13 R13 K('blocks')
+  0269 [linha 0] GETGLOBAL  R14 _G['objects']
+  0270 [linha 0] GETTABLE   R14 R14 K('world')
+  0271 [linha 0] GETTABLE   R14 R14 R8
+  0272 [linha 0] GETTABLE   R14 R14 K('definition')
+  0273 [linha 0] GETTABLE   R13 R13 R14
+  0274 [linha 0] GETTABLE   R13 R13 K('tutorialInfo')
+  0275 [linha 0] CALL       R10 args=3 results=0
+  0276 [linha 0] GETGLOBAL  R10 _G['_G']
+  0277 [linha 0] GETTABLE   R10 R10 K('table')
+  0278 [linha 0] GETTABLE   R10 R10 K('insert')
+  0279 [linha 0] GETGLOBAL  R11 _G['blockTutorialPopups']
+  0280 [linha 0] GETGLOBAL  R12 _G['blockTable']
+  0281 [linha 0] GETTABLE   R12 R12 K('blocks')
+  0282 [linha 0] GETGLOBAL  R13 _G['objects']
+  0283 [linha 0] GETTABLE   R13 R13 K('world')
+  0284 [linha 0] GETTABLE   R13 R13 R8
+  0285 [linha 0] GETTABLE   R13 R13 K('definition')
+  0286 [linha 0] GETTABLE   R12 R12 R13
+  0287 [linha 0] GETTABLE   R12 R12 K('tutorialInfo')
+  0288 [linha 0] CALL       R10 args=2 results=0
+  0289 [linha 0] SETTABLE   R0 K('nextBirdTimer') K(0)
+  0290 [linha 0] LOADBOOL   R10 False
+  0291 [linha 0] SETGLOBAL  R10 _G['fillInNextBird']
+  0292 [linha 0] LOADBOOL   R10 True
+  0293 [linha 0] SETGLOBAL  R10 _G['birdReady']
+  0294 [linha 0] GETGLOBAL  R10 _G['setObjectBodyDynamic']
+  0295 [linha 0] MOVE       11 8 0
+  0296 [linha 0] CALL       R10 args=1 results=0
+  0297 [linha 0] RETURN     8 2 0
+  0298 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='print', 2='replacing ', 3='tostring', 4='currentBirdName', 5=' with ', 6='cancelBirdDrag', 7=None, 8='birdToSlingshotBirdName', 9='objects', 10='world', 11='shot', 12='birdToSlingshotBird', 13='removeBird', 14='birdZeroPosX', 15='birdZeroPosY', 16='res', 17='getSpriteBounds', 18='', 19='sprite', 20='getSpritePivot', 21='worldToPhysicsTransform', 22='setPosition', 23='getSlingshotBasePosition', 24='x', 25=2, 26='y', 27='setRotation', 28=0, 29='setObjectBodyStatic', 30='flyingBird', 31='name', 32='startNumber', 33='cameraSystem', 34='makeDefaultPowerupActivationTransition', 35='getLevelStartPosition', 36='angle', 37='definition', 38='pairs', 39='birds', 40=False, 41=1, 42='spawnBird', 43='scaleFactor', 44=0.1, 45='DEFAULT', 46='currentBirdIndex', 47='birdsCounter', 48='controllable', 49=True, 50='birdReloadAnimation', 51='startX', 52='startY', 53='height', 54='timer', 55='texture', 56='blockTable', 57='themes', 58='setTexture', 59='blocks', 60='settingsWrapper', 61='getTutorialsForItem', 62='createTutorialForItem', 63='tutorialInfo', 64='table', 65='insert', 66='blockTutorialPopups', 67='RedsMightyFeathersBird', 68='BIRD_RED_FEATHERS', 69='nextBirdTimer', 70='fillInNextBird', 71='birdReady', 72='setObjectBodyDynamic'
+
+== função principal/proto#51 (linha 969-1023, 8 parâmetros, 0 upvalues) ==
+  0000 [linha 0] TEST       5 0 1
+  0001 [linha 0] JMP        -> 3
+  0002 [linha 0] LOADK      R5 K(1)
+  0003 [linha 0] GETGLOBAL  R8 _G['createObject']
+  0004 [linha 0] GETGLOBAL  R9 _G['blockTable']
+  0005 [linha 0] MOVE       10 2 0
+  0006 [linha 0] MOVE       11 1 0
+  0007 [linha 0] MOVE       12 3 0
+  0008 [linha 0] MOVE       13 4 0
+  0009 [linha 0] CALL       R8 args=5 results=1
+  0010 [linha 0] MOVE       1 8 0
+  0011 [linha 0] GETGLOBAL  R8 _G['setRotation']
+  0012 [linha 0] MOVE       9 1 0
+  0013 [linha 0] LOADK      R10 K(0)
+  0014 [linha 0] CALL       R8 args=2 results=0
+  0015 [linha 0] GETGLOBAL  R8 _G['objects']
+  0016 [linha 0] GETTABLE   R8 R8 K('world')
+  0017 [linha 0] GETTABLE   R8 R8 R1
+  0018 [linha 0] SETTABLE   R8 K('controllable') K(True)
+  0019 [linha 0] GETGLOBAL  R8 _G['objects']
+  0020 [linha 0] GETTABLE   R8 R8 K('world')
+  0021 [linha 0] GETTABLE   R8 R8 R1
+  0022 [linha 0] GETTABLE   R8 R8 K('texture')
+  0023 [linha 0] EQ         1 R8 K(None)
+  0024 [linha 0] JMP        -> 34
+  0025 [linha 0] GETGLOBAL  R8 _G['blockTable']
+  0026 [linha 0] GETTABLE   R8 R8 K('themes')
+  0027 [linha 0] GETGLOBAL  R9 _G['currentTheme']
+  0028 [linha 0] GETTABLE   R8 R8 R9
+  0029 [linha 0] GETTABLE   R8 R8 K('texture')
+  0030 [linha 0] GETGLOBAL  R9 _G['setTexture']
+  0031 [linha 0] MOVE       10 1 0
+  0032 [linha 0] MOVE       11 8 0
+  0033 [linha 0] CALL       R9 args=2 results=0
+  0034 [linha 0] GETGLOBAL  R8 _G['birds']
+  0035 [linha 0] GETGLOBAL  R9 _G['objects']
+  0036 [linha 0] GETTABLE   R9 R9 K('world')
+  0037 [linha 0] GETTABLE   R9 R9 R1
+  0038 [linha 0] SETTABLE   R8 R1 R9
+  0039 [linha 0] GETGLOBAL  R8 _G['birds']
+  0040 [linha 0] GETTABLE   R8 R8 R1
+  0041 [linha 0] GETGLOBAL  R9 _G['_G']
+  0042 [linha 0] GETTABLE   R9 R9 K('math')
+  0043 [linha 0] GETTABLE   R9 R9 K('random')
+  0044 [linha 0] LOADK      R10 K(10)
+  0045 [linha 0] LOADK      R11 K(30)
+  0046 [linha 0] CALL       R9 args=2 results=1
+  0047 [linha 0] DIV        9 R9 K(10)
+  0048 [linha 0] SETTABLE   R8 K('animTimer') R9
+  0049 [linha 0] GETGLOBAL  R8 _G['birds']
+  0050 [linha 0] GETTABLE   R8 R8 R1
+  0051 [linha 0] GETGLOBAL  R9 _G['_G']
+  0052 [linha 0] GETTABLE   R9 R9 K('math')
+  0053 [linha 0] GETTABLE   R9 R9 K('random')
+  0054 [linha 0] LOADK      R10 K(10)
+  0055 [linha 0] LOADK      R11 K(30)
+  0056 [linha 0] CALL       R9 args=2 results=1
+  0057 [linha 0] DIV        9 R9 K(10)
+  0058 [linha 0] SETTABLE   R8 K('jumpTimer') R9
+  0059 [linha 0] GETGLOBAL  R8 _G['birdsCounter']
+  0060 [linha 0] ADD        8 R8 K(1)
+  0061 [linha 0] SETGLOBAL  R8 _G['birdsCounter']
+  0062 [linha 0] EQ         1 R7 K('DEFAULT')
+  0063 [linha 0] JMP        -> 66
+  0064 [linha 0] EQ         0 R7 K(None)
+  0065 [linha 0] JMP        -> 82
+  0066 [linha 0] GETGLOBAL  R8 _G['objects']
+  0067 [linha 0] GETTABLE   R8 R8 K('world')
+  0068 [linha 0] GETTABLE   R8 R8 R1
+  0069 [linha 0] GETGLOBAL  R9 _G['birdsCounter']
+  0070 [linha 0] SETTABLE   R8 K('startNumber') R9
+  0071 [linha 0] SETTABLE   R0 K('nextBirdTimer') R6
+  0072 [linha 0] GETGLOBAL  R8 _G['setObjectBodyStatic']
+  0073 [linha 0] MOVE       9 1 0
+  0074 [linha 0] CALL       R8 args=1 results=0
+  0075 [linha 0] GETGLOBAL  R8 _G['currentBirdIndex']
+  0076 [linha 0] GETGLOBAL  R9 _G['birdsCounter']
+  0077 [linha 0] LT         0 R9 R8
+  0078 [linha 0] JMP        -> 121
+  0079 [linha 0] GETGLOBAL  R8 _G['birdsCounter']
+  0080 [linha 0] SETGLOBAL  R8 _G['currentBirdIndex']
+  0081 [linha 0] JMP        -> 121
+  0082 [linha 0] EQ         0 R7 K('MATTEL')
+  0083 [linha 0] JMP        -> 121
+  0084 [linha 0] GETGLOBAL  R8 _G['currentBirdIndex']
+  0085 [linha 0] ADD        8 R8 K(1)
+  0086 [linha 0] SETGLOBAL  R8 _G['currentBirdIndex']
+  0087 [linha 0] GETGLOBAL  R8 _G['objects']
+  0088 [linha 0] GETTABLE   R8 R8 K('world')
+  0089 [linha 0] GETTABLE   R8 R8 R1
+  0090 [linha 0] GETGLOBAL  R9 _G['birdsCounter']
+  0091 [linha 0] SETTABLE   R8 K('startNumber') R9
+  0092 [linha 0] LOADBOOL   R8 True
+  0093 [linha 0] SETGLOBAL  R8 _G['birdReady']
+  0094 [linha 0] SETGLOBAL  R1 _G['currentBirdName']
+  0095 [linha 0] LOADBOOL   R8 False
+  0096 [linha 0] SETGLOBAL  R8 _G['birdFired']
+  0097 [linha 0] SELF       R8 R0 K('getLevelStartPosition')
+  0098 [linha 0] CALL       R8 args=1 results=1
+  0099 [linha 0] GETGLOBAL  R9 _G['setPosition']
+  0100 [linha 0] MOVE       10 1 0
+  0101 [linha 0] GETTABLE   R11 R8 K('x')
+  0102 [linha 0] SUB        11 R11 K(0.1)
+  0103 [linha 0] GETTABLE   R12 R8 K('y')
+  0104 [linha 0] SUB        12 R12 K(0.1)
+  0105 [linha 0] CALL       R9 args=3 results=0
+  0106 [linha 0] GETGLOBAL  R9 _G['addParticlesNew']
+  0107 [linha 0] MOVE       10 1 0
+  0108 [linha 0] GETGLOBAL  R11 _G['birds']
+  0109 [linha 0] GETTABLE   R11 R11 R1
+  0110 [linha 0] GETTABLE   R11 R11 K('gameObjectScript')
+  0111 [linha 0] SELF       R11 R11 K('get')
+  0112 [linha 0] LOADK      R13 K('particles')
+  0113 [linha 0] CALL       R11 args=2 results=1
+  0114 [linha 0] GETTABLE   R11 R11 K('spawn')
+  0115 [linha 0] LOADBOOL   R12 False
+  0116 [linha 0] LOADBOOL   R13 False
+  0117 [linha 0] CALL       R9 args=4 results=0
+  0118 [linha 0] GETGLOBAL  R9 _G['setObjectBodyDynamic']
+  0119 [linha 0] MOVE       10 1 0
+  0120 [linha 0] CALL       R9 args=1 results=0
+  0121 [linha 0] GETGLOBAL  R8 _G['setScale']
+  0122 [linha 0] MOVE       9 1 0
+  0123 [linha 0] MOVE       10 5 0
+  0124 [linha 0] MOVE       11 5 0
+  0125 [linha 0] CALL       R8 args=3 results=0
+  0126 [linha 0] SELF       R8 R0 K('setRubberBandForSittingBird')
+  0127 [linha 0] CALL       R8 args=1 results=0
+  0128 [linha 0] GETGLOBAL  R8 _G['cameraSystem']
+  0129 [linha 0] SELF       R8 R8 K('getDistanceBetweenSnapPoints')
+  0130 [linha 0] LOADK      R10 K('castle')
+  0131 [linha 0] LOADK      R11 K('bird')
+  0132 [linha 0] CALL       R8 args=3 results=1
+  0133 [linha 0] GETGLOBAL  R9 _G['cameraSystem']
+  0134 [linha 0] SELF       R9 R9 K('getDistanceToSnapPoint')
+  0135 [linha 0] LOADK      R11 K('bird')
+  0136 [linha 0] CALL       R9 args=2 results=1
+  0137 [linha 0] GETGLOBAL  R10 _G['_G']
+  0138 [linha 0] GETTABLE   R10 R10 K('math')
+  0139 [linha 0] GETTABLE   R10 R10 K('min')
+  0140 [linha 0] LOADK      R11 K(1)
+  0141 [linha 0] GETGLOBAL  R12 _G['_G']
+  0142 [linha 0] GETTABLE   R12 R12 K('math')
+  0143 [linha 0] GETTABLE   R12 R12 K('max')
+  0144 [linha 0] LOADK      R13 K(0.25)
+  0145 [linha 0] DIV        14 R9 R8
+  0146 [linha 0] SUB        14 K(1) R14
+  0147 [linha 0] CALL       R12 args=2 results=-1
+  0148 [linha 0] CALL       R10 args=-1 results=1
+  0149 [linha 0] GETGLOBAL  R11 _G['_G']
+  0150 [linha 0] GETTABLE   R11 R11 K('res')
+  0151 [linha 0] GETTABLE   R11 R11 K('playAudio')
+  0152 [linha 0] GETGLOBAL  R12 _G['getAudioName']
+  0153 [linha 0] GETGLOBAL  R13 _G['g_sound_next_bird']
+  0154 [linha 0] CALL       R12 args=1 results=1
+  0155 [linha 0] MOVE       13 10 0
+  0156 [linha 0] LOADBOOL   R14 False
+  0157 [linha 0] CALL       R11 args=3 results=0
+  0158 [linha 0] GETGLOBAL  R11 _G['setRotation']
+  0159 [linha 0] MOVE       12 1 0
+  0160 [linha 0] LOADK      R13 K(0)
+  0161 [linha 0] CALL       R11 args=2 results=0
+  0162 [linha 0] LOADK      R11 K(0)
+  0163 [linha 0] SETGLOBAL  R11 _G['lastScoreTime']
+  0164 [linha 0] GETGLOBAL  R11 _G['cancelLevelEnding']
+  0165 [linha 0] LOADK      R12 K('spawnBird')
+  0166 [linha 0] CALL       R11 args=1 results=0
+  0167 [linha 0] GETGLOBAL  R11 _G['birdCount']
+  0168 [linha 0] ADD        11 R11 K(1)
+  0169 [linha 0] SETGLOBAL  R11 _G['birdCount']
+  0170 [linha 0] GETGLOBAL  R11 _G['onBirdAdded']
+  0171 [linha 0] MOVE       12 1 0
+  0172 [linha 0] CALL       R11 args=1 results=0
+  0173 [linha 0] RETURN     1 2 0
+  0174 [linha 0] RETURN     0 1 0
+  constantes: 0=1, 1='createObject', 2='blockTable', 3='setRotation', 4=0, 5='objects', 6='world', 7='controllable', 8=True, 9='texture', 10=None, 11='themes', 12='currentTheme', 13='setTexture', 14='birds', 15='animTimer', 16='_G', 17='math', 18='random', 19=10, 20=30, 21='jumpTimer', 22='birdsCounter', 23='DEFAULT', 24='startNumber', 25='nextBirdTimer', 26='setObjectBodyStatic', 27='currentBirdIndex', 28='MATTEL', 29='birdReady', 30='currentBirdName', 31='birdFired', 32='getLevelStartPosition', 33='setPosition', 34='x', 35=0.1, 36='y', 37='addParticlesNew', 38='gameObjectScript', 39='get', 40='particles', 41='spawn', 42='setObjectBodyDynamic', 43='setScale', 44='setRubberBandForSittingBird', 45='cameraSystem', 46='getDistanceBetweenSnapPoints', 47='castle', 48='bird', 49='getDistanceToSnapPoint', 50='min', 51='max', 52=0.25, 53='res', 54='playAudio', 55='getAudioName', 56='g_sound_next_bird', 57='lastScoreTime', 58='cancelLevelEnding', 59='spawnBird', 60='birdCount', 61='onBirdAdded'
+
+== função principal/proto#52 (linha 1027-1029, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['g_time']
+  0001 [linha 0] SETTABLE   R0 K('cooldownTriggerTime') R1
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='cooldownTriggerTime', 1='g_time'
+
+== função principal/proto#53 (linha 1031-1033, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SETTABLE   R0 K('cooldownTriggerTime') K(0)
+  0001 [linha 0] RETURN     0 1 0
+  constantes: 0='cooldownTriggerTime', 1=0
+
+== função principal/proto#54 (linha 1037-1039, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('cooldownTriggerTime')
+  0001 [linha 0] ADD        1 R1 K(0.1)
+  0002 [linha 0] GETGLOBAL  R2 _G['g_time']
+  0003 [linha 0] LE         1 R1 R2
+  0004 [linha 0] JMP        -> 6
+  0005 [linha 0] LOADBOOL   R1 False
+  0006 [linha 0] LOADBOOL   R1 True
+  0007 [linha 0] RETURN     1 2 0
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='cooldownTriggerTime', 1=0.1, 2='g_time'
+
+== função principal/proto#55 (linha 1041-1044, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['physicsToWorldTransform']
+  0001 [linha 0] GETUPVAL   2 0 0
+  0002 [linha 0] GETTABLE   R2 R2 K('x')
+  0003 [linha 0] LOADK      R3 K(0)
+  0004 [linha 0] CALL       R1 args=2 results=2
+  0005 [linha 0] GETGLOBAL  R3 _G['cameraSystem']
+  0006 [linha 0] SELF       R3 R3 K('getScreenLeft')
+  0007 [linha 0] CALL       R3 args=1 results=1
+  0008 [linha 0] LT         1 R3 R1
+  0009 [linha 0] JMP        -> 11
+  0010 [linha 0] LOADBOOL   R3 False
+  0011 [linha 0] LOADBOOL   R3 True
+  0012 [linha 0] RETURN     3 2 0
+  0013 [linha 0] RETURN     0 1 0
+  constantes: 0='physicsToWorldTransform', 1='x', 2=0, 3='cameraSystem', 4='getScreenLeft'
+
+== função principal/proto#56 (linha 1046-1048, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R2 R0 K('slingshot')
+  0001 [linha 0] SELF       R2 R2 K('setScopeEnabled')
+  0002 [linha 0] MOVE       4 1 0
+  0003 [linha 0] CALL       R2 args=2 results=0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshot', 1='setScopeEnabled'
+
+== função principal/proto#57 (linha 1050-1052, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('slingshot')
+  0001 [linha 0] SELF       R1 R1 K('getPower')
+  0002 [linha 0] TAILCALL   1 2 0
+  0003 [linha 0] RETURN     1 0 0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshot', 1='getPower'
+
+== função principal/proto#58 (linha 1054-1061, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] TEST       0 0 0
+  0001 [linha 0] JMP        -> 27
+  0002 [linha 0] GETTABLE   R2 R0 K('definition')
+  0003 [linha 0] TEST       2 0 0
+  0004 [linha 0] JMP        -> 27
+  0005 [linha 0] GETTABLE   R2 R0 K('amount')
+  0006 [linha 0] TEST       2 0 1
+  0007 [linha 0] JMP        -> 9
+  0008 [linha 0] LOADK      R2 K(1)
+  0009 [linha 0] SETTABLE   R0 K('amount') R2
+  0010 [linha 0] GETGLOBAL  R2 _G['physicsToWorldTransform']
+  0011 [linha 0] GETTABLE   R3 R1 K('x')
+  0012 [linha 0] GETTABLE   R4 R1 K('y')
+  0013 [linha 0] CALL       R2 args=2 results=2
+  0014 [linha 0] GETGLOBAL  R4 _G['_G']
+  0015 [linha 0] GETTABLE   R4 R4 K('particles')
+  0016 [linha 0] GETTABLE   R4 R4 K('addParticles')
+  0017 [linha 0] GETTABLE   R5 R0 K('definition')
+  0018 [linha 0] GETTABLE   R6 R0 K('amount')
+  0019 [linha 0] MOVE       7 2 0
+  0020 [linha 0] MOVE       8 3 0
+  0021 [linha 0] LOADK      R9 K(0)
+  0022 [linha 0] LOADK      R10 K(0)
+  0023 [linha 0] LOADK      R11 K(0)
+  0024 [linha 0] LOADBOOL   R12 True
+  0025 [linha 0] LOADBOOL   R13 False
+  0026 [linha 0] CALL       R4 args=9 results=0
+  0027 [linha 0] RETURN     0 1 0
+  constantes: 0='definition', 1='amount', 2=1, 3='physicsToWorldTransform', 4='x', 5='y', 6='_G', 7='particles', 8='addParticles', 9=0
+
+== função principal/proto#59 (linha 1063-1065, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   2 0 0
+  0001 [linha 0] MOVE       3 1 0
+  0002 [linha 0] SELF       R4 R0 K('getSlingshotBasePosition')
+  0003 [linha 0] CALL       R4 args=1 results=-1
+  0004 [linha 0] CALL       R2 args=-1 results=0
+  0005 [linha 0] RETURN     0 1 0
+  constantes: 0='getSlingshotBasePosition'
+
+== função principal/proto#60 (linha 1067-1069, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   2 0 0
+  0001 [linha 0] MOVE       3 1 0
+  0002 [linha 0] SELF       R4 R0 K('getLevelStartPosition')
+  0003 [linha 0] CALL       R4 args=1 results=-1
+  0004 [linha 0] CALL       R2 args=-1 results=0
+  0005 [linha 0] RETURN     0 1 0
+  constantes: 0='getLevelStartPosition'
+
+== função principal/proto#61 (linha 1072-1090, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['currentBirdName']
+  0001 [linha 0] TEST       1 0 1
+  0002 [linha 0] JMP        -> 6
+  0003 [linha 0] LOADK      R1 K(0)
+  0004 [linha 0] LOADK      R2 K(0)
+  0005 [linha 0] RETURN     1 3 0
+  0006 [linha 0] GETGLOBAL  R1 _G['objects']
+  0007 [linha 0] GETTABLE   R1 R1 K('world')
+  0008 [linha 0] GETGLOBAL  R2 _G['currentBirdName']
+  0009 [linha 0] GETTABLE   R1 R1 R2
+  0010 [linha 0] GETGLOBAL  R2 _G['getObjectDefinition']
+  0011 [linha 0] GETGLOBAL  R3 _G['currentBirdName']
+  0012 [linha 0] CALL       R2 args=1 results=1
+  0013 [linha 0] SELF       R3 R0 K('getRubberBandPosition')
+  0014 [linha 0] CALL       R3 args=1 results=1
+  0015 [linha 0] SELF       R4 R0 K('getLevelStartPosition')
+  0016 [linha 0] CALL       R4 args=1 results=1
+  0017 [linha 0] GETGLOBAL  R5 _G['distance']
+  0018 [linha 0] GETTABLE   R6 R4 K('x')
+  0019 [linha 0] GETTABLE   R7 R4 K('y')
+  0020 [linha 0] GETTABLE   R8 R3 K('x')
+  0021 [linha 0] GETTABLE   R9 R3 K('y')
+  0022 [linha 0] CALL       R5 args=4 results=1
+  0023 [linha 0] SELF       R6 R0 K('getStretchFactor')
+  0024 [linha 0] CALL       R6 args=1 results=1
+  0025 [linha 0] GETTABLE   R7 R2 K('slingshotLaunchForce')
+  0026 [linha 0] TEST       7 0 1
+  0027 [linha 0] JMP        -> 29
+  0028 [linha 0] GETGLOBAL  R7 _G['defaultForce']
+  0029 [linha 0] GETGLOBAL  R8 _G['physicsScale']
+  0030 [linha 0] MUL        7 R7 R8
+  0031 [linha 0] GETTABLE   R8 R1 K('mass')
+  0032 [linha 0] MUL        7 R7 R8
+  0033 [linha 0] SELF       R8 R0 K('getSlingshotPower')
+  0034 [linha 0] CALL       R8 args=1 results=1
+  0035 [linha 0] MUL        7 R7 R8
+  0036 [linha 0] GETTABLE   R8 R3 K('x')
+  0037 [linha 0] GETTABLE   R9 R4 K('x')
+  0038 [linha 0] SUB        8 R8 R9
+  0039 [linha 0] DIV        8 R8 R5
+  0040 [linha 0] MUL        8 R8 R7
+  0041 [linha 0] MUL        8 R8 R6
+  0042 [linha 0] GETTABLE   R9 R3 K('y')
+  0043 [linha 0] GETTABLE   R10 R4 K('y')
+  0044 [linha 0] SUB        9 R9 R10
+  0045 [linha 0] DIV        9 R9 R5
+  0046 [linha 0] MUL        9 R9 R7
+  0047 [linha 0] MUL        9 R9 R6
+  0048 [linha 0] GETTABLE   R10 R1 K('mass')
+  0049 [linha 0] DIV        10 K(1) R10
+  0050 [linha 0] MUL        11 R8 R10
+  0051 [linha 0] MUL        12 R9 R10
+  0052 [linha 0] RETURN     11 3 0
+  0053 [linha 0] RETURN     0 1 0
+  constantes: 0='currentBirdName', 1=0, 2='objects', 3='world', 4='getObjectDefinition', 5='getRubberBandPosition', 6='getLevelStartPosition', 7='distance', 8='x', 9='y', 10='getStretchFactor', 11='slingshotLaunchForce', 12='defaultForce', 13='physicsScale', 14='mass', 15='getSlingshotPower', 16=1
+
+== função principal/proto#62 (linha 1096-1099, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R2 R0 K('drawSlingScopeAccessories')
+  0001 [linha 0] MOVE       4 1 0
+  0002 [linha 0] CALL       R2 args=2 results=0
+  0003 [linha 0] SELF       R2 R0 K('drawSlingScopeTrajectory')
+  0004 [linha 0] MOVE       4 1 0
+  0005 [linha 0] TAILCALL   2 3 0
+  0006 [linha 0] RETURN     2 0 0
+  0007 [linha 0] RETURN     0 1 0
+  constantes: 0='drawSlingScopeAccessories', 1='drawSlingScopeTrajectory'
+
+== função principal/proto#63 (linha 1104-1115, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R2 R1 K('angle')
+  0001 [linha 0] TEST       2 0 1
+  0002 [linha 0] JMP        -> 4
+  0003 [linha 0] LOADK      R2 K(0)
+  0004 [linha 0] GETGLOBAL  R3 _G['_G']
+  0005 [linha 0] GETTABLE   R3 R3 K('res')
+  0006 [linha 0] GETTABLE   R3 R3 K('getSpritePivot')
+  0007 [linha 0] LOADK      R4 K('SLINGSHOT_POWERUP_SCOPE')
+  0008 [linha 0] CALL       R3 args=1 results=2
+  0009 [linha 0] SELF       R5 R0 K('getLevelStartPosition')
+  0010 [linha 0] CALL       R5 args=1 results=1
+  0011 [linha 0] GETGLOBAL  R6 _G['physicsToWorldTransform']
+  0012 [linha 0] GETTABLE   R7 R5 K('x')
+  0013 [linha 0] GETTABLE   R8 R5 K('y')
+  0014 [linha 0] CALL       R6 args=2 results=2
+  0015 [linha 0] GETGLOBAL  R8 _G['cameraSystem']
+  0016 [linha 0] SELF       R8 R8 K('getZoomScale')
+  0017 [linha 0] CALL       R8 args=1 results=1
+  0018 [linha 0] GETGLOBAL  R9 _G['setRenderState']
+  0019 [linha 0] GETGLOBAL  R10 _G['cameraSystem']
+  0020 [linha 0] SELF       R10 R10 K('getScreenLeftForRendering')
+  0021 [linha 0] CALL       R10 args=1 results=1
+  0022 [linha 0] UNM        10 10 0
+  0023 [linha 0] GETGLOBAL  R11 _G['cameraSystem']
+  0024 [linha 0] SELF       R11 R11 K('getScreenTopForRendering')
+  0025 [linha 0] CALL       R11 args=1 results=1
+  0026 [linha 0] UNM        11 11 0
+  0027 [linha 0] MOVE       12 8 0
+  0028 [linha 0] MOVE       13 8 0
+  0029 [linha 0] MOVE       14 2 0
+  0030 [linha 0] MOVE       15 3 0
+  0031 [linha 0] MOVE       16 4 0
+  0032 [linha 0] CALL       R9 args=7 results=0
+  0033 [linha 0] GETGLOBAL  R9 _G['_G']
+  0034 [linha 0] GETTABLE   R9 R9 K('res')
+  0035 [linha 0] GETTABLE   R9 R9 K('drawSprite')
+  0036 [linha 0] LOADK      R10 K('SLINGSHOT_POWERUP_SCOPE')
+  0037 [linha 0] SUB        11 R6 K(60)
+  0038 [linha 0] SUB        12 R7 K(93)
+  0039 [linha 0] CALL       R9 args=3 results=0
+  0040 [linha 0] RETURN     0 1 0
+  constantes: 0='angle', 1=0, 2='_G', 3='res', 4='getSpritePivot', 5='SLINGSHOT_POWERUP_SCOPE', 6='getLevelStartPosition', 7='physicsToWorldTransform', 8='x', 9='y', 10='cameraSystem', 11='getZoomScale', 12='setRenderState', 13='getScreenLeftForRendering', 14='getScreenTopForRendering', 15='drawSprite', 16=60, 17=93
+
+== função principal/proto#64 (linha 1121-1150, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['dragStarted']
+  0001 [linha 0] TEST       2 0 0
+  0002 [linha 0] JMP        -> 66
+  0003 [linha 0] GETGLOBAL  R2 _G['currentBirdName']
+  0004 [linha 0] TEST       2 0 0
+  0005 [linha 0] JMP        -> 66
+  0006 [linha 0] SELF       R2 R0 K('isBirdDragged')
+  0007 [linha 0] CALL       R2 args=1 results=1
+  0008 [linha 0] TEST       2 0 0
+  0009 [linha 0] JMP        -> 66
+  0010 [linha 0] SELF       R2 R0 K('isRubberBandAtRest')
+  0011 [linha 0] CALL       R2 args=1 results=1
+  0012 [linha 0] TEST       2 0 1
+  0013 [linha 0] JMP        -> 66
+  0014 [linha 0] SELF       R2 R0 K('isStretchedEnoughToShootBird')
+  0015 [linha 0] CALL       R2 args=1 results=1
+  0016 [linha 0] TEST       2 0 0
+  0017 [linha 0] JMP        -> 66
+  0018 [linha 0] SELF       R2 R0 K('getDraggedBird')
+  0019 [linha 0] CALL       R2 args=1 results=1
+  0020 [linha 0] GETGLOBAL  R3 _G['blockTable']
+  0021 [linha 0] GETTABLE   R3 R3 K('blocks')
+  0022 [linha 0] GETTABLE   R4 R2 K('definition')
+  0023 [linha 0] GETTABLE   R3 R3 R4
+  0024 [linha 0] GETTABLE   R4 R3 K('flyVerticalForce')
+  0025 [linha 0] TEST       4 0 1
+  0026 [linha 0] JMP        -> 28
+  0027 [linha 0] LOADK      R4 K(0)
+  0028 [linha 0] GETTABLE   R5 R3 K('flyVerticalAcceleration')
+  0029 [linha 0] TEST       5 0 0
+  0030 [linha 0] JMP        -> 34
+  0031 [linha 0] GETTABLE   R5 R3 K('flyVerticalAcceleration')
+  0032 [linha 0] GETTABLE   R6 R2 K('mass')
+  0033 [linha 0] MUL        4 R5 R6
+  0034 [linha 0] SELF       R5 R0 K('getRubberBandPosition')
+  0035 [linha 0] CALL       R5 args=1 results=1
+  0036 [linha 0] SELF       R6 R0 K('getLaunchVelocity')
+  0037 [linha 0] CALL       R6 args=1 results=2
+  0038 [linha 0] NEWTABLE   8 0 11
+  0039 [linha 0] SETTABLE   R8 K('vx') R6
+  0040 [linha 0] SETTABLE   R8 K('vy') R7
+  0041 [linha 0] SETTABLE   R8 K('verticalForce') R4
+  0042 [linha 0] GETTABLE   R9 R5 K('x')
+  0043 [linha 0] SETTABLE   R8 K('x') R9
+  0044 [linha 0] GETTABLE   R9 R5 K('y')
+  0045 [linha 0] SETTABLE   R8 K('y') R9
+  0046 [linha 0] GETTABLE   R9 R1 K('timer')
+  0047 [linha 0] SETTABLE   R8 K('timer') R9
+  0048 [linha 0] GETGLOBAL  R9 _G['currentBirdName']
+  0049 [linha 0] SETTABLE   R8 K('birdName') R9
+  0050 [linha 0] GETTABLE   R9 R1 K('dotSpriteName')
+  0051 [linha 0] TEST       9 0 1
+  0052 [linha 0] JMP        -> 54
+  0053 [linha 0] LOADK      R9 K('PARTICLE_SLINGDOT')
+  0054 [linha 0] SETTABLE   R8 K('dotSpriteName') R9
+  0055 [linha 0] GETTABLE   R9 R1 K('scopeLength')
+  0056 [linha 0] SETTABLE   R8 K('scopeLength') R9
+  0057 [linha 0] GETTABLE   R9 R1 K('hasAlphaDecay')
+  0058 [linha 0] SETTABLE   R8 K('hasAlphaDecay') R9
+  0059 [linha 0] GETTABLE   R9 R1 K('alphaFactor')
+  0060 [linha 0] SETTABLE   R8 K('alphaFactor') R9
+  0061 [linha 0] GETGLOBAL  R9 _G['drawSlingScopeNative']
+  0062 [linha 0] MOVE       10 8 0
+  0063 [linha 0] CALL       R9 args=1 results=0
+  0064 [linha 0] LOADBOOL   R9 True
+  0065 [linha 0] RETURN     9 2 0
+  0066 [linha 0] LOADBOOL   R2 False
+  0067 [linha 0] RETURN     2 2 0
+  0068 [linha 0] RETURN     0 1 0
+  constantes: 0='dragStarted', 1='currentBirdName', 2='isBirdDragged', 3='isRubberBandAtRest', 4='isStretchedEnoughToShootBird', 5='getDraggedBird', 6='blockTable', 7='blocks', 8='definition', 9='flyVerticalForce', 10=0, 11='flyVerticalAcceleration', 12='mass', 13='getRubberBandPosition', 14='getLaunchVelocity', 15='vx', 16='vy', 17='verticalForce', 18='x', 19='y', 20='timer', 21='birdName', 22='dotSpriteName', 23='PARTICLE_SLINGDOT', 24='scopeLength', 25='hasAlphaDecay', 26='alphaFactor', 27='drawSlingScopeNative'
+
+== função principal/proto#65 (linha 1152-1183, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R3 R1 K('timer')
+  0001 [linha 0] ADD        3 R3 R2
+  0002 [linha 0] SETTABLE   R1 K('timer') R3
+  0003 [linha 0] GETTABLE   R3 R1 K('angle')
+  0004 [linha 0] TEST       3 0 1
+  0005 [linha 0] JMP        -> 7
+  0006 [linha 0] LOADK      R3 K(0)
+  0007 [linha 0] LOADK      R4 K(1)
+  0008 [linha 0] LOADK      R5 K(0)
+  0009 [linha 0] SELF       R6 R0 K('isBirdDragged')
+  0010 [linha 0] CALL       R6 args=1 results=1
+  0011 [linha 0] TEST       6 0 0
+  0012 [linha 0] JMP        -> 21
+  0013 [linha 0] SELF       R6 R0 K('isRubberBandAtRest')
+  0014 [linha 0] CALL       R6 args=1 results=1
+  0015 [linha 0] TEST       6 0 1
+  0016 [linha 0] JMP        -> 21
+  0017 [linha 0] SELF       R6 R0 K('getLaunchVelocity')
+  0018 [linha 0] CALL       R6 args=1 results=2
+  0019 [linha 0] MOVE       5 7 0
+  0020 [linha 0] MOVE       4 6 0
+  0021 [linha 0] GETGLOBAL  R6 _G['_G']
+  0022 [linha 0] GETTABLE   R6 R6 K('res')
+  0023 [linha 0] GETTABLE   R6 R6 K('getSpritePivot')
+  0024 [linha 0] LOADK      R7 K('SLINGSHOT_POWERUP_SCOPE')
+  0025 [linha 0] CALL       R6 args=1 results=2
+  0026 [linha 0] SELF       R8 R0 K('getLevelStartPosition')
+  0027 [linha 0] CALL       R8 args=1 results=1
+  0028 [linha 0] GETGLOBAL  R9 _G['physicsToWorldTransform']
+  0029 [linha 0] GETTABLE   R10 R8 K('x')
+  0030 [linha 0] GETTABLE   R11 R8 K('y')
+  0031 [linha 0] CALL       R9 args=2 results=2
+  0032 [linha 0] MOVE       11 3 0
+  0033 [linha 0] EQ         0 R4 K(0)
+  0034 [linha 0] JMP        -> 37
+  0035 [linha 0] EQ         1 R5 K(0)
+  0036 [linha 0] JMP        -> 80
+  0037 [linha 0] GETGLOBAL  R12 _G['_G']
+  0038 [linha 0] GETTABLE   R12 R12 K('math')
+  0039 [linha 0] GETTABLE   R12 R12 K('atan2')
+  0040 [linha 0] MOVE       13 5 0
+  0041 [linha 0] MOVE       14 4 0
+  0042 [linha 0] CALL       R12 args=2 results=1
+  0043 [linha 0] GETGLOBAL  R13 _G['_G']
+  0044 [linha 0] GETTABLE   R13 R13 K('math')
+  0045 [linha 0] GETTABLE   R13 R13 K('pi')
+  0046 [linha 0] SUB        13 R3 R13
+  0047 [linha 0] LT         0 R12 R13
+  0048 [linha 0] JMP        -> 55
+  0049 [linha 0] GETGLOBAL  R13 _G['_G']
+  0050 [linha 0] GETTABLE   R13 R13 K('math')
+  0051 [linha 0] GETTABLE   R13 R13 K('pi')
+  0052 [linha 0] MUL        13 R13 K(2)
+  0053 [linha 0] ADD        12 R12 R13
+  0054 [linha 0] JMP        -> 66
+  0055 [linha 0] GETGLOBAL  R13 _G['_G']
+  0056 [linha 0] GETTABLE   R13 R13 K('math')
+  0057 [linha 0] GETTABLE   R13 R13 K('pi')
+  0058 [linha 0] ADD        13 R3 R13
+  0059 [linha 0] LT         0 R13 R12
+  0060 [linha 0] JMP        -> 66
+  0061 [linha 0] GETGLOBAL  R13 _G['_G']
+  0062 [linha 0] GETTABLE   R13 R13 K('math')
+  0063 [linha 0] GETTABLE   R13 R13 K('pi')
+  0064 [linha 0] MUL        13 R13 K(2)
+  0065 [linha 0] SUB        12 R12 R13
+  0066 [linha 0] SUB        13 R12 R3
+  0067 [linha 0] MUL        13 R13 R2
+  0068 [linha 0] MUL        13 R13 K(2)
+  0069 [linha 0] ADD        11 R3 R13
+  0070 [linha 0] GETGLOBAL  R13 _G['_G']
+  0071 [linha 0] GETTABLE   R13 R13 K('math')
+  0072 [linha 0] GETTABLE   R13 R13 K('fmod')
+  0073 [linha 0] MOVE       14 11 0
+  0074 [linha 0] GETGLOBAL  R15 _G['_G']
+  0075 [linha 0] GETTABLE   R15 R15 K('math')
+  0076 [linha 0] GETTABLE   R15 R15 K('pi')
+  0077 [linha 0] MUL        15 R15 K(2)
+  0078 [linha 0] CALL       R13 args=2 results=1
+  0079 [linha 0] MOVE       11 13 0
+  0080 [linha 0] SETTABLE   R1 K('angle') R11
+  0081 [linha 0] SETTABLE   R1 K('vx') R4
+  0082 [linha 0] SETTABLE   R1 K('vy') R5
+  0083 [linha 0] RETURN     0 1 0
+  constantes: 0='timer', 1='angle', 2=0, 3=1, 4='isBirdDragged', 5='isRubberBandAtRest', 6='getLaunchVelocity', 7='_G', 8='res', 9='getSpritePivot', 10='SLINGSHOT_POWERUP_SCOPE', 11='getLevelStartPosition', 12='physicsToWorldTransform', 13='x', 14='y', 15='math', 16='atan2', 17='pi', 18=2, 19='fmod', 20='vx', 21='vy'
+
+== função principal/proto#66 (linha 1185-1187, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('alterativeSlingshots')
+  0001 [linha 0] EQ         1 R1 K(None)
+  0002 [linha 0] JMP        -> 6
+  0003 [linha 0] GETTABLE   R1 R0 K('activeSlingshot')
+  0004 [linha 0] EQ         0 R1 K(None)
+  0005 [linha 0] JMP        -> 7
+  0006 [linha 0] LOADBOOL   R1 False
+  0007 [linha 0] LOADBOOL   R1 True
+  0008 [linha 0] RETURN     1 2 0
+  0009 [linha 0] RETURN     0 1 0
+  constantes: 0='alterativeSlingshots', 1=None, 2='activeSlingshot'
+
+== função principal/proto#67 (linha 1189-1197, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] TEST       1 0 0
+  0001 [linha 0] JMP        -> 8
+  0002 [linha 0] LEN        2 1 0
+  0003 [linha 0] LT         0 K(0) R2
+  0004 [linha 0] JMP        -> 8
+  0005 [linha 0] SETTABLE   R0 K('alterativeSlingshots') R1
+  0006 [linha 0] SETTABLE   R0 K('activeSlingshot') K(1)
+  0007 [linha 0] JMP        -> 10
+  0008 [linha 0] SETTABLE   R0 K('alterativeSlingshots') K(None)
+  0009 [linha 0] SETTABLE   R0 K('activeSlingshot') K(None)
+  0010 [linha 0] RETURN     0 1 0
+  constantes: 0=0, 1='alterativeSlingshots', 2='activeSlingshot', 3=1, 4=None
+
+== função principal/proto#68 (linha 1199-1212, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('canChangeActiveSlingshot')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] TEST       1 0 0
+  0003 [linha 0] JMP        -> 22
+  0004 [linha 0] GETTABLE   R1 R0 K('activeSlingshot')
+  0005 [linha 0] GETTABLE   R2 R0 K('activeSlingshot')
+  0006 [linha 0] ADD        2 R2 K(1)
+  0007 [linha 0] SETTABLE   R0 K('activeSlingshot') R2
+  0008 [linha 0] GETTABLE   R2 R0 K('activeSlingshot')
+  0009 [linha 0] GETTABLE   R3 R0 K('alterativeSlingshots')
+  0010 [linha 0] LEN        3 3 0
+  0011 [linha 0] LT         0 R3 R2
+  0012 [linha 0] JMP        -> 14
+  0013 [linha 0] SETTABLE   R0 K('activeSlingshot') K(1)
+  0014 [linha 0] SETTABLE   R0 K('slingshotTransitionPhase') K(1)
+  0015 [linha 0] GETGLOBAL  R2 _G['print']
+  0016 [linha 0] LOADK      R3 K('Changing slingshot from ')
+  0017 [linha 0] MOVE       4 1 0
+  0018 [linha 0] LOADK      R5 K(' to ')
+  0019 [linha 0] GETTABLE   R6 R0 K('activeSlingshot')
+  0020 [linha 0] CONCAT     3 3 6
+  0021 [linha 0] CALL       R2 args=1 results=0
+  0022 [linha 0] RETURN     0 1 0
+  constantes: 0='canChangeActiveSlingshot', 1='activeSlingshot', 2=1, 3='alterativeSlingshots', 4='slingshotTransitionPhase', 5='print', 6='Changing slingshot from ', 7=' to '
+
+== função principal/proto#69 (linha 1214-1237, 2 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETTABLE   R2 R0 K('slingshotTransitionPhase')
+  0001 [linha 0] TEST       2 0 0
+  0002 [linha 0] JMP        -> 56
+  0003 [linha 0] LOADK      R2 K(10)
+  0004 [linha 0] GETTABLE   R3 R0 K('slingshotTransitionPhase')
+  0005 [linha 0] EQ         0 R3 K(1)
+  0006 [linha 0] JMP        -> 14
+  0007 [linha 0] GETTABLE   R3 R0 K('transitionScale')
+  0008 [linha 0] TEST       3 0 1
+  0009 [linha 0] JMP        -> 11
+  0010 [linha 0] LOADK      R3 K(1)
+  0011 [linha 0] MUL        4 R1 R2
+  0012 [linha 0] SUB        3 R3 R4
+  0013 [linha 0] SETTABLE   R0 K('transitionScale') R3
+  0014 [linha 0] GETTABLE   R3 R0 K('transitionScale')
+  0015 [linha 0] LE         0 R3 K(0)
+  0016 [linha 0] JMP        -> 24
+  0017 [linha 0] SETTABLE   R0 K('transitionScale') K(0.01)
+  0018 [linha 0] SELF       R3 R0 K('setPositionByStartObject')
+  0019 [linha 0] GETTABLE   R5 R0 K('alterativeSlingshots')
+  0020 [linha 0] GETTABLE   R6 R0 K('activeSlingshot')
+  0021 [linha 0] GETTABLE   R5 R5 R6
+  0022 [linha 0] CALL       R3 args=2 results=0
+  0023 [linha 0] SETTABLE   R0 K('slingshotTransitionPhase') K(2)
+  0024 [linha 0] GETTABLE   R3 R0 K('slingshotTransitionPhase')
+  0025 [linha 0] EQ         0 R3 K(2)
+  0026 [linha 0] JMP        -> 34
+  0027 [linha 0] GETTABLE   R3 R0 K('transitionScale')
+  0028 [linha 0] TEST       3 0 1
+  0029 [linha 0] JMP        -> 31
+  0030 [linha 0] LOADK      R3 K(1)
+  0031 [linha 0] MUL        4 R1 R2
+  0032 [linha 0] ADD        3 R3 R4
+  0033 [linha 0] SETTABLE   R0 K('transitionScale') R3
+  0034 [linha 0] GETTABLE   R3 R0 K('transitionScale')
+  0035 [linha 0] LE         0 K(1) R3
+  0036 [linha 0] JMP        -> 39
+  0037 [linha 0] SETTABLE   R0 K('transitionScale') K(1)
+  0038 [linha 0] SETTABLE   R0 K('slingshotTransitionPhase') K(None)
+  0039 [linha 0] GETGLOBAL  R3 _G['physicsToWorldTransform']
+  0040 [linha 0] GETUPVAL   4 0 0
+  0041 [linha 0] GETTABLE   R4 R4 K('x')
+  0042 [linha 0] GETUPVAL   5 0 0
+  0043 [linha 0] GETTABLE   R5 R5 K('y')
+  0044 [linha 0] CALL       R3 args=2 results=2
+  0045 [linha 0] GETGLOBAL  R5 _G['newParticles']
+  0046 [linha 0] LOADK      R6 K('explosionBuff')
+  0047 [linha 0] LOADK      R7 K(1)
+  0048 [linha 0] MOVE       8 3 0
+  0049 [linha 0] MOVE       9 4 0
+  0050 [linha 0] LOADK      R10 K(10)
+  0051 [linha 0] LOADK      R11 K(10)
+  0052 [linha 0] LOADK      R12 K(0)
+  0053 [linha 0] LOADBOOL   R13 False
+  0054 [linha 0] LOADBOOL   R14 False
+  0055 [linha 0] CALL       R5 args=9 results=0
+  0056 [linha 0] RETURN     0 1 0
+  constantes: 0='slingshotTransitionPhase', 1=10, 2=1, 3='transitionScale', 4=0, 5=0.01, 6='setPositionByStartObject', 7='alterativeSlingshots', 8='activeSlingshot', 9=2, 10=None, 11='physicsToWorldTransform', 12='x', 13='y', 14='newParticles', 15='explosionBuff'
+
+== função principal/proto#70 (linha 1239-1241, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('hasAlternativeSlingshots')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] TEST       1 0 0
+  0003 [linha 0] JMP        -> 12
+  0004 [linha 0] GETTABLE   R1 R0 K('slingshotTransitionPhase')
+  0005 [linha 0] EQ         0 R1 K(None)
+  0006 [linha 0] JMP        -> 10
+  0007 [linha 0] GETGLOBAL  R1 _G['birdToSlingshotBirdName']
+  0008 [linha 0] EQ         1 R1 K(None)
+  0009 [linha 0] JMP        -> 11
+  0010 [linha 0] LOADBOOL   R1 False
+  0011 [linha 0] LOADBOOL   R1 True
+  0012 [linha 0] RETURN     1 2 0
+  0013 [linha 0] RETURN     0 1 0
+  constantes: 0='hasAlternativeSlingshots', 1='slingshotTransitionPhase', 2=None, 3='birdToSlingshotBirdName'
+
+== função principal/proto#71 (linha 1243-1245, 1 parâmetros, 1 upvalues) ==
+  0000 [linha 0] GETUPVAL   1 0 0
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#72 (linha 1253-1276, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SETTABLE   R0 K('power') K(1)
+  0001 [linha 0] SETTABLE   R0 K('backSprite') K('SLING_SHOT_01_BACK')
+  0002 [linha 0] SETTABLE   R0 K('slingHolderSprite') K('SLING_HOLDER')
+  0003 [linha 0] SETTABLE   R0 K('frontSprite') K('SLING_SHOT_01_FRONT')
+  0004 [linha 0] SELF       R1 R0 K('refreshSprites')
+  0005 [linha 0] CALL       R1 args=1 results=0
+  0006 [linha 0] NEWTABLE   1 0 3
+  0007 [linha 0] SETTABLE   R1 K('r') K(48)
+  0008 [linha 0] SETTABLE   R1 K('g') K(23)
+  0009 [linha 0] SETTABLE   R1 K('b') K(8)
+  0010 [linha 0] SETTABLE   R0 K('rubberBandColor') R1
+  0011 [linha 0] NEWTABLE   1 0 5
+  0012 [linha 0] SETTABLE   R1 K('timer') K(0)
+  0013 [linha 0] SETTABLE   R1 K('angle') K(0)
+  0014 [linha 0] SETTABLE   R1 K('scopeLength') K(1.5)
+  0015 [linha 0] SETTABLE   R1 K('hasAlphaDecay') K(True)
+  0016 [linha 0] SETTABLE   R1 K('alphaFactor') K(0.75)
+  0017 [linha 0] SETTABLE   R0 K('extraTrajectory') R1
+  0018 [linha 0] SETTABLE   R0 K('hasExtraTrajectoryDraw') K(False)
+  0019 [linha 0] RETURN     0 1 0
+  constantes: 0='power', 1=1, 2='backSprite', 3='SLING_SHOT_01_BACK', 4='slingHolderSprite', 5='SLING_HOLDER', 6='frontSprite', 7='SLING_SHOT_01_FRONT', 8='refreshSprites', 9='rubberBandColor', 10='r', 11=48, 12='g', 13=23, 14='b', 15=8, 16='extraTrajectory', 17='timer', 18=0, 19='angle', 20='scopeLength', 21=1.5, 22='hasAlphaDecay', 23=True, 24='alphaFactor', 25=0.75, 26='hasExtraTrajectoryDraw', 27=False
+
+== função principal/proto#73 (linha 1279-1280, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#74 (linha 1282-1291, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SETTABLE   R0 K('backSprite') K('SLING_SHOT_01_BACK')
+  0001 [linha 0] SETTABLE   R0 K('slingHolderSprite') K('SLING_HOLDER')
+  0002 [linha 0] GETTABLE   R1 R0 K('hasSlingScope')
+  0003 [linha 0] TEST       1 0 1
+  0004 [linha 0] JMP        -> 7
+  0005 [linha 0] SETTABLE   R0 K('frontSprite') K('SLING_SHOT_01_FRONT')
+  0006 [linha 0] JMP        -> 8
+  0007 [linha 0] SETTABLE   R0 K('frontSprite') K('SLINGSHOT_POWERUP_BASIC')
+  0008 [linha 0] RETURN     0 1 0
+  constantes: 0='backSprite', 1='SLING_SHOT_01_BACK', 2='slingHolderSprite', 3='SLING_HOLDER', 4='hasSlingScope', 5='frontSprite', 6='SLING_SHOT_01_FRONT', 7='SLINGSHOT_POWERUP_BASIC'
+
+== função principal/proto#75 (linha 1298-1301, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SETTABLE   R0 K('hasSlingScope') R1
+  0001 [linha 0] SELF       R2 R0 K('refreshSprites')
+  0002 [linha 0] CALL       R2 args=1 results=0
+  0003 [linha 0] RETURN     0 1 0
+  constantes: 0='hasSlingScope', 1='refreshSprites'
+
+== função principal/proto#76 (linha 1303-1305, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SETTABLE   R0 K('hasExtraTrajectoryDraw') R1
+  0001 [linha 0] RETURN     0 1 0
+  constantes: 0='hasExtraTrajectoryDraw'
+
+== função principal/proto#77 (linha 1307-1309, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('hasExtraTrajectoryDraw')
+  0001 [linha 0] TEST       1 0 0
+  0002 [linha 0] JMP        -> 5
+  0003 [linha 0] GETTABLE   R1 R0 K('hasSlingScope')
+  0004 [linha 0] NOT        1 1 0
+  0005 [linha 0] RETURN     1 2 0
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0='hasExtraTrajectoryDraw', 1='hasSlingScope'
+
+== função principal/proto#78 (linha 1311-1315, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R2 R0 K('shouldDrawExtraTrajectory')
+  0001 [linha 0] CALL       R2 args=1 results=1
+  0002 [linha 0] TEST       2 0 0
+  0003 [linha 0] JMP        -> 11
+  0004 [linha 0] GETGLOBAL  R2 _G['SlingshotSystem']
+  0005 [linha 0] SELF       R2 R2 K('instance')
+  0006 [linha 0] CALL       R2 args=1 results=1
+  0007 [linha 0] SELF       R2 R2 K('updateSlingScope')
+  0008 [linha 0] GETTABLE   R4 R0 K('extraTrajectory')
+  0009 [linha 0] MOVE       5 1 0
+  0010 [linha 0] CALL       R2 args=3 results=0
+  0011 [linha 0] RETURN     0 1 0
+  constantes: 0='shouldDrawExtraTrajectory', 1='SlingshotSystem', 2='instance', 3='updateSlingScope', 4='extraTrajectory'
+
+== função principal/proto#79 (linha 1317-1325, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] SELF       R1 R0 K('shouldDrawExtraTrajectory')
+  0001 [linha 0] CALL       R1 args=1 results=1
+  0002 [linha 0] TEST       1 0 0
+  0003 [linha 0] JMP        -> 24
+  0004 [linha 0] GETGLOBAL  R1 _G['currentBirdName']
+  0005 [linha 0] TEST       1 0 0
+  0006 [linha 0] JMP        -> 10
+  0007 [linha 0] GETGLOBAL  R1 _G['getObjectDefinition']
+  0008 [linha 0] GETGLOBAL  R2 _G['currentBirdName']
+  0009 [linha 0] CALL       R1 args=1 results=1
+  0010 [linha 0] TEST       1 0 0
+  0011 [linha 0] JMP        -> 24
+  0012 [linha 0] GETTABLE   R2 R1 K('aimAidSprite')
+  0013 [linha 0] TEST       2 0 0
+  0014 [linha 0] JMP        -> 24
+  0015 [linha 0] GETTABLE   R2 R0 K('extraTrajectory')
+  0016 [linha 0] GETTABLE   R3 R1 K('aimAidSprite')
+  0017 [linha 0] SETTABLE   R2 K('dotSpriteName') R3
+  0018 [linha 0] GETGLOBAL  R2 _G['SlingshotSystem']
+  0019 [linha 0] SELF       R2 R2 K('instance')
+  0020 [linha 0] CALL       R2 args=1 results=1
+  0021 [linha 0] SELF       R2 R2 K('drawSlingScopeTrajectory')
+  0022 [linha 0] GETTABLE   R4 R0 K('extraTrajectory')
+  0023 [linha 0] CALL       R2 args=2 results=0
+  0024 [linha 0] RETURN     0 1 0
+  constantes: 0='shouldDrawExtraTrajectory', 1='currentBirdName', 2='getObjectDefinition', 3='aimAidSprite', 4='extraTrajectory', 5='dotSpriteName', 6='SlingshotSystem', 7='instance', 8='drawSlingScopeTrajectory'
+
+== função principal/proto#80 (linha 1327-1373, 2 parâmetros, 8 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['vLength']
+  0001 [linha 0] GETTABLE   R3 R1 K('x')
+  0002 [linha 0] GETTABLE   R4 R1 K('y')
+  0003 [linha 0] CALL       R2 args=2 results=1
+  0004 [linha 0] GETUPVAL   3 0 0
+  0005 [linha 0] SELF       R3 R3 K('new')
+  0006 [linha 0] CALL       R3 args=1 results=1
+  0007 [linha 0] LOADNIL    4 4 0
+  0008 [linha 0] LT         0 K(0) R2
+  0009 [linha 0] JMP        -> 18
+  0010 [linha 0] GETGLOBAL  R5 _G['_G']
+  0011 [linha 0] GETTABLE   R5 R5 K('math')
+  0012 [linha 0] GETTABLE   R5 R5 K('atan2')
+  0013 [linha 0] GETTABLE   R6 R1 K('y')
+  0014 [linha 0] GETTABLE   R7 R1 K('x')
+  0015 [linha 0] CALL       R5 args=2 results=1
+  0016 [linha 0] TEST       5 0 1
+  0017 [linha 0] JMP        -> 19
+  0018 [linha 0] LOADK      R5 K(0)
+  0019 [linha 0] SETUPVAL   5 1 0
+  0020 [linha 0] GETUPVAL   5 2 0
+  0021 [linha 0] LT         0 R2 R5
+  0022 [linha 0] JMP        -> 68
+  0023 [linha 0] GETUPVAL   5 3 0
+  0024 [linha 0] GETTABLE   R5 R5 K('x')
+  0025 [linha 0] GETTABLE   R6 R1 K('x')
+  0026 [linha 0] SUB        5 R5 R6
+  0027 [linha 0] SETTABLE   R3 K('x') R5
+  0028 [linha 0] GETUPVAL   5 3 0
+  0029 [linha 0] GETTABLE   R5 R5 K('y')
+  0030 [linha 0] GETTABLE   R6 R1 K('y')
+  0031 [linha 0] SUB        5 R5 R6
+  0032 [linha 0] SETTABLE   R3 K('y') R5
+  0033 [linha 0] MOVE       4 2 0
+  0034 [linha 0] GETUPVAL   5 4 0
+  0035 [linha 0] SUB        5 R4 R5
+  0036 [linha 0] LT         0 K(0.1) R5
+  0037 [linha 0] JMP        -> 50
+  0038 [linha 0] GETGLOBAL  R5 _G['_G']
+  0039 [linha 0] GETTABLE   R5 R5 K('res')
+  0040 [linha 0] GETTABLE   R5 R5 K('isAudioPlaying')
+  0041 [linha 0] LOADK      R6 K('slingshot_stretched')
+  0042 [linha 0] CALL       R5 args=1 results=1
+  0043 [linha 0] EQ         0 R5 K(False)
+  0044 [linha 0] JMP        -> 50
+  0045 [linha 0] GETGLOBAL  R5 _G['playAudio']
+  0046 [linha 0] LOADK      R6 K('slingshot_stretched')
+  0047 [linha 0] LOADK      R7 K(1)
+  0048 [linha 0] LOADBOOL   R8 False
+  0049 [linha 0] CALL       R5 args=3 results=0
+  0050 [linha 0] SETUPVAL   4 4 0
+  0051 [linha 0] GETUPVAL   5 5 0
+  0052 [linha 0] EQ         0 R5 K(False)
+  0053 [linha 0] JMP        -> 108
+  0054 [linha 0] GETGLOBAL  R5 _G['playAudio']
+  0055 [linha 0] GETGLOBAL  R6 _G['getAudioName']
+  0056 [linha 0] GETGLOBAL  R7 _G['getObjectDefinition']
+  0057 [linha 0] GETUPVAL   8 6 0
+  0058 [linha 0] GETTABLE   R8 R8 K('name')
+  0059 [linha 0] CALL       R7 args=1 results=1
+  0060 [linha 0] GETTABLE   R7 R7 K('selectionSound')
+  0061 [linha 0] CALL       R6 args=1 results=1
+  0062 [linha 0] LOADK      R7 K(1)
+  0063 [linha 0] LOADBOOL   R8 False
+  0064 [linha 0] CALL       R5 args=3 results=0
+  0065 [linha 0] LOADBOOL   R5 True
+  0066 [linha 0] SETUPVAL   5 5 0
+  0067 [linha 0] JMP        -> 108
+  0068 [linha 0] GETUPVAL   5 3 0
+  0069 [linha 0] GETTABLE   R5 R5 K('x')
+  0070 [linha 0] GETTABLE   R6 R1 K('x')
+  0071 [linha 0] GETUPVAL   7 2 0
+  0072 [linha 0] MUL        6 R6 R7
+  0073 [linha 0] DIV        6 R6 R2
+  0074 [linha 0] SUB        5 R5 R6
+  0075 [linha 0] SETTABLE   R3 K('x') R5
+  0076 [linha 0] GETUPVAL   5 3 0
+  0077 [linha 0] GETTABLE   R5 R5 K('y')
+  0078 [linha 0] GETTABLE   R6 R1 K('y')
+  0079 [linha 0] GETUPVAL   7 2 0
+  0080 [linha 0] MUL        6 R6 R7
+  0081 [linha 0] DIV        6 R6 R2
+  0082 [linha 0] SUB        5 R5 R6
+  0083 [linha 0] SETTABLE   R3 K('y') R5
+  0084 [linha 0] GETUPVAL   4 2 0
+  0085 [linha 0] LOADK      R5 K(0)
+  0086 [linha 0] SETUPVAL   5 7 0
+  0087 [linha 0] GETUPVAL   5 5 0
+  0088 [linha 0] EQ         0 R5 K(False)
+  0089 [linha 0] JMP        -> 108
+  0090 [linha 0] GETGLOBAL  R5 _G['playAudio']
+  0091 [linha 0] LOADK      R6 K('slingshot_stretched')
+  0092 [linha 0] LOADK      R7 K(1)
+  0093 [linha 0] LOADBOOL   R8 False
+  0094 [linha 0] CALL       R5 args=3 results=0
+  0095 [linha 0] GETGLOBAL  R5 _G['playAudio']
+  0096 [linha 0] GETGLOBAL  R6 _G['getAudioName']
+  0097 [linha 0] GETGLOBAL  R7 _G['getObjectDefinition']
+  0098 [linha 0] GETUPVAL   8 6 0
+  0099 [linha 0] GETTABLE   R8 R8 K('name')
+  0100 [linha 0] CALL       R7 args=1 results=1
+  0101 [linha 0] GETTABLE   R7 R7 K('selectionSound')
+  0102 [linha 0] CALL       R6 args=1 results=1
+  0103 [linha 0] LOADK      R7 K(1)
+  0104 [linha 0] LOADBOOL   R8 False
+  0105 [linha 0] CALL       R5 args=3 results=0
+  0106 [linha 0] LOADBOOL   R5 True
+  0107 [linha 0] SETUPVAL   5 5 0
+  0108 [linha 0] SELF       R5 R0 K('rubberBandStretchabilityFactor')
+  0109 [linha 0] GETUPVAL   7 1 0
+  0110 [linha 0] CALL       R5 args=2 results=1
+  0111 [linha 0] GETUPVAL   6 2 0
+  0112 [linha 0] MUL        6 R5 R6
+  0113 [linha 0] LT         0 R6 R4
+  0114 [linha 0] JMP        -> 133
+  0115 [linha 0] GETUPVAL   6 3 0
+  0116 [linha 0] GETTABLE   R6 R6 K('y')
+  0117 [linha 0] GETUPVAL   7 2 0
+  0118 [linha 0] MUL        7 R7 R5
+  0119 [linha 0] GETTABLE   R8 R1 K('y')
+  0120 [linha 0] MUL        7 R7 R8
+  0121 [linha 0] DIV        7 R7 R2
+  0122 [linha 0] SUB        6 R6 R7
+  0123 [linha 0] SETTABLE   R3 K('y') R6
+  0124 [linha 0] GETGLOBAL  R6 _G['distance']
+  0125 [linha 0] GETUPVAL   7 3 0
+  0126 [linha 0] GETTABLE   R7 R7 K('x')
+  0127 [linha 0] GETUPVAL   8 3 0
+  0128 [linha 0] GETTABLE   R8 R8 K('y')
+  0129 [linha 0] GETTABLE   R9 R3 K('x')
+  0130 [linha 0] GETTABLE   R10 R3 K('y')
+  0131 [linha 0] CALL       R6 args=4 results=1
+  0132 [linha 0] MOVE       4 6 0
+  0133 [linha 0] RETURN     3 2 0
+  0134 [linha 0] RETURN     0 1 0
+  constantes: 0='vLength', 1='x', 2='y', 3='new', 4=0, 5='_G', 6='math', 7='atan2', 8=0.1, 9='res', 10='isAudioPlaying', 11='slingshot_stretched', 12=False, 13='playAudio', 14=1, 15='getAudioName', 16='getObjectDefinition', 17='name', 18='selectionSound', 19='rubberBandStretchabilityFactor', 20='distance'
+
+== função principal/proto#81 (linha 1376-1378, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('power')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='power'
+
+== função principal/proto#82 (linha 1379-1381, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('backSprite')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='backSprite'
+
+== função principal/proto#83 (linha 1382-1384, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('slingHolderSprite')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='slingHolderSprite'
+
+== função principal/proto#84 (linha 1385-1387, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('frontSprite')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='frontSprite'
+
+== função principal/proto#85 (linha 1388-1390, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('rubberBandColor')
+  0001 [linha 0] RETURN     1 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 0='rubberBandColor'
+
+== função principal/proto#86 (linha 1391-1393, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['getAudioName']
+  0001 [linha 0] LOADK      R2 K('bird_shot')
+  0002 [linha 0] TAILCALL   1 2 0
+  0003 [linha 0] RETURN     1 0 0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='getAudioName', 1='bird_shot'
+
+== função principal/proto#87 (linha 1398-1413, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] LOADK      R2 K(1)
+  0001 [linha 0] LE         0 K(-1.9) R1
+  0002 [linha 0] JMP        -> 8
+  0003 [linha 0] LT         0 R1 K(-1.75)
+  0004 [linha 0] JMP        -> 8
+  0005 [linha 0] ADD        3 R1 K(1.75)
+  0006 [linha 0] UNM        3 3 0
+  0007 [linha 0] DIV        2 R3 K(0.15)
+  0008 [linha 0] LE         0 K(-1.75) R1
+  0009 [linha 0] JMP        -> 13
+  0010 [linha 0] LT         0 R1 K(-1.5)
+  0011 [linha 0] JMP        -> 13
+  0012 [linha 0] LOADK      R2 K(0.25)
+  0013 [linha 0] LE         0 K(-1.5) R1
+  0014 [linha 0] JMP        -> 19
+  0015 [linha 0] LT         0 R1 K(-1.35)
+  0016 [linha 0] JMP        -> 19
+  0017 [linha 0] ADD        3 K(1.5) R1
+  0018 [linha 0] DIV        2 R3 K(0.15)
+  0019 [linha 0] LT         0 R2 K(0.25)
+  0020 [linha 0] JMP        -> 22
+  0021 [linha 0] LOADK      R2 K(0.25)
+  0022 [linha 0] RETURN     2 2 0
+  0023 [linha 0] RETURN     0 1 0
+  constantes: 0=1, 1=-1.9, 2=-1.75, 3=1.75, 4=0.15, 5=-1.5, 6=0.25, 7=-1.35, 8=1.5
+
+== função principal/proto#88 (linha 1420-1424, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['Slingshot']
+  0001 [linha 0] GETTABLE   R1 R1 K('init')
+  0002 [linha 0] MOVE       2 0 0
+  0003 [linha 0] CALL       R1 args=1 results=0
+  0004 [linha 0] SELF       R1 R0 K('setExtraTrajectoryDrawEnabled')
+  0005 [linha 0] LOADBOOL   R3 True
+  0006 [linha 0] CALL       R1 args=2 results=0
+  0007 [linha 0] RETURN     0 1 0
+  constantes: 0='Slingshot', 1='init', 2='setExtraTrajectoryDrawEnabled'

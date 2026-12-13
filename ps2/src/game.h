@@ -307,7 +307,7 @@ int game_powerup_available(const Game *game);
 /* Shop power-ups picked on the selection screen before a stage (powerups/Powerup_*.lua). The port has no coins:
    every power-up is free and unlimited. DOUBLE: pieces score twice. EXTRA_BIRD: one more bird (shop_bird, a BirdType)
    at the end of the queue. HOMING: R2 in flight turns the bird toward the nearest pig. */
-enum {SHOP_DOUBLE=1,SHOP_EXTRA_BIRD=2,SHOP_HOMING=4};
+enum {SHOP_DOUBLE=1,SHOP_EXTRA_BIRD=2,SHOP_HOMING=4,SHOP_SCOPE=8};   /* SHOP_SCOPE: Powerup_SlingScope.lua */
 int game_homing_available(const Game *game);
 int game_use_homing(Game *game);
 /* Starts the stage's Bird Quake, or arms the Power Potion for the next launch; 1 if used. */

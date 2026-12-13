@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.35"
+#define GAME_VERSION "1.9.36"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -426,15 +426,16 @@ static void shop_panel(const Game *g)
     rect(96,96,448,276,edge);rect(100,100,440,268,back);
     font_draw(gs,FONT_BASIC,320,112,1.0f,FONT_CENTER,0x80808080,"Power-ups");
     char line[96];
-    for(int r=0;r<4;r++){
+    for(int r=0;r<5;r++){
         float y=156+r*44;
         if(r==shop_row)rect(112,y-6,416,38,row_on);
-        if(r<3 && (g->shop_mask&(r==0?SHOP_DOUBLE:r==1?SHOP_EXTRA_BIRD:SHOP_HOMING)))rect(118,y+4,10,18,on_mark);
+        if(r<4 && (g->shop_mask&(r==0?SHOP_DOUBLE:r==1?SHOP_EXTRA_BIRD:r==2?SHOP_HOMING:SHOP_SCOPE)))rect(118,y+4,10,18,on_mark);
         if(r==0)snprintf(line,sizeof(line),"Dobro de pontos: %s",g->shop_mask&SHOP_DOUBLE?"ligado":"desligado");
         else if(r==1)snprintf(line,sizeof(line),"Pássaro extra (%s): %s",bird_names[shop_bird_index(g->shop_bird)],g->shop_mask&SHOP_EXTRA_BIRD?"ligado":"desligado");
         else if(r==2)snprintf(line,sizeof(line),"Chapéu teleguiado (R2): %s",g->shop_mask&SHOP_HOMING?"ligado":"desligado");
+        else if(r==3)snprintf(line,sizeof(line),"Mira telescópica: %s",g->shop_mask&SHOP_SCOPE?"ligado":"desligado");
         else snprintf(line,sizeof(line),"Jogar");
-        font_draw(gs,FONT_BASIC,r==3?320:140,y,0.8f,r==3?FONT_CENTER:FONT_LEFT,0x80808080,line);
+        font_draw(gs,FONT_BASIC,r==4?320:140,y,0.8f,r==4?FONT_CENTER:FONT_LEFT,0x80808080,line);
     }
     hint(320,346,1,1,color(255,255,255),"{PADUD} ESCOLHER   {PADLR}/{X} MUDAR   {O} VOLTAR");
 }
@@ -677,13 +678,24 @@ static void render(const Game *g, int connected, int paused,int menu)
         if(o.kind==4){if(pass==1)pig(&o);}
         else if(pass==0)block(&o);
     }
-    if (g->state==AIMING) {
-        for (int i=1; i<=28; i++) {
-            float x,y; game_preview(g,i*0.1f,&x,&y);
-            if (y>render_ground-3 || x>620) break;
-            /* Dark ring and a bigger bright centre: the plain cream dot vanished on light skies. */
-            if(ui_ready() && ui_width(UI_DOT)>0){disk(x,y,3.4f,color(24,30,48));ui_draw(gs,UI_DOT,x,y,1.0f,0x80808080);}   /* Slingshot.lua dotSpriteName PARTICLE_SLINGDOT */
-            else{disk(x,y,4.2f,color(24,30,48));disk(x,y,2.9f,color(255,252,228));}
+    /* Slingshot.lua drawSlingScopeTrajectory -> drawSlingScopeNative (libAngryBirdsClassic.so, 0x105940): only the Sling Scope
+       power-up draws the dots. Its scope table (Powerup_SlingScope.lua): scopeLength 11, hasAlphaDecay, alphaFactor 1.2. The
+       native loop starts at t = fmod(0.2 * timer, 0.2) and steps 0.2 s while t < scopeLength; each dot is PARTICLE_SLINGDOT
+       scaled by 1 - t/scopeLength with alpha alphaFactor * (1 - t/scopeLength). */
+    {
+        static float scope_timer;
+        if(g->state==AIMING && (g->shop_mask&SHOP_SCOPE)){
+            const float length=11.0f,factor=1.2f;
+            scope_timer+=1.0f/60;
+            float t=fmodf(0.2f*scope_timer,0.2f);
+            for(;t<length;t+=0.2f){
+                if(t==0)continue;
+                float x,y;game_preview(g,t,&x,&y);
+                if(y>render_ground-3 || x>620)break;
+                float k=1-t/length,a=factor*k;if(a>1)a=1;
+                if(ui_ready() && ui_width(UI_DOT)>0)ui_draw(gs,UI_DOT,x,y,k,((unsigned)(128*a)<<24)|0x808080);
+                else disk(x,y,4.2f*k,color(255,252,228));
+            }
         }
     }
     for(int i=0;i<game_projectile_count(g);i++){
@@ -964,7 +976,7 @@ static void render(const Game *g, int connected, int paused,int menu)
     {
         float y=96;
         typedef struct {u64 disc;const char *mark;int on;const char *label;} Entry;
-        Entry entry[4];int n=0;
+        Entry entry[5];int n=0;
         const u64 grey=color(110,118,120);
         int pu=game_powerup(g);
         if(pu==POWERUP_KING_SLING)entry[n++]=(Entry){color(220,150,30),"R",1,"ESTILINGUE REAL"};
@@ -973,6 +985,7 @@ static void render(const Game *g, int connected, int paused,int menu)
         else if(pu==POWERUP_BIRD_QUAKE)entry[n++]=(Entry){color(190,110,50),"T",game_powerup_available(g),"{L2} TERREMOTO"};
         if(g->shop_mask&SHOP_HOMING)entry[n++]=(Entry){color(70,160,230),"H",game_homing_available(g),"{R2} CHAPÉU TELEGUIADO"};
         if(g->shop_mask&SHOP_DOUBLE)entry[n++]=(Entry){color(240,190,40),"2X",1,"PONTOS EM DOBRO"};
+        if(g->shop_mask&SHOP_SCOPE)entry[n++]=(Entry){color(120,200,140),"M",1,"MIRA TELESCÓPICA"};
         if(g->shop_mask&SHOP_EXTRA_BIRD)entry[n++]=(Entry){g->shop_bird==BIRD_BLUE_TYPE?color(70,140,230):g->shop_bird==BIRD_YELLOW_TYPE?color(240,200,40):color(210,50,40),"+1",1,"PÁSSARO EXTRA"};
         for(int i=0;i<n;i++,y+=30){
             const Entry *e=&entry[i];
@@ -1132,15 +1145,16 @@ static void render(const Game *g, int connected, int paused,int menu)
             rect(90,150,460,230,color(24,52,50));rect(94,154,452,222,dark);
             text(112,166,2,gold,"POWER-UPS");
             snprintf(line,sizeof(line),"%s",game_level_title(shop_open-1));text(112,192,1,color(156,195,178),line);
-            for(int r=0;r<4;r++){
+            for(int r=0;r<5;r++){
                 float y=218+r*30;if(r==shop_row)rect(104,y-6,432,26,panel);
                 u64 c=r==shop_row?gold:cream;
                 if(r==0)snprintf(line,sizeof(line),"DOBRO DE PONTOS     %s",g->shop_mask&SHOP_DOUBLE?"LIGADO":"DESLIGADO");
                 else if(r==1)snprintf(line,sizeof(line),"PASSARO EXTRA  %-9s %s",shop_bird_names[shop_bird_index(g->shop_bird)],g->shop_mask&SHOP_EXTRA_BIRD?"LIGADO":"DESLIGADO");
                 else if(r==2)snprintf(line,sizeof(line),"CHAPEU TELEGUIADO  %s",g->shop_mask&SHOP_HOMING?"LIGADO":"DESLIGADO");
+                else if(r==3)snprintf(line,sizeof(line),"MIRA TELESCOPICA   %s",g->shop_mask&SHOP_SCOPE?"LIGADO":"DESLIGADO");
                 else snprintf(line,sizeof(line),"JOGAR");
                 text(120,y,1,c,line);
-                if(r<3 && (g->shop_mask&(r==0?SHOP_DOUBLE:r==1?SHOP_EXTRA_BIRD:SHOP_HOMING)))rect(112,y,5,10,on);
+                if(r<4 && (g->shop_mask&(r==0?SHOP_DOUBLE:r==1?SHOP_EXTRA_BIRD:r==2?SHOP_HOMING:SHOP_SCOPE)))rect(112,y,5,10,on);
             }
             hint(112,352,1,0,cream,"{PADUD} ESCOLHER  {PADLR}/{X} MUDAR  {O} VOLTAR");
             if(g->shop_mask&SHOP_HOMING)text(112,366,1,color(156,195,178),"R2 NO VOO: O PASSARO PERSEGUE O PORCO");
@@ -1419,12 +1433,12 @@ int main(int argc,char **argv)
             }
             if(shop_open){
                 int bi=shop_bird_index(g.shop_bird);
-                if(keys&MENU_KEY_UP){shop_row=(shop_row+3)%4;audio_play(SFX_MENU_MOVE);}
-                else if(keys&MENU_KEY_DOWN){shop_row=(shop_row+1)%4;audio_play(SFX_MENU_MOVE);}
+                if(keys&MENU_KEY_UP){shop_row=(shop_row+4)%5;audio_play(SFX_MENU_MOVE);}
+                else if(keys&MENU_KEY_DOWN){shop_row=(shop_row+1)%5;audio_play(SFX_MENU_MOVE);}
                 else if(keys&MENU_KEY_BACK){shop_open=0;audio_play(SFX_MENU_BACK);}
                 else if(keys&(MENU_KEY_LEFT|MENU_KEY_RIGHT|MENU_KEY_OK)){
                     if(shop_row==1 && (keys&(MENU_KEY_LEFT|MENU_KEY_RIGHT))){bi=(bi+((keys&MENU_KEY_RIGHT)?1:2))%3;g.shop_bird=shop_bird_types[bi];g.shop_mask|=SHOP_EXTRA_BIRD;audio_play(SFX_MENU_MOVE);}
-                    else if(shop_row<3){g.shop_mask^=shop_row==0?SHOP_DOUBLE:shop_row==1?SHOP_EXTRA_BIRD:SHOP_HOMING;audio_play(SFX_MENU_MOVE);}
+                    else if(shop_row<4){g.shop_mask^=shop_row==0?SHOP_DOUBLE:shop_row==1?SHOP_EXTRA_BIRD:shop_row==2?SHOP_HOMING:SHOP_SCOPE;audio_play(SFX_MENU_MOVE);}
                     else if(keys&MENU_KEY_OK){
                         int lv=shop_open-1;shop_open=0;
                         if(game_load_level(&g,lv)){ui_fx_for_level(&g);menu=0;paused=0;audio_play(SFX_MENU_CONFIRM);if(episode_intro(g.level,g.highscores))audio_play(SFX_START);}
@@ -1437,7 +1451,7 @@ int main(int argc,char **argv)
             else if(result==MENU_ENTERED)audio_play(SFX_MENU_CONFIRM);
             else if(result==MENU_LOCKED)audio_play(SFX_MENU_BACK);
             else if(result==MENU_LEFT_SCREEN){audio_play(SFX_MENU_BACK);if(was==MENU_MAIN)menu=0;}
-            else if(result==MENU_PLAY){shop_open=menu_episode_first(menu_state.episode)+menu_state.level+1;shop_row=3;if(!g.shop_bird)g.shop_bird=BIRD_RED_TYPE;audio_play(SFX_MENU_CONFIRM);}
+            else if(result==MENU_PLAY){shop_open=menu_episode_first(menu_state.episode)+menu_state.level+1;shop_row=4;if(!g.shop_bird)g.shop_bird=BIRD_RED_TYPE;audio_play(SFX_MENU_CONFIRM);}
             old_buttons=buttons;previously_connected=connected;render(&g,connected,paused,menu);continue;
         }
         if(g.state==WON && won_wait>0)won_wait-=frame_seconds;
