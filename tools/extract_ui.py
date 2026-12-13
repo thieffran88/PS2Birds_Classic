@@ -14,7 +14,7 @@ import argparse,json,struct,zipfile
 from pathlib import Path
 from game_profiles import decode_payload
 from extract_sprites import decode_png_frame
-SCALE=0.4;PAGE=128;PAGE_H=960;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.68;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
+SCALE=0.4;PAGE=128;PAGE_H=1024;FX_SIZE=128;FX_DESIGN=0.75;POTION_SCALE=0.1;GEM_SCALE=0.5;BAT_SCALE=0.3;PARTICLE_SCALE=0.68;SCORE_SCALE=0.4   # the 5K/10K score sprites are stored at 0.45 (the page is full) and drawn 0.75/0.45 larger
 # Order = identifiers in ps2/src/ui.h.
 UI=[('STAR_1','MENU_GRADIENTS_1','BIG_STAR_1'),('STAR_2','MENU_GRADIENTS_1','BIG_STAR_2'),('STAR_3','MENU_GRADIENTS_1','BIG_STAR_3'),
     ('NEW_HIGHSCORE','MENU_ELEMENTS_1_1','NEW_HIGHSCORE_BADGE'),('MENU','BUTTONS_SHEET_1_1','BUTTON_MENU'),
@@ -34,7 +34,7 @@ PARTICLES+=['CAKE_SCORE_1']   # BirthdayCake_1's score sprite (blocks.lua), stor
 PARTICLES+=['DOUBLE_SCORE_1','DROP_SMALL','EGG_SHELL_1','EGG_SHELL_2','EGG_SHELL_3']   # Powerup_DoubleScore popup, dropBuff (CRACK drip), quake_smoke (Bird Quake), eggShells (white bird egg)
 PARTICLES+=['EXPLOSION','EXPLOSION_PARTICLE1']   # explosion.lua flash (stored 0.3) and powerupBurst spark (0.4)
 PARTICLES+=['FEATHER_PARTICLE%d'%i for i in (1,2,3,4,5,6)]+['ORANGE_FEATHER_%d'%i for i in (1,2,3)]+['PINK_FEATHER_%d'%i for i in (1,2,3)]+['PARTICLE_SLINGDOT']   # orangeBuff (globe bird feathers); redBirdPissed / redBirdPissedTrail (Egg Defender red bird charge)
-PARTICLES+=['P_SMOKE_3']   # levelCompleteStars1-3 / giftBoxClaimBuff: the smoke puff mixed into the star burst
+PARTICLES+=['P_SMOKE_3']+[f'SMOKE_CLOUD_{i}' for i in range(1,7)]   # levelCompleteStars1-3 / giftBoxClaimBuff: the smoke puff mixed into the star burst
 FX_KSLING=['POWERUP_SEQUENCE_%d'%i for i in range(1,10)]+['POP_PIG']   # superSlingActivation animation (King Sling), POP_PIG (Egg Defender level failed)
 FX_PPOT=['POWER_POTION_SEQUENCE_%d'%i for i in (1,2,3)]+['POWER_POTION_TRANSFORMATION_1','POWER_POTION_TRANSFORMATION_2']+['P_BIRDBUBBLE_%d'%i for i in (1,2,3)]+['P_BUBBLE_POP_%d'%i for i in (1,2,3)]   # powerPotionTrail, superSeedActivation (Power Potion bird)
 FX_FSCORE=['FLOWER_%d_SCORE_1'%i for i in (1,2,3,4,5,6,7)]+['FLOWER_7_SCORE_bone','GIFT_SCORE_BLUE','GIFT_SCORE_RED','GIFT_SCORE_WHITE','GOLDPOT_SCORE_1']+['PARTICLE_CHOCO_%d'%i for i in (1,2,3,4)]+['PARTICLE_PINK_%d'%i for i in (1,2,3)]+['PARTICLE_MINT_%d'%i for i in (1,2,3)]+['P_COIN_%d'%i for i in (1,2,3,4,5)]+['P_CONFETTI_%s_%d'%(c,i) for c in ('BLUE','GREEN','SILVER') for i in (1,2,3)]+['P_EASTEREGG_%d'%i for i in range(1,7)]+['P_FLOWER_%d'%i for i in (1,2,3,6,7,8,9,12,13,14)]+['P_GEM_%d'%i for i in (1,2,3)]+['P_GIFT_RED_%d'%i for i in range(1,6)]+['P_GIFT_BLUE_%d'%i for i in range(1,6)]+['P_GIFT_WHITE_%d'%i for i in range(1,6)]+['P_PLANK_1','P_PLANK_2','P_PEARL_1']+['P_POT_%d'%i for i in (1,2,3)]   # block score sprites (blocks.lua flowers, Dino fruit/necklace); loaded in levels with those blocks
@@ -51,6 +51,7 @@ FX_POTIONS+=[f'BP_BUBBLE_PARTICLE_{i}' for i in (1,2,3,4,5)]   # the bubble gun'
 FX_POTIONS+=['CANNON_PARTICLE_1','CANNON_PARTICLE_2','CANNON_PARTICLE_3']   # cannonShotExplosion (Egg Defender cannons); those levels always load this pack
 FX_POTIONS+=['FLOWER_PARTICLE_1','FLOWER_PARTICLE_2','FLOWER_BLUE_PARTICLE','FLOWER_RED_PARTICLE']   # flowerBuffBlue / flowerBuffRed petals (Egg Defender FlowerBlue / FlowerRed blocks)
 FX_POTIONS+=['FLAME_PARTICLE_%d'%i for i in (1,2,3,4,5,6,7)]   # BP_CANNON_FUSE_FLAME (Egg Defender cannon fuse, EggDefenderGadget_Cannon.lua); same pack as the cannon puff
+FX_POTIONS+=[f'SAND_BAG_PARTICULE_{i}' for i in (1,2,3)]   # sandBuff (Egg Defender BP_*_SAND_BAG blocks)
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
 FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]
@@ -145,7 +146,7 @@ def extract(apk,out):
             rgba,w,h,_=sheet_sprite(z,'PARTICLES_1',name);return rgba,w,h
         for name in PARTICLES:
             rgba,w,h=load(name)
-            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.3 if name=='EXPLOSION' else 0.4 if name=='EXPLOSION_PARTICLE1' else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else 0.2 if name=='PARTICLE_SLINGDOT' else 0.3 if name=='P_SMOKE_3' else 0.5 if name.startswith('PINK_FEATHER') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
+            rgba,w,h=scale(rgba,w,h,CLOUD_SCALE if name.startswith('EXPLOSION') else SCORE_SCALE if (name[0].isdigit() or name.startswith('CAKE_SCORE') or name=='DOUBLE_SCORE_1') else 0.3 if name=='EXPLOSION' else 0.4 if name=='EXPLOSION_PARTICLE1' else 0.6 if name.startswith(('BUBBLE_PARTICLE','BURP_BUBBLE')) else 0.5 if name.startswith('BLACK_ELECTRO') else 0.2 if name=='PARTICLE_SLINGDOT' else 0.3 if name=='P_SMOKE_3' else 0.2 if name.startswith('SMOKE_CLOUD') else 0.5 if name.startswith('PINK_FEATHER') else PARTICLE_SCALE);sprites.append((name,w,h,rgba))
         fx=[]
         for group in (FX_POTIONS,FX_GEMS,FX_ELECTRIC,FX_FLAG,FX_GIFT,FX_QUAKE,FX_BURST,FX_FSCORE,FX_KSLING,FX_PPOT):
             full=[(n,)+load(n) for n in group];f=FX_DESIGN

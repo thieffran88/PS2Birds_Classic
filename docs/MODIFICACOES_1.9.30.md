@@ -1,0 +1,7 @@
+# 1.9.30 — SMOKE_CLOUD_1-6 e SAND_BAG_PARTICULE_1-3 (SMOKE_BUFF_PURPLE1-3 e SPOOKY_PARTICLE pendentes)
+
+- **SMOKE_CLOUD_1-6**: `smokeBuff.lua` é a partícula de remoção do material `pigMaterial` (materials.lua): 6 quadros tocados em 0,35 s, escala 1,5. O porco que estoura agora solta essa animação (além da fumaça SMOKE_BUFF que o port já tinha). Visto no PCSX2 num estouro real de porco (fase 1). Os sprites ficam no UI.BIN, guardados a 0,2x.
+- **SAND_BAG_PARTICULE_1-3**: `sandBuff.lua`, usada por BP_SINGLE_SAND_BAG / BP_TWO_SAND_BAGS / BP_THREE_SAND_BAGS (Egg Defender). Código de quebra 25; os sprites entram no pacote de efeitos POTIONS (o das fases Egg Defender). Visto no PCSX2 só com disparo fixo temporário (removido); a quebra real de um saco de areia não foi testada.
+- **UI.BIN**: a página principal (128×960) estava cheia e não coube nem um sprite pequeno; agora tem 128×1024 (`ui.c` aceita 1024). UI_COUNT=113, UI_TOTAL=308.
+- **SMOKE_BUFF_PURPLE1-3** (não portados): `Slingshot.lua` troca a fumaça de remoção do pássaro (`smokeBuff` → `smokeBuffBirdsPurple`) quando ele foi lançado com o King Sling/Power Potion. O port não tem fumaça de remoção do pássaro (`smokeBuffBirdsDefault`) nem esse gancho; fica para quando houver.
+- **SPOOKY_PARTICLE** (não portado): `suctionAirFlow*.lua`, o ar puxado para a boca do sugador do Egg Defender (partículas que correm até o sugador enquanto ele suga). O port não expõe o estado/posição do sugador ao desenhista.

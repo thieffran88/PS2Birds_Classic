@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.29"
+#define GAME_VERSION "1.9.30"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -682,11 +682,14 @@ static void render(const Game *g, int connected, int paused,int menu)
         for(int k=0;k<GAME_POPUPS;k++){
             const GamePopup *pp=&g->popups[k];if(pp->time!=0 || pp->life<=0)continue;
             int m=pp->kind==POPUP_PIECE?pp->material&255:pp->material;
-            if(pp->kind==POPUP_PIG)for(int i=0;i<4;i++)SPAWN(UI_SMOKE+rand()%3,pp->x,pp->y,40,1.0f,0.7f);
+            if(pp->kind==POPUP_PIG){for(int i=0;i<4;i++)SPAWN(UI_SMOKE+rand()%3,pp->x,pp->y,40,1.0f,0.7f);
+                /* smokeBuff (pigMaterial): SMOKE_CLOUD_1-6 played over 0.35 s at scale 1.5 */
+                SPAWN(UI_SMOKECLOUD,pp->x,pp->y,0,5.1f,0.35f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vx=part[_l].vy=0;part[_l].spin=0;part[_l].angle=0;part[_l].kind=5;}}
             else if(pp->kind==POPUP_PIECE){
                 int base=m==2?UI_LIGHT:m==5?UI_ROCK:UI_WOOD,kinds=m==2?5:3;
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
                 else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
+                else if(((pp->material>>16)&255)==25){base=UI_SAND;kinds=3;}   /* sandBuff.lua */
                 else if(((pp->material>>16)&255)==23){base=UI_RUBY;kinds=3;}   /* rubyBreak.lua */
                 else if(((pp->material>>16)&255)==24){base=UI_RUST;kinds=5;}   /* rustBuff.lua */
                 else if(((pp->material>>16)&255)==3){for(int i=0;i<5;i++){SPAWN(UI_BAT,pp->x,pp->y,60,1.0f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vy=-60-rand()%60;part[_l].angle=0;part[_l].spin=0;}}base=-1;}      /* batBuff.lua: bats fly up */   /* amberBreak.lua */
@@ -849,7 +852,7 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         for(int i=0;i<PARTICLES;i++){
             if(part[i].life<=0)continue;
-            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=((part[i].sprite>=UI_BAT && part[i].sprite<UI_BAT+3)?0.0f:(part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?0.0f:(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5)?-10.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_FLAME)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT && part[i].sprite<UI_BAT+3)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
+            if(!paused && !menu){part[i].life-=dt;if(part[i].kind==4)part[i].sprite=UI_CANNON+2-(int)((1-part[i].life/part[i].max)*2.99f);if(part[i].kind==5){int fr=(int)((1-part[i].life/part[i].max)*6);part[i].sprite=UI_SMOKECLOUD+(fr>5?5:fr);}else if(part[i].kind){if(part[i].kind==2)part[i].vy-=300*dt;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;if(part[i].kind!=4)part[i].sprite=(part[i].kind==3?UI_BURP:UI_PUFF)+(int)((1-part[i].life/part[i].max)*(part[i].kind==3?3.99f:4.99f));}else{part[i].vy+=((part[i].sprite>=UI_BAT && part[i].sprite<UI_BAT+3)?0.0f:(part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?0.0f:(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5)?-10.0f:(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?-20.0f:part[i].sprite==UI_QSMOKE?30.0f:(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_FLAME)?-8.0f:300.0f)*dt;if(part[i].sprite>=UI_BAT && part[i].sprite<UI_BAT+3)part[i].sprite=UI_BAT+((int)((part[i].max-part[i].life)*12))%3;part[i].x+=part[i].vx*dt;part[i].y+=part[i].vy*dt;part[i].angle+=part[i].spin*dt;}}
             if(part[i].sprite>=UI_SEQ && part[i].sprite<UI_SEQ+5){int fr=(int)((1-part[i].life/part[i].max)*5);part[i].sprite=UI_SEQ+(fr>4?4:fr);}
             float t=part[i].life/part[i].max;unsigned a=(unsigned)(0x80*(t<0.3f?t/0.3f:1));
             ui_draw_rotated(gs,part[i].sprite,part[i].x,part[i].y,part[i].scale*((part[i].sprite>=UI_RFEATHER && part[i].sprite<UI_RFEATHER+6)?t:part[i].sprite==UI_FLASH?t:part[i].sprite==UI_SPARK?(0.2f+0.8f*t):1.0f)*(part[i].sprite==UI_QSMOKE?(0.6f+0.5f*t):(part[i].sprite>=UI_SHELL && part[i].sprite<UI_SHELL+3)?(1.0f-0.4f*(1-t)):1.0f)*(part[i].kind==1?(1.0f-0.75f*(1-t)):part[i].kind==2?(1.0f+2.0f*(1-t)):part[i].kind==3?(1.0f+4.0f*(1-t)):part[i].kind==4?(0.6f+0.5f*(1-t)):1.0f)*((part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)?0.35f/0.3f:1.0f)*(((part[i].sprite>=UI_SMOKE && part[i].sprite<UI_SMOKE+3)||(part[i].sprite>=UI_CLOUD && part[i].sprite<UI_CLOUD+6)||(part[i].sprite>=UI_POTION_BLACK && part[i].sprite<UI_FLAME))?1.6f-0.6f*t:1),part[i].angle,0x00808080u|(a<<24));
