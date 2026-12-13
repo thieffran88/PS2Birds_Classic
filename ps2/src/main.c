@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.41"
+#define GAME_VERSION "1.9.42"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -1436,9 +1436,9 @@ int main(int argc,char **argv)
         if(pressed & PAD_R3){audio_toggle();music_set_enabled(!strcmp(audio_status(),"SOM LIGADO"));}
         if(pressed & PAD_L1)save_mc_request();
         if(egg_popup>0)egg_popup-=1.0f/60;
-        if(!menu && !paused && !(g.golden_egg[g.level>>3]&(1<<(g.level&7))) && egg_hidden_check(&g)){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_STAR_3);save_mc_request();}
+        if(!menu && !paused && !(g.golden_egg[g.level>>3]&(1<<(g.level&7))) && egg_hidden_check(&g)){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_GOLDEN_EGG);save_mc_request();}
         int egg_taken=0;   /* Triangle opens the chest while the egg is still in it (instead of restarting the stage) */
-        if(!menu && !paused && (pressed & PAD_TRIANGLE) && egg_chest_level(&g) && egg_chest_present(&g) && !(g.golden_egg[g.level>>3]&(1<<(g.level&7)))){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_STAR_3);save_mc_request();egg_taken=1;}
+        if(!menu && !paused && (pressed & PAD_TRIANGLE) && egg_chest_level(&g) && egg_chest_present(&g) && !(g.golden_egg[g.level>>3]&(1<<(g.level&7)))){g.golden_egg[g.level>>3]|=(unsigned char)(1<<(g.level&7));egg_popup=3.0f;audio_play(SFX_GOLDEN_EGG);save_mc_request();egg_taken=1;}
         if(!menu && !paused && (pressed & PAD_L2) && game_use_powerup(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(!menu && !paused && (pressed & PAD_R2) && game_use_homing(&g)){act_seq++;audio_play(SFX_EXPLOSION);}
         if(pressed & PAD_SELECT){menu=!menu;menu_open(&menu_state,g.level);audio_play(menu?SFX_MENU_MOVE:SFX_MENU_BACK);}

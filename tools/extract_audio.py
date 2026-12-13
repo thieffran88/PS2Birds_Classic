@@ -34,6 +34,8 @@ CLASSIC_VARIANT_GROUPS=[('HIT_PIG','piglette collision',3),('DMG_PIG','piglette 
  ('HIT_BONE','7_6_0/bone_collision_{}',3),('DMG_BONE','7_6_0/bone_damage_{}',3),
  ('CANNON','cannon_shot_{:02d}',2),('ELECTRO','pigs_electrocuted_{:02d}',3),('CAKE','birthday_cake{}',2),('PALM','7_6_0/palm_leaves_{}',3),('PIPE','metal_pipe_destroyed_{:02d}',3),
  ('HIT_PINK','pink_collision_{:02d}',3),('HIT_GLOBE','Globe_Bird_Hit_{}',3)]   # after the shared groups; Classic only; a '{}' in the prefix is the variant number
+# After the variants (so no earlier id moves): the golden egg jingle (goldenegg.ogg, played by the GOLDEN_EGG reward popup).
+CLASSIC_LAST=[('GOLDEN_EGG','goldenegg',7,0)]
 def variant_sounds(entries,groups=None):
     """The extra entries of VARIANT_GROUPS, with the channel and cooldown of their base effect."""
     by={n:(ch,cd) for n,_,ch,cd in entries};out=[]
@@ -90,7 +92,7 @@ def write_sounds_bin(entries,bank,path):
 def extract(apk,out,ffmpeg,adpenc):
  bank=bytearray();entries=[]
  with zipfile.ZipFile(apk) as archive,tempfile.TemporaryDirectory(prefix='ps2birds-audio-') as folder:
-  for name,filename,channel,cooldown in list(SOUNDS)+CLASSIC_ONLY+variant_sounds(list(SOUNDS)+CLASSIC_ONLY,VARIANT_GROUPS+CLASSIC_VARIANT_GROUPS):
+  for name,filename,channel,cooldown in list(SOUNDS)+CLASSIC_ONLY+variant_sounds(list(SOUNDS)+CLASSIC_ONLY,VARIANT_GROUPS+CLASSIC_VARIANT_GROUPS)+CLASSIC_LAST:
    source='assets/data/audio/sfx/'+filename+'.ogg';ogg=archive.read(source)
    if not ogg.startswith(b'OggS'):raise ValueError('Unsupported audio container: '+source)
    p=Path(folder)/'input.ogg';wav=Path(folder)/'effect.wav';encoded=Path(folder)/'effect.adp';p.write_bytes(ogg)

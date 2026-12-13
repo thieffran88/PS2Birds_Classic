@@ -63,7 +63,8 @@
 #define SFX_HIT_PINK 57           /* pink_collision_01 */
 #define SFX_HIT_GLOBE 58          /* Globe_Bird_Hit_1 */
 #define SFX_BASE_COUNT 59
-#define SFX_COUNT 105     /* 59 effects + 46 variants (audio_variants) */
+#define SFX_GOLDEN_EGG 105        /* goldenegg (after the variants) */
+#define SFX_COUNT 106     /* 59 effects + 46 variants (audio_variants) + the golden egg jingle */
 #define SFX_CHANNELS 10
 typedef struct {int channel,cooldown;} AudioAsset;
 static const AudioAsset audio_assets[SFX_COUNT]={
@@ -172,6 +173,7 @@ static const AudioAsset audio_assets[SFX_COUNT]={
  {6,6},   /* HIT_PINK variant 3 */
  {6,6},   /* HIT_GLOBE variant 2 */
  {6,6},   /* HIT_GLOBE variant 3 */
+ {7,0},   /* GOLDEN_EGG */
 };
 /* Sounds the originals pick at random among several recordings: the base effect (a1) and `count`-1 extra effects from `first` on (extract_audio.py VARIANT_GROUPS, same order). */
 typedef struct {int base,first,count;} AudioVariant;
