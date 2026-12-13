@@ -787,7 +787,7 @@ static void render(const Game *g, int connected, int paused,int menu)
         }
         for(int i=game_projectile_count(g);i<16;i++)prev_hit[i]=0;
         /* explosionBuff: clouds EXPLOSION_CLOUD_1-6 spread from the blast, growing as they fade. */
-        if((g->events&GAME_EVENT_EXPLOSION) && g->explosion_x>-200 && g->explosion_x<840 && g->explosion_y>-200 && g->explosion_y<650)for(int i=0;i<8;i++)SPAWN(UI_CLOUD+rand()%6,g->explosion_x,g->explosion_y,70,2.2f,0.8f);{SPAWN(UI_FLASH,g->explosion_x,g->explosion_y,0,5.2f,0.25f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=11.0f;}   /* particles/explosion.lua */
+        if((g->events&GAME_EVENT_EXPLOSION) && g->explosion_x>-200 && g->explosion_x<840 && g->explosion_y>-200 && g->explosion_y<650){for(int i=0;i<8;i++)SPAWN(UI_CLOUD+rand()%6,g->explosion_x,g->explosion_y,70,2.2f,0.8f);SPAWN(UI_FLASH,g->explosion_x,g->explosion_y,0,5.2f,0.25f);int l=(next+PARTICLES-1)%PARTICLES;part[l].vx=part[l].vy=0;part[l].spin=11.0f;}   /* particles/explosion.lua */
         /* VialEffects.lua: a broken vial scatters AB_POTION_BROKEN1/2 glass (vialGlassBuff) and a coloured smoke puff (vial*SmokeBuff); the pigs it marked
            keep puffing that smoke (orange: vialOrangeSmokeBuff, pink: vialBlackSmokeBuff) with a top buff (EXPA / SKULL-like ring) until they pop. */
         {
