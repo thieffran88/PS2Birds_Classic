@@ -1,5 +1,5 @@
 /* Version shown on the title and in the diagnostics (the Rio port has its own repository, PS2Birds-Rio). */
-#define GAME_VERSION "1.9.28"
+#define GAME_VERSION "1.9.29"
 #define GAME_NAME "PS2Birds Classic"
 #include <tamtypes.h>
 #include <kernel.h>
@@ -687,6 +687,8 @@ static void render(const Game *g, int connected, int paused,int menu)
                 int base=m==2?UI_LIGHT:m==5?UI_ROCK:UI_WOOD,kinds=m==2?5:3;
                 if(((pp->material>>16)&255)==1){base=UI_AMBER;kinds=3;}   /* amberBreak.lua */
                 else if(((pp->material>>16)&255)==2){base=UI_AMETHYST;kinds=4;}
+                else if(((pp->material>>16)&255)==23){base=UI_RUBY;kinds=3;}   /* rubyBreak.lua */
+                else if(((pp->material>>16)&255)==24){base=UI_RUST;kinds=5;}   /* rustBuff.lua */
                 else if(((pp->material>>16)&255)==3){for(int i=0;i<5;i++){SPAWN(UI_BAT,pp->x,pp->y,60,1.0f,1.5f);{int _l=(next+PARTICLES-1)%PARTICLES;part[_l].vy=-60-rand()%60;part[_l].angle=0;part[_l].spin=0;}}base=-1;}      /* batBuff.lua: bats fly up */   /* amberBreak.lua */
                 else if(((pp->material>>16)&255)==4 || ((pp->material>>16)&255)==5){   /* flowerBuffBlue / flowerBuffRed: petals fan upwards */
                     for(int i=0;i<3;i++){int r3=rand()%3,spr=r3==2?UI_PETAL+(((pp->material>>16)&255)==4?2:3):UI_PETAL+r3;
@@ -1170,7 +1172,7 @@ static void ui_fx_for_level(const Game *g){
         if(!strncmp(o.definition,"BLACKBIRD_VIAL",14)){pack=UI_FX_POTIONS;break;}
         if((!strcmp(o.definition,"BUNSEN_BURNER") || !strcmp(o.definition,"BP_BUBBLE_GUN")) && pack==UI_FX_NONE)pack=UI_FX_POTIONS;   /* its flame frames live in the potions pack */
         if(pack==UI_FX_NONE && (!strncmp(o.definition,"FLOWER",6) || !strcmp(o.definition,"DINO_SCORE_FRUIT_RED") || !strcmp(o.definition,"DINO_SCORE_NECKLACE") || !strcmp(o.definition,"DINO_SCORE_FRUIT_BLUE") || !strcmp(o.definition,"XMAS_GIFT1") || !strcmp(o.definition,"XMAS_GIFT2") || !strcmp(o.definition,"XMAS_GIFT3") || !strcmp(o.definition,"MONEY_POT") || !strncmp(o.definition,"BirthdayCake_",13) || !strcmp(o.definition,"TREASURE_CHEST") || !strncmp(o.definition,"MONEY_COINS",11) || !strcmp(o.definition,"EASTER_EGG1")) && strcmp(o.definition,"FLOWER001") && strcmp(o.definition,"FLOWER002") && strcmp(o.definition,"FLOWER003"))pack=UI_FX_FSCORE;
-        if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
+        if(!strcmp(o.definition,"ExtraAmber") || !strcmp(o.definition,"ExtraAmethyst") || !strcmp(o.definition,"ExtraRuby") || !strncmp(o.definition,"RUSTY_TUBE",10) || !strcmp(o.definition,"SCORE_PUMPKIN"))pack=UI_FX_GEMS;
     }
     if(pack==UI_FX_NONE && confetti_mask(game_level_script(g->level)))pack=UI_FX_FSCORE;   /* confettis* level particles */
     if(pack==UI_FX_NONE && !strncmp(game_level_script(g->level),"EggDefender",11))pack=UI_FX_POTIONS;   /* the vehicles (and their bubble guns) arrive in waves */

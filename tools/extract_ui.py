@@ -53,7 +53,7 @@ FX_POTIONS+=['FLOWER_PARTICLE_1','FLOWER_PARTICLE_2','FLOWER_BLUE_PARTICLE','FLO
 FX_POTIONS+=['FLAME_PARTICLE_%d'%i for i in (1,2,3,4,5,6,7)]   # BP_CANNON_FUSE_FLAME (Egg Defender cannon fuse, EggDefenderGadget_Cannon.lua); same pack as the cannon puff
 FX_ELECTRIC=[f'ELECTRIC_BUGALOO_{i}' for i in (1,2,3,4,5,6)]   # sprites2 of the Short Fuse bird's electricity; loaded while its fuse burns
 FX_FLAG=['CHECKPOINT_FLAG','CHECKPOINT_FLAG_EFFECT']   # Egg Defender checkpoint notice; loaded while it is on screen
-FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]
+FX_GEMS=['AMBER_PARTICLE_1','AMBER_PARTICLE_2','AMBER_PARTICLE_3']+[f'AMETHYST_PARTICLE_{i}' for i in (1,2,3,4)]+[f'BAT_FRAME_{i}' for i in (1,2,3)]+[f'RUBY_PARTICLE_{i}' for i in (1,2,3)]+[f'RUST_PARTICLE_{i}' for i in (1,2,3,4,5)]
 # Explosion clouds are large; they are stored smaller and drawn scaled up.
 CLOUD_SCALE=0.3
 def scale(rgba,w,h,f):
