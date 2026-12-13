@@ -1,0 +1,563 @@
+
+== função principal (linha 0-0, 0 parâmetros, 0 upvalues, vararg) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['_G']
+  0001 [linha 0] GETTABLE   R0 R0 K('requireFile')
+  0002 [linha 0] LOADK      R1 K('ui/Frame.lua')
+  0003 [linha 0] CALL       R0 args=1 results=0
+  0004 [linha 0] GETGLOBAL  R0 _G['_G']
+  0005 [linha 0] GETTABLE   R0 R0 K('lua')
+  0006 [linha 0] GETTABLE   R0 R0 K('Class')
+  0007 [linha 0] GETTABLE   R0 R0 K('create')
+  0008 [linha 0] GETGLOBAL  R1 _G['ui']
+  0009 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0010 [linha 0] CALL       R0 args=1 results=1
+  0011 [linha 0] SETGLOBAL  R0 _G['RovioSplash']
+  0012 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0013 [linha 0] CLOSURE    R1 proto#0
+  0014 [linha 0] SETTABLE   R0 K('init') R1
+  0015 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0016 [linha 0] CLOSURE    R1 proto#1
+  0017 [linha 0] SETTABLE   R0 K('layout') R1
+  0018 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0019 [linha 0] CLOSURE    R1 proto#2
+  0020 [linha 0] SETTABLE   R0 K('onEntry') R1
+  0021 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0022 [linha 0] CLOSURE    R1 proto#3
+  0023 [linha 0] SETTABLE   R0 K('update') R1
+  0024 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0025 [linha 0] CLOSURE    R1 proto#4
+  0026 [linha 0] SETTABLE   R0 K('onPointerEvent') R1
+  0027 [linha 0] GETGLOBAL  R0 _G['RovioSplash']
+  0028 [linha 0] CLOSURE    R1 proto#5
+  0029 [linha 0] SETTABLE   R0 K('nextSplash') R1
+  0030 [linha 0] GETGLOBAL  R0 _G['ui']
+  0031 [linha 0] GETTABLE   R0 R0 K('Frame')
+  0032 [linha 0] SELF       R0 R0 K('new')
+  0033 [linha 0] CALL       R0 args=1 results=1
+  0034 [linha 0] SETGLOBAL  R0 _G['AngryBirdsSplash']
+  0035 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0036 [linha 0] CLOSURE    R1 proto#6
+  0037 [linha 0] SETTABLE   R0 K('init') R1
+  0038 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0039 [linha 0] CLOSURE    R1 proto#7
+  0040 [linha 0] SETTABLE   R0 K('layout') R1
+  0041 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0042 [linha 0] CLOSURE    R1 proto#8
+  0043 [linha 0] SETTABLE   R0 K('onEntry') R1
+  0044 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0045 [linha 0] CLOSURE    R1 proto#9
+  0046 [linha 0] SETTABLE   R0 K('onExit') R1
+  0047 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0048 [linha 0] CLOSURE    R1 proto#10
+  0049 [linha 0] SETTABLE   R0 K('update') R1
+  0050 [linha 0] GETGLOBAL  R0 _G['AngryBirdsSplash']
+  0051 [linha 0] CLOSURE    R1 proto#11
+  0052 [linha 0] SETTABLE   R0 K('draw') R1
+  0053 [linha 0] GETGLOBAL  R0 _G['_G']
+  0054 [linha 0] GETTABLE   R0 R0 K('requireFile')
+  0055 [linha 0] LOADK      R1 K('ui/Frame.lua')
+  0056 [linha 0] CALL       R0 args=1 results=0
+  0057 [linha 0] GETGLOBAL  R0 _G['_G']
+  0058 [linha 0] GETTABLE   R0 R0 K('lua')
+  0059 [linha 0] GETTABLE   R0 R0 K('Class')
+  0060 [linha 0] GETTABLE   R0 R0 K('create')
+  0061 [linha 0] GETGLOBAL  R1 _G['ui']
+  0062 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0063 [linha 0] CALL       R0 args=1 results=1
+  0064 [linha 0] SETGLOBAL  R0 _G['ChillingoSplash']
+  0065 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0066 [linha 0] CLOSURE    R1 proto#12
+  0067 [linha 0] SETTABLE   R0 K('init') R1
+  0068 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0069 [linha 0] CLOSURE    R1 proto#13
+  0070 [linha 0] SETTABLE   R0 K('layout') R1
+  0071 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0072 [linha 0] CLOSURE    R1 proto#14
+  0073 [linha 0] SETTABLE   R0 K('onEntry') R1
+  0074 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0075 [linha 0] CLOSURE    R1 proto#15
+  0076 [linha 0] SETTABLE   R0 K('update') R1
+  0077 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0078 [linha 0] CLOSURE    R1 proto#16
+  0079 [linha 0] SETTABLE   R0 K('onPointerEvent') R1
+  0080 [linha 0] GETGLOBAL  R0 _G['ChillingoSplash']
+  0081 [linha 0] CLOSURE    R1 proto#17
+  0082 [linha 0] SETTABLE   R0 K('nextSplash') R1
+  0083 [linha 0] RETURN     0 1 0
+  constantes: 0='_G', 1='requireFile', 2='ui/Frame.lua', 3='RovioSplash', 4='lua', 5='Class', 6='create', 7='ui', 8='Frame', 9='init', 10='layout', 11='onEntry', 12='update', 13='onPointerEvent', 14='nextSplash', 15='AngryBirdsSplash', 16='new', 17='onExit', 18='draw', 19='ChillingoSplash'
+
+== função principal/proto#0 (linha 9-28, 2 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R2 _G['ui']
+  0001 [linha 0] GETTABLE   R2 R2 K('Frame')
+  0002 [linha 0] GETTABLE   R2 R2 K('init')
+  0003 [linha 0] MOVE       3 0 0
+  0004 [linha 0] MOVE       4 1 0
+  0005 [linha 0] CALL       R2 args=2 results=0
+  0006 [linha 0] NEWTABLE   2 0 4
+  0007 [linha 0] SETTABLE   R2 K('r') K(255)
+  0008 [linha 0] SETTABLE   R2 K('g') K(255)
+  0009 [linha 0] SETTABLE   R2 K('b') K(255)
+  0010 [linha 0] SETTABLE   R2 K('a') K(255)
+  0011 [linha 0] SETTABLE   R0 K('backgroundColour') R2
+  0012 [linha 0] GETGLOBAL  R2 _G['ui']
+  0013 [linha 0] GETTABLE   R2 R2 K('Image')
+  0014 [linha 0] SELF       R2 R2 K('new')
+  0015 [linha 0] CALL       R2 args=1 results=1
+  0016 [linha 0] SETTABLE   R2 K('name') K('rovio_logo')
+  0017 [linha 0] SELF       R3 R2 K('setImage')
+  0018 [linha 0] LOADK      R5 K('SPLASH_ROVIO')
+  0019 [linha 0] CALL       R3 args=2 results=0
+  0020 [linha 0] SELF       R3 R0 K('addChild')
+  0021 [linha 0] MOVE       5 2 0
+  0022 [linha 0] CALL       R3 args=2 results=0
+  0023 [linha 0] GETGLOBAL  R3 _G['ui']
+  0024 [linha 0] GETTABLE   R3 R3 K('Image')
+  0025 [linha 0] SELF       R3 R3 K('new')
+  0026 [linha 0] CALL       R3 args=1 results=1
+  0027 [linha 0] SETTABLE   R3 K('name') K('copyright')
+  0028 [linha 0] SELF       R4 R3 K('setImage')
+  0029 [linha 0] LOADK      R6 K('COPYRIGHT_TEXT')
+  0030 [linha 0] CALL       R4 args=2 results=0
+  0031 [linha 0] SELF       R4 R0 K('addChild')
+  0032 [linha 0] MOVE       6 3 0
+  0033 [linha 0] CALL       R4 args=2 results=0
+  0034 [linha 0] GETGLOBAL  R4 _G['native_sugotokuAuth']
+  0035 [linha 0] TEST       4 0 0
+  0036 [linha 0] JMP        -> 39
+  0037 [linha 0] GETGLOBAL  R4 _G['native_sugotokuAuth']
+  0038 [linha 0] CALL       R4 args=0 results=0
+  0039 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='init', 3='backgroundColour', 4='r', 5=255, 6='g', 7='b', 8='a', 9='Image', 10='new', 11='name', 12='rovio_logo', 13='setImage', 14='SPLASH_ROVIO', 15='addChild', 16='copyright', 17='COPYRIGHT_TEXT', 18='native_sugotokuAuth'
+
+== função principal/proto#1 (linha 30-64, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('layout')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] GETGLOBAL  R1 _G['_G']
+  0006 [linha 0] GETTABLE   R1 R1 K('requireFile')
+  0007 [linha 0] LOADK      R2 K('platform/Profiles.lua')
+  0008 [linha 0] CALL       R1 args=1 results=0
+  0009 [linha 0] SELF       R1 R0 K('getChild')
+  0010 [linha 0] LOADK      R3 K('rovio_logo')
+  0011 [linha 0] CALL       R1 args=2 results=1
+  0012 [linha 0] GETGLOBAL  R2 _G['screenWidth']
+  0013 [linha 0] MUL        2 R2 K(0.5)
+  0014 [linha 0] SETTABLE   R1 K('x') R2
+  0015 [linha 0] GETGLOBAL  R2 _G['screenHeight']
+  0016 [linha 0] MUL        2 R2 K(0.5)
+  0017 [linha 0] SETTABLE   R1 K('y') R2
+  0018 [linha 0] GETGLOBAL  R2 _G['_G']
+  0019 [linha 0] GETTABLE   R2 R2 K('res')
+  0020 [linha 0] GETTABLE   R2 R2 K('getSpriteBounds')
+  0021 [linha 0] GETTABLE   R3 R1 K('image')
+  0022 [linha 0] CALL       R2 args=1 results=2
+  0023 [linha 0] GETGLOBAL  R4 _G['screenWidth']
+  0024 [linha 0] MUL        4 K(0.7) R4
+  0025 [linha 0] DIV        4 R4 R2
+  0026 [linha 0] GETGLOBAL  R5 _G['screenHeight']
+  0027 [linha 0] MUL        5 K(0.7) R5
+  0028 [linha 0] DIV        5 R5 R3
+  0029 [linha 0] LT         0 R4 R5
+  0030 [linha 0] JMP        -> 34
+  0031 [linha 0] SETTABLE   R1 K('scaleX') R4
+  0032 [linha 0] SETTABLE   R1 K('scaleY') R4
+  0033 [linha 0] JMP        -> 36
+  0034 [linha 0] SETTABLE   R1 K('scaleX') R5
+  0035 [linha 0] SETTABLE   R1 K('scaleY') R5
+  0036 [linha 0] SELF       R6 R0 K('getChild')
+  0037 [linha 0] LOADK      R8 K('copyright')
+  0038 [linha 0] CALL       R6 args=2 results=1
+  0039 [linha 0] GETGLOBAL  R7 _G['screenWidth']
+  0040 [linha 0] MUL        7 R7 K(0.5)
+  0041 [linha 0] SETTABLE   R6 K('x') R7
+  0042 [linha 0] GETGLOBAL  R7 _G['screenHeight']
+  0043 [linha 0] GETGLOBAL  R8 _G['getIPhonexOffset']
+  0044 [linha 0] CALL       R8 args=0 results=1
+  0045 [linha 0] SUB        7 R7 R8
+  0046 [linha 0] SETTABLE   R6 K('y') R7
+  0047 [linha 0] GETTABLE   R7 R1 K('scaleX')
+  0048 [linha 0] LT         0 K(1) R7
+  0049 [linha 0] JMP        -> 54
+  0050 [linha 0] GETTABLE   R7 R1 K('scaleX')
+  0051 [linha 0] SETTABLE   R6 K('scaleX') R7
+  0052 [linha 0] GETTABLE   R7 R1 K('scaleY')
+  0053 [linha 0] SETTABLE   R6 K('scaleY') R7
+  0054 [linha 0] GETGLOBAL  R7 _G['_G']
+  0055 [linha 0] GETTABLE   R7 R7 K('res')
+  0056 [linha 0] GETTABLE   R7 R7 K('getSpriteBounds')
+  0057 [linha 0] GETTABLE   R8 R6 K('image')
+  0058 [linha 0] CALL       R7 args=1 results=2
+  0059 [linha 0] LOADK      R9 K(20)
+  0060 [linha 0] GETGLOBAL  R10 _G['screenWidth']
+  0061 [linha 0] ADD        11 R7 R9
+  0062 [linha 0] LE         0 R10 R11
+  0063 [linha 0] JMP        -> 70
+  0064 [linha 0] GETGLOBAL  R10 _G['screenWidth']
+  0065 [linha 0] ADD        11 R7 R9
+  0066 [linha 0] DIV        10 R10 R11
+  0067 [linha 0] SETTABLE   R6 K('scaleX') R10
+  0068 [linha 0] GETTABLE   R10 R6 K('scaleX')
+  0069 [linha 0] SETTABLE   R6 K('scaleY') R10
+  0070 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='layout', 3='_G', 4='requireFile', 5='platform/Profiles.lua', 6='getChild', 7='rovio_logo', 8='x', 9='screenWidth', 10=0.5, 11='y', 12='screenHeight', 13='res', 14='getSpriteBounds', 15='image', 16=0.7, 17='scaleX', 18='scaleY', 19='copyright', 20='getIPhonexOffset', 21=1, 22=20
+
+== função principal/proto#2 (linha 66-69, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('onEntry')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] SETTABLE   R0 K('timer') K(0)
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='onEntry', 3='timer', 4=0
+
+== função principal/proto#3 (linha 71-79, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['ui']
+  0001 [linha 0] GETTABLE   R3 R3 K('Frame')
+  0002 [linha 0] GETTABLE   R3 R3 K('update')
+  0003 [linha 0] MOVE       4 0 0
+  0004 [linha 0] MOVE       5 1 0
+  0005 [linha 0] MOVE       6 2 0
+  0006 [linha 0] CALL       R3 args=3 results=0
+  0007 [linha 0] GETTABLE   R3 R0 K('timer')
+  0008 [linha 0] ADD        3 R3 R1
+  0009 [linha 0] SETTABLE   R0 K('timer') R3
+  0010 [linha 0] GETTABLE   R3 R0 K('timer')
+  0011 [linha 0] LE         0 K(3) R3
+  0012 [linha 0] JMP        -> 15
+  0013 [linha 0] SELF       R3 R0 K('nextSplash')
+  0014 [linha 0] CALL       R3 args=1 results=0
+  0015 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='update', 3='timer', 4=3, 5='nextSplash'
+
+== função principal/proto#4 (linha 81-85, 4 parâmetros, 0 upvalues) ==
+  0000 [linha 0] EQ         0 R1 K('LPRESS')
+  0001 [linha 0] JMP        -> 4
+  0002 [linha 0] SELF       R4 R0 K('nextSplash')
+  0003 [linha 0] CALL       R4 args=1 results=0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='LPRESS', 1='nextSplash'
+
+== função principal/proto#5 (linha 87-92, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('closing')
+  0001 [linha 0] TEST       1 0 1
+  0002 [linha 0] JMP        -> 17
+  0003 [linha 0] GETGLOBAL  R1 _G['native_sugotokuAuth']
+  0004 [linha 0] TEST       1 0 0
+  0005 [linha 0] JMP        -> 9
+  0006 [linha 0] GETGLOBAL  R1 _G['native_sugotokuAuthSuccess']
+  0007 [linha 0] TEST       1 0 0
+  0008 [linha 0] JMP        -> 17
+  0009 [linha 0] SETTABLE   R0 K('closing') K(True)
+  0010 [linha 0] GETGLOBAL  R1 _G['eventManager']
+  0011 [linha 0] SELF       R1 R1 K('notify')
+  0012 [linha 0] NEWTABLE   3 0 1
+  0013 [linha 0] GETGLOBAL  R4 _G['events']
+  0014 [linha 0] GETTABLE   R4 R4 K('EID_CONTINUE_MENU_SEQUENCE')
+  0015 [linha 0] SETTABLE   R3 K('id') R4
+  0016 [linha 0] CALL       R1 args=2 results=0
+  0017 [linha 0] RETURN     0 1 0
+  constantes: 0='closing', 1='native_sugotokuAuth', 2='native_sugotokuAuthSuccess', 3=True, 4='eventManager', 5='notify', 6='id', 7='events', 8='EID_CONTINUE_MENU_SEQUENCE'
+
+== função principal/proto#6 (linha 100-113, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('init')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] NEWTABLE   1 0 4
+  0006 [linha 0] SETTABLE   R1 K('r') K(0)
+  0007 [linha 0] SETTABLE   R1 K('g') K(0)
+  0008 [linha 0] SETTABLE   R1 K('b') K(0)
+  0009 [linha 0] SETTABLE   R1 K('a') K(255)
+  0010 [linha 0] SETTABLE   R0 K('backgroundColour') R1
+  0011 [linha 0] GETGLOBAL  R1 _G['ui']
+  0012 [linha 0] GETTABLE   R1 R1 K('Image')
+  0013 [linha 0] SELF       R1 R1 K('new')
+  0014 [linha 0] CALL       R1 args=1 results=1
+  0015 [linha 0] SETTABLE   R1 K('name') K('bg')
+  0016 [linha 0] SELF       R2 R1 K('setImage')
+  0017 [linha 0] LOADK      R4 K('SPLASH_ANGRY_BIRDS_BACKGROUND')
+  0018 [linha 0] CALL       R2 args=2 results=0
+  0019 [linha 0] SELF       R2 R0 K('addChild')
+  0020 [linha 0] MOVE       4 1 0
+  0021 [linha 0] CALL       R2 args=2 results=0
+  0022 [linha 0] GETGLOBAL  R2 _G['ui']
+  0023 [linha 0] GETTABLE   R2 R2 K('Image')
+  0024 [linha 0] SELF       R2 R2 K('new')
+  0025 [linha 0] CALL       R2 args=1 results=1
+  0026 [linha 0] SETTABLE   R2 K('name') K('loading')
+  0027 [linha 0] SELF       R3 R0 K('addChild')
+  0028 [linha 0] MOVE       5 2 0
+  0029 [linha 0] CALL       R3 args=2 results=0
+  0030 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='init', 3='backgroundColour', 4='r', 5=0, 6='g', 7='b', 8='a', 9=255, 10='Image', 11='new', 12='name', 13='bg', 14='setImage', 15='SPLASH_ANGRY_BIRDS_BACKGROUND', 16='addChild', 17='loading'
+
+== função principal/proto#7 (linha 115-141, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('layout')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] SELF       R1 R0 K('getChild')
+  0006 [linha 0] LOADK      R3 K('bg')
+  0007 [linha 0] CALL       R1 args=2 results=1
+  0008 [linha 0] GETGLOBAL  R2 _G['_G']
+  0009 [linha 0] GETTABLE   R2 R2 K('res')
+  0010 [linha 0] GETTABLE   R2 R2 K('getSpriteBounds')
+  0011 [linha 0] GETTABLE   R3 R1 K('image')
+  0012 [linha 0] CALL       R2 args=1 results=2
+  0013 [linha 0] GETGLOBAL  R4 _G['_G']
+  0014 [linha 0] GETTABLE   R4 R4 K('math')
+  0015 [linha 0] GETTABLE   R4 R4 K('max')
+  0016 [linha 0] GETGLOBAL  R5 _G['screenHeight']
+  0017 [linha 0] DIV        5 R5 R3
+  0018 [linha 0] GETGLOBAL  R6 _G['screenWidth']
+  0019 [linha 0] DIV        6 R6 R2
+  0020 [linha 0] CALL       R4 args=2 results=1
+  0021 [linha 0] GETGLOBAL  R5 _G['getIPhonexOffset']
+  0022 [linha 0] CALL       R5 args=0 results=1
+  0023 [linha 0] GETGLOBAL  R6 _G['screenWidth']
+  0024 [linha 0] MUL        6 R6 K(0.5)
+  0025 [linha 0] SETTABLE   R1 K('x') R6
+  0026 [linha 0] GETGLOBAL  R6 _G['screenHeight']
+  0027 [linha 0] MUL        6 R6 K(0.5)
+  0028 [linha 0] MUL        7 R5 K(2)
+  0029 [linha 0] ADD        6 R6 R7
+  0030 [linha 0] SETTABLE   R1 K('y') R6
+  0031 [linha 0] GETGLOBAL  R6 _G['g_scaleSplashByHeight']
+  0032 [linha 0] TEST       6 0 0
+  0033 [linha 0] JMP        -> 39
+  0034 [linha 0] GETGLOBAL  R6 _G['screenHeight']
+  0035 [linha 0] DIV        4 R6 R3
+  0036 [linha 0] GETTABLE   R6 R1 K('py')
+  0037 [linha 0] MUL        6 R6 R4
+  0038 [linha 0] SETTABLE   R1 K('y') R6
+  0039 [linha 0] SETTABLE   R1 K('scaleX') R4
+  0040 [linha 0] SETTABLE   R1 K('scaleY') R4
+  0041 [linha 0] SELF       R6 R0 K('getChild')
+  0042 [linha 0] LOADK      R8 K('loading')
+  0043 [linha 0] CALL       R6 args=2 results=1
+  0044 [linha 0] SELF       R7 R6 K('setImage')
+  0045 [linha 0] GETGLOBAL  R9 _G['_G']
+  0046 [linha 0] GETTABLE   R9 R9 K('res')
+  0047 [linha 0] GETTABLE   R9 R9 K('getString')
+  0048 [linha 0] LOADK      R10 K('TEXTS_BASIC')
+  0049 [linha 0] LOADK      R11 K('TEXT_SPLASH_LOADING_SPRITE')
+  0050 [linha 0] CALL       R9 args=2 results=-1
+  0051 [linha 0] CALL       R7 args=-1 results=0
+  0052 [linha 0] GETGLOBAL  R7 _G['screenWidth']
+  0053 [linha 0] GETGLOBAL  R8 _G['g_layoutMargin']
+  0054 [linha 0] GETTABLE   R8 R8 K('x')
+  0055 [linha 0] SUB        7 R7 R8
+  0056 [linha 0] MUL        8 R5 K(2)
+  0057 [linha 0] SUB        7 R7 R8
+  0058 [linha 0] SETTABLE   R6 K('x') R7
+  0059 [linha 0] GETGLOBAL  R7 _G['screenHeight']
+  0060 [linha 0] GETGLOBAL  R8 _G['g_layoutMargin']
+  0061 [linha 0] GETTABLE   R8 R8 K('y')
+  0062 [linha 0] SUB        7 R7 R8
+  0063 [linha 0] SETTABLE   R6 K('y') R7
+  0064 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='layout', 3='getChild', 4='bg', 5='_G', 6='res', 7='getSpriteBounds', 8='image', 9='math', 10='max', 11='screenHeight', 12='screenWidth', 13='getIPhonexOffset', 14='x', 15=0.5, 16='y', 17=2, 18='g_scaleSplashByHeight', 19='py', 20='scaleX', 21='scaleY', 22='loading', 23='setImage', 24='getString', 25='TEXTS_BASIC', 26='TEXT_SPLASH_LOADING_SPRITE', 27='g_layoutMargin'
+
+== função principal/proto#8 (linha 143-146, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('onEntry')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] SETTABLE   R0 K('draw_count') K(0)
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='onEntry', 3='draw_count', 4=0
+
+== função principal/proto#9 (linha 148-155, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('onExit')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] GETGLOBAL  R1 _G['useDynamicAssets']
+  0006 [linha 0] TEST       1 0 0
+  0007 [linha 0] JMP        -> 17
+  0008 [linha 0] GETGLOBAL  R1 _G['dynamic']
+  0009 [linha 0] GETTABLE   R1 R1 K('release')
+  0010 [linha 0] NEWTABLE   2 3 0
+  0011 [linha 0] LOADK      R3 K('splashes')
+  0012 [linha 0] LOADK      R4 K('mainMenuRoot')
+  0013 [linha 0] LOADK      R5 K('common')
+  0014 [linha 0] SETLIST    2 3 1
+  0015 [linha 0] CALL       R1 args=1 results=0
+  0016 [linha 0] JMP        -> 24
+  0017 [linha 0] GETGLOBAL  R1 _G['releaseImages']
+  0018 [linha 0] NEWTABLE   2 3 0
+  0019 [linha 0] LOADK      R3 K('SPLASHES')
+  0020 [linha 0] LOADK      R4 K('SPLASHES_1024x768')
+  0021 [linha 0] LOADK      R5 K('SPLASHES_1024x600')
+  0022 [linha 0] SETLIST    2 3 1
+  0023 [linha 0] CALL       R1 args=1 results=0
+  0024 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='onExit', 3='useDynamicAssets', 4='dynamic', 5='release', 6='splashes', 7='mainMenuRoot', 8='common', 9='releaseImages', 10='SPLASHES', 11='SPLASHES_1024x768', 12='SPLASHES_1024x600'
+
+== função principal/proto#10 (linha 157-178, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['ui']
+  0001 [linha 0] GETTABLE   R3 R3 K('Frame')
+  0002 [linha 0] GETTABLE   R3 R3 K('update')
+  0003 [linha 0] MOVE       4 0 0
+  0004 [linha 0] MOVE       5 1 0
+  0005 [linha 0] MOVE       6 2 0
+  0006 [linha 0] CALL       R3 args=3 results=0
+  0007 [linha 0] GETTABLE   R3 R0 K('draw_count')
+  0008 [linha 0] EQ         0 R3 K(3)
+  0009 [linha 0] JMP        -> 38
+  0010 [linha 0] GETGLOBAL  R3 _G['initSubsystems']
+  0011 [linha 0] CALL       R3 args=0 results=0
+  0012 [linha 0] GETGLOBAL  R3 _G['settingsWrapper']
+  0013 [linha 0] SELF       R3 R3 K('convertSettings')
+  0014 [linha 0] LOADBOOL   R5 True
+  0015 [linha 0] CALL       R3 args=2 results=0
+  0016 [linha 0] LOADBOOL   R3 True
+  0017 [linha 0] SETGLOBAL  R3 _G['g_settingsConverted']
+  0018 [linha 0] GETGLOBAL  R3 _G['settingsWrapper']
+  0019 [linha 0] SELF       R3 R3 K('migrateIGC')
+  0020 [linha 0] CALL       R3 args=1 results=0
+  0021 [linha 0] GETGLOBAL  R3 _G['ForceUpdate']
+  0022 [linha 0] GETTABLE   R3 R3 K('startVersionCheck')
+  0023 [linha 0] CALL       R3 args=0 results=0
+  0024 [linha 0] GETGLOBAL  R3 _G['createAssets']
+  0025 [linha 0] CALL       R3 args=0 results=0
+  0026 [linha 0] GETGLOBAL  R3 _G['initialize']
+  0027 [linha 0] CALL       R3 args=0 results=0
+  0028 [linha 0] GETGLOBAL  R3 _G['_G']
+  0029 [linha 0] GETTABLE   R3 R3 K('ThemeSystem')
+  0030 [linha 0] GETTABLE   R3 R3 K('setTheme')
+  0031 [linha 0] GETGLOBAL  R4 _G['settingsWrapper']
+  0032 [linha 0] SELF       R4 R4 K('getCurrentMainMenuTheme')
+  0033 [linha 0] CALL       R4 args=1 results=-1
+  0034 [linha 0] CALL       R3 args=-1 results=0
+  0035 [linha 0] GETGLOBAL  R3 _G['setGameMode']
+  0036 [linha 0] CLOSURE    R4 proto#0
+  0037 [linha 0] CALL       R3 args=1 results=0
+  0038 [linha 0] GETTABLE   R3 R0 K('draw_count')
+  0039 [linha 0] EQ         0 R3 K(4)
+  0040 [linha 0] JMP        -> 43
+  0041 [linha 0] GETGLOBAL  R3 _G['startMenuFlow']
+  0042 [linha 0] CALL       R3 args=0 results=0
+  0043 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='update', 3='draw_count', 4=3, 5='initSubsystems', 6='settingsWrapper', 7='convertSettings', 8='g_settingsConverted', 9='migrateIGC', 10='ForceUpdate', 11='startVersionCheck', 12='createAssets', 13='initialize', 14='_G', 15='ThemeSystem', 16='setTheme', 17='getCurrentMainMenuTheme', 18='setGameMode', 19=4, 20='startMenuFlow'
+
+== função principal/proto#10/proto#0 (linha 173-173, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] RETURN     0 1 0
+  constantes: 
+
+== função principal/proto#11 (linha 180-183, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['ui']
+  0001 [linha 0] GETTABLE   R3 R3 K('Frame')
+  0002 [linha 0] GETTABLE   R3 R3 K('draw')
+  0003 [linha 0] MOVE       4 0 0
+  0004 [linha 0] MOVE       5 1 0
+  0005 [linha 0] MOVE       6 2 0
+  0006 [linha 0] CALL       R3 args=3 results=0
+  0007 [linha 0] GETTABLE   R3 R0 K('draw_count')
+  0008 [linha 0] ADD        3 R3 K(1)
+  0009 [linha 0] SETTABLE   R0 K('draw_count') R3
+  0010 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='draw', 3='draw_count', 4=1
+
+== função principal/proto#12 (linha 192-201, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('init')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] NEWTABLE   1 0 4
+  0006 [linha 0] SETTABLE   R1 K('r') K(255)
+  0007 [linha 0] SETTABLE   R1 K('g') K(255)
+  0008 [linha 0] SETTABLE   R1 K('b') K(255)
+  0009 [linha 0] SETTABLE   R1 K('a') K(255)
+  0010 [linha 0] SETTABLE   R0 K('backgroundColour') R1
+  0011 [linha 0] GETGLOBAL  R1 _G['ui']
+  0012 [linha 0] GETTABLE   R1 R1 K('Image')
+  0013 [linha 0] SELF       R1 R1 K('new')
+  0014 [linha 0] CALL       R1 args=1 results=1
+  0015 [linha 0] SETTABLE   R1 K('name') K('chillingo_logo')
+  0016 [linha 0] SELF       R2 R1 K('setImage')
+  0017 [linha 0] LOADK      R4 K('SPLASH_CLICKGAMER')
+  0018 [linha 0] CALL       R2 args=2 results=0
+  0019 [linha 0] SELF       R2 R0 K('addChild')
+  0020 [linha 0] MOVE       4 1 0
+  0021 [linha 0] CALL       R2 args=2 results=0
+  0022 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='init', 3='backgroundColour', 4='r', 5=255, 6='g', 7='b', 8='a', 9='Image', 10='new', 11='name', 12='chillingo_logo', 13='setImage', 14='SPLASH_CLICKGAMER', 15='addChild'
+
+== função principal/proto#13 (linha 203-209, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('layout')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] SELF       R1 R0 K('getChild')
+  0006 [linha 0] LOADK      R3 K('chillingo_logo')
+  0007 [linha 0] CALL       R1 args=2 results=1
+  0008 [linha 0] GETGLOBAL  R2 _G['screenWidth']
+  0009 [linha 0] MUL        2 R2 K(0.5)
+  0010 [linha 0] SETTABLE   R1 K('x') R2
+  0011 [linha 0] GETGLOBAL  R2 _G['screenHeight']
+  0012 [linha 0] MUL        2 R2 K(0.5)
+  0013 [linha 0] SETTABLE   R1 K('y') R2
+  0014 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='layout', 3='getChild', 4='chillingo_logo', 5='x', 6='screenWidth', 7=0.5, 8='y', 9='screenHeight'
+
+== função principal/proto#14 (linha 211-214, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R1 _G['ui']
+  0001 [linha 0] GETTABLE   R1 R1 K('Frame')
+  0002 [linha 0] GETTABLE   R1 R1 K('onEntry')
+  0003 [linha 0] MOVE       2 0 0
+  0004 [linha 0] CALL       R1 args=1 results=0
+  0005 [linha 0] SETTABLE   R0 K('timer') K(0)
+  0006 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='onEntry', 3='timer', 4=0
+
+== função principal/proto#15 (linha 216-224, 3 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R3 _G['ui']
+  0001 [linha 0] GETTABLE   R3 R3 K('Frame')
+  0002 [linha 0] GETTABLE   R3 R3 K('update')
+  0003 [linha 0] MOVE       4 0 0
+  0004 [linha 0] MOVE       5 1 0
+  0005 [linha 0] MOVE       6 2 0
+  0006 [linha 0] CALL       R3 args=3 results=0
+  0007 [linha 0] GETTABLE   R3 R0 K('timer')
+  0008 [linha 0] ADD        3 R3 R1
+  0009 [linha 0] SETTABLE   R0 K('timer') R3
+  0010 [linha 0] GETTABLE   R3 R0 K('timer')
+  0011 [linha 0] LE         0 K(2) R3
+  0012 [linha 0] JMP        -> 15
+  0013 [linha 0] SELF       R3 R0 K('nextSplash')
+  0014 [linha 0] CALL       R3 args=1 results=0
+  0015 [linha 0] RETURN     0 1 0
+  constantes: 0='ui', 1='Frame', 2='update', 3='timer', 4=2, 5='nextSplash'
+
+== função principal/proto#16 (linha 226-230, 4 parâmetros, 0 upvalues) ==
+  0000 [linha 0] EQ         0 R1 K('LPRESS')
+  0001 [linha 0] JMP        -> 4
+  0002 [linha 0] SELF       R4 R0 K('nextSplash')
+  0003 [linha 0] CALL       R4 args=1 results=0
+  0004 [linha 0] RETURN     0 1 0
+  constantes: 0='LPRESS', 1='nextSplash'
+
+== função principal/proto#17 (linha 232-237, 1 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETTABLE   R1 R0 K('closing')
+  0001 [linha 0] TEST       1 0 1
+  0002 [linha 0] JMP        -> 11
+  0003 [linha 0] SETTABLE   R0 K('closing') K(True)
+  0004 [linha 0] GETGLOBAL  R1 _G['eventManager']
+  0005 [linha 0] SELF       R1 R1 K('notify')
+  0006 [linha 0] NEWTABLE   3 0 1
+  0007 [linha 0] GETGLOBAL  R4 _G['events']
+  0008 [linha 0] GETTABLE   R4 R4 K('EID_CONTINUE_MENU_SEQUENCE')
+  0009 [linha 0] SETTABLE   R3 K('id') R4
+  0010 [linha 0] CALL       R1 args=2 results=0
+  0011 [linha 0] RETURN     0 1 0
+  constantes: 0='closing', 1=True, 2='eventManager', 3='notify', 4='id', 5='events', 6='EID_CONTINUE_MENU_SEQUENCE'

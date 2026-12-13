@@ -229,12 +229,19 @@ def build_splash(name):
     if name=='splash_rovio':
         for i in range(SCREEN_W*SCREEN_H*4):
             if i%4!=3:out[i]=255
-        img,w,h=sprite('SPLASH_ROVIO',k);put(img,w,h,(SCREEN_W-w)//2,(SCREEN_H-h)//2-8)
-        img,w,h=sprite('COPYRIGHT_TEXT',k);put(img,w,h,(SCREEN_W-w)//2,SCREEN_H-h-int(20*k))
+        # splashes.lua RovioSplash.layout: the logo is centred (its pivot is the middle) and scaled to fit 70% of the screen
+        # (min(0.7*screenWidth/w, 0.7*screenHeight/h), in 1024x768 units); the copyright line is anchored at the bottom edge by its
+        # pivot (237.5, 30) and, because that scale is above 1, takes the same scale.
+        vw=SCREEN_W/k;s=min(0.7*vw/306,0.7*768/366)
+        img,w,h=sprite('SPLASH_ROVIO',s*k);put(img,w,h,round(SCREEN_W/2-154*s*k),round(SCREEN_H/2-184*s*k))
+        sc=s*k if s>1 else k
+        img,w,h=sprite('COPYRIGHT_TEXT',sc);put(img,w,h,round(SCREEN_W/2-237.5*sc),round(SCREEN_H-30*sc))
         end=3.0
     else:
         kc=max(SCREEN_W/1024,SCREEN_H/768);img,w,h=sprite('SPLASH_ANGRY_BIRDS_BACKGROUND',kc);put(img,w,h,(SCREEN_W-w)//2,(SCREEN_H-h)//2)
-        img,w,h=sprite('LOADING_PT_BR',k*1.3);put(img,w,h,(SCREEN_W-w)//2,SCREEN_H-h-int(24*k*1.3)-8)
+        # AngryBirdsSplash.layout: the word sits at (screenWidth - g_layoutMargin.x, screenHeight - g_layoutMargin.y), margins 0 (default_conf.lua),
+        # at scale 1, anchored by its pivot (164, 38): so it hugs the bottom-right corner.
+        img,w,h=sprite('LOADING_PT_BR',k);put(img,w,h,round(SCREEN_W-164*k),round(SCREEN_H-38*k))
         end=2.0
     return (name,SCREEN_W,SCREEN_H,0,0,int(end*1000),-1,0,to5551(bytes(out)),0,0,0,0),'cena %s pronta (abertura)'%name
 

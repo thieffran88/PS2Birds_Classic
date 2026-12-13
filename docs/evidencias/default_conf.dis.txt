@@ -1,0 +1,221 @@
+
+== função principal (linha 0-0, 0 parâmetros, 0 upvalues, vararg) ==
+  0000 [linha 0] LOADK      R0 K('adunlock')
+  0001 [linha 0] SETGLOBAL  R0 _G['adRemovalItemId']
+  0002 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0003 [linha 0] EQ         1 R0 K('roku')
+  0004 [linha 0] JMP        -> 6
+  0005 [linha 0] LOADBOOL   R0 False
+  0006 [linha 0] LOADBOOL   R0 True
+  0007 [linha 0] SETGLOBAL  R0 _G['g_isAccelerometerControl']
+  0008 [linha 0] GETGLOBAL  R0 _G['g_isAccelerometerControl']
+  0009 [linha 0] SETGLOBAL  R0 _G['g_disableDragPanning']
+  0010 [linha 0] GETGLOBAL  R0 _G['g_isAccelerometerControl']
+  0011 [linha 0] SETGLOBAL  R0 _G['g_deltaBasedSlingshot']
+  0012 [linha 0] LOADK      R0 K(0.1)
+  0013 [linha 0] SETGLOBAL  R0 _G['g_slingshotSensitivity']
+  0014 [linha 0] GETGLOBAL  R0 _G['showEditor']
+  0015 [linha 0] SETGLOBAL  R0 _G['g_enableMouseOverEvents']
+  0016 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0017 [linha 0] EQ         1 R0 K('blackberry')
+  0018 [linha 0] JMP        -> 20
+  0019 [linha 0] LOADBOOL   R0 False
+  0020 [linha 0] LOADBOOL   R0 True
+  0021 [linha 0] SETGLOBAL  R0 _G['g_skipToAngryBirdsSplash']
+  0022 [linha 0] NEWTABLE   0 0 2
+  0023 [linha 0] SETTABLE   R0 K('x') K(0)
+  0024 [linha 0] SETTABLE   R0 K('y') K(0)
+  0025 [linha 0] SETGLOBAL  R0 _G['g_layoutMargin']
+  0026 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0027 [linha 0] EQ         0 R0 K('roku')
+  0028 [linha 0] JMP        -> 37
+  0029 [linha 0] NEWTABLE   0 0 2
+  0030 [linha 0] GETGLOBAL  R1 _G['screenWidth']
+  0031 [linha 0] MUL        1 K(0.05) R1
+  0032 [linha 0] SETTABLE   R0 K('x') R1
+  0033 [linha 0] GETGLOBAL  R1 _G['screenHeight']
+  0034 [linha 0] MUL        1 K(0.05) R1
+  0035 [linha 0] SETTABLE   R0 K('y') R1
+  0036 [linha 0] SETGLOBAL  R0 _G['g_layoutMargin']
+  0037 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0038 [linha 0] EQ         0 R0 K('roku')
+  0039 [linha 0] JMP        -> 42
+  0040 [linha 0] LOADBOOL   R0 True
+  0041 [linha 0] SETGLOBAL  R0 _G['g_rokuCursorVisible']
+  0042 [linha 0] GETGLOBAL  R0 _G['screenWidth']
+  0043 [linha 0] MUL        0 K(15) R0
+  0044 [linha 0] DIV        0 R0 K(480)
+  0045 [linha 0] SETGLOBAL  R0 _G['tapRadius']
+  0046 [linha 0] LOADBOOL   R0 False
+  0047 [linha 0] SETGLOBAL  R0 _G['g_cutsceneFilm']
+  0048 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0049 [linha 0] EQ         1 R0 K('windows')
+  0050 [linha 0] JMP        -> 54
+  0051 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0052 [linha 0] EQ         0 R0 K('osx')
+  0053 [linha 0] JMP        -> 56
+  0054 [linha 0] LOADBOOL   R0 True
+  0055 [linha 0] SETGLOBAL  R0 _G['g_cutsceneFilm']
+  0056 [linha 0] NEWTABLE   0 0 2
+  0057 [linha 0] SETTABLE   R0 K('width') K(1024)
+  0058 [linha 0] SETTABLE   R0 K('height') K(657)
+  0059 [linha 0] SETGLOBAL  R0 _G['g_cutsceneDimensions']
+  0060 [linha 0] LOADK      R0 K(1)
+  0061 [linha 0] SETGLOBAL  R0 _G['g_cutscene_asset_scale']
+  0062 [linha 0] NEWTABLE   0 2 0
+  0063 [linha 0] LOADK      R1 K('ui')
+  0064 [linha 0] LOADK      R2 K('GameHud')
+  0065 [linha 0] SETLIST    0 2 1
+  0066 [linha 0] SETGLOBAL  R0 _G['g_hud_class_name']
+  0067 [linha 0] NEWTABLE   0 1 0
+  0068 [linha 0] LOADK      R1 K('LevelComplete')
+  0069 [linha 0] SETLIST    0 1 1
+  0070 [linha 0] SETGLOBAL  R0 _G['g_level_complete_class_name']
+  0071 [linha 0] NEWTABLE   0 1 0
+  0072 [linha 0] LOADK      R1 K('LevelFailed')
+  0073 [linha 0] SETLIST    0 1 1
+  0074 [linha 0] SETGLOBAL  R0 _G['g_level_failed_class_name']
+  0075 [linha 0] LOADBOOL   R0 False
+  0076 [linha 0] SETGLOBAL  R0 _G['g_mighty_eagle_buttons_on_main_menu']
+  0077 [linha 0] LOADBOOL   R0 False
+  0078 [linha 0] SETGLOBAL  R0 _G['g_powerupshop_on_main_menu']
+  0079 [linha 0] LOADBOOL   R0 False
+  0080 [linha 0] SETGLOBAL  R0 _G['g_enable_powerups_in_golden_egg_levels']
+  0081 [linha 0] LOADBOOL   R0 True
+  0082 [linha 0] SETGLOBAL  R0 _G['g_powerup_slider_default_open']
+  0083 [linha 0] LOADBOOL   R0 False
+  0084 [linha 0] SETGLOBAL  R0 _G['g_liveops_enabled']
+  0085 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0086 [linha 0] EQ         1 R0 K('windows')
+  0087 [linha 0] JMP        -> 95
+  0088 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0089 [linha 0] EQ         1 R0 K('osx')
+  0090 [linha 0] JMP        -> 95
+  0091 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0092 [linha 0] EQ         1 R0 K('roku')
+  0093 [linha 0] JMP        -> 95
+  0094 [linha 0] LOADBOOL   R0 False
+  0095 [linha 0] LOADBOOL   R0 True
+  0096 [linha 0] SETGLOBAL  R0 _G['g_pc_profile']
+  0097 [linha 0] LOADBOOL   R0 False
+  0098 [linha 0] SETGLOBAL  R0 _G['g_episode_selection_use_scroll_buttons']
+  0099 [linha 0] LOADBOOL   R0 True
+  0100 [linha 0] SETGLOBAL  R0 _G['g_episode_selection_use_fixed_banners']
+  0101 [linha 0] LOADBOOL   R0 True
+  0102 [linha 0] SETGLOBAL  R0 _G['g_level_selection_use_scroll_buttons']
+  0103 [linha 0] LOADBOOL   R0 True
+  0104 [linha 0] SETGLOBAL  R0 _G['g_level_selection_interpolate_bg_colors']
+  0105 [linha 0] LOADBOOL   R0 True
+  0106 [linha 0] SETGLOBAL  R0 _G['g_use_new_layout']
+  0107 [linha 0] LOADBOOL   R0 False
+  0108 [linha 0] SETGLOBAL  R0 _G['g_daily_reward_enabled']
+  0109 [linha 0] LOADBOOL   R0 True
+  0110 [linha 0] SETGLOBAL  R0 _G['g_giftbox_enabled']
+  0111 [linha 0] LOADBOOL   R0 True
+  0112 [linha 0] SETGLOBAL  R0 _G['g_show_ads_off_x_button_on_gamehud']
+  0113 [linha 0] LOADBOOL   R0 False
+  0114 [linha 0] SETGLOBAL  R0 _G['g_use_plus_signs_on_powerups']
+  0115 [linha 0] LOADBOOL   R0 True
+  0116 [linha 0] SETGLOBAL  R0 _G['g_disable_powerup_school']
+  0117 [linha 0] LOADK      R0 K(3600)
+  0118 [linha 0] SETGLOBAL  R0 _G['eagleLockedTime']
+  0119 [linha 0] GETGLOBAL  R0 _G['cheatsEnabled']
+  0120 [linha 0] TEST       0 0 0
+  0121 [linha 0] JMP        -> 124
+  0122 [linha 0] LOADK      R0 K(60)
+  0123 [linha 0] SETGLOBAL  R0 _G['eagleLockedTime']
+  0124 [linha 0] LOADK      R0 K(5)
+  0125 [linha 0] SETGLOBAL  R0 _G['waterMaxBuoyancyDepth']
+  0126 [linha 0] NEWTABLE   0 2 0
+  0127 [linha 0] LOADK      R1 K(4)
+  0128 [linha 0] LOADK      R2 K(7)
+  0129 [linha 0] SETLIST    0 2 1
+  0130 [linha 0] SETGLOBAL  R0 _G['bubbleFrequency']
+  0131 [linha 0] LOADK      R0 K(50)
+  0132 [linha 0] SETGLOBAL  R0 _G['pigDefenceBoost']
+  0133 [linha 0] LOADK      R0 K(1.8)
+  0134 [linha 0] SETGLOBAL  R0 _G['bubbleAntiGravity']
+  0135 [linha 0] LOADK      R0 K(2)
+  0136 [linha 0] SETGLOBAL  R0 _G['bubbleAntiGravityTime']
+  0137 [linha 0] NEWTABLE   0 2 0
+  0138 [linha 0] LOADK      R1 K(-3)
+  0139 [linha 0] LOADK      R2 K(3)
+  0140 [linha 0] SETLIST    0 2 1
+  0141 [linha 0] SETGLOBAL  R0 _G['bubbleAntiGravityFloat']
+  0142 [linha 0] LOADK      R0 K(100)
+  0143 [linha 0] SETGLOBAL  R0 _G['bubbleJointForce']
+  0144 [linha 0] LOADK      R0 K(10)
+  0145 [linha 0] SETGLOBAL  R0 _G['antiGravityMaxVelocity']
+  0146 [linha 0] LOADBOOL   R0 False
+  0147 [linha 0] SETGLOBAL  R0 _G['g_streamSounds']
+  0148 [linha 0] LOADBOOL   R0 False
+  0149 [linha 0] SETGLOBAL  R0 _G['g_disableAnimatedTutorials']
+  0150 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0151 [linha 0] EQ         1 R0 K('iphone')
+  0152 [linha 0] JMP        -> 165
+  0153 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0154 [linha 0] EQ         1 R0 K('ipad')
+  0155 [linha 0] JMP        -> 165
+  0156 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0157 [linha 0] EQ         1 R0 K('wp8')
+  0158 [linha 0] JMP        -> 162
+  0159 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0160 [linha 0] EQ         0 R0 K('android')
+  0161 [linha 0] JMP        -> 164
+  0162 [linha 0] GETGLOBAL  R0 _G['hasIaps']
+  0163 [linha 0] JMP        -> 166
+  0164 [linha 0] LOADBOOL   R0 False
+  0165 [linha 0] LOADBOOL   R0 True
+  0166 [linha 0] SETGLOBAL  R0 _G['g_powerups_enabled']
+  0167 [linha 0] LOADBOOL   R0 False
+  0168 [linha 0] SETGLOBAL  R0 _G['g_use_rovio_account_ingame_promo']
+  0169 [linha 0] LOADBOOL   R0 False
+  0170 [linha 0] SETGLOBAL  R0 _G['g_rovio_channel_enabled']
+  0171 [linha 0] GETGLOBAL  R0 _G['deviceModel']
+  0172 [linha 0] EQ         0 R0 K('android')
+  0173 [linha 0] JMP        -> 180
+  0174 [linha 0] GETGLOBAL  R0 _G['isHDVersion']
+  0175 [linha 0] TEST       0 0 1
+  0176 [linha 0] JMP        -> 180
+  0177 [linha 0] GETGLOBAL  R0 _G['customerString']
+  0178 [linha 0] EQ         0 R0 K('nook')
+  0179 [linha 0] JMP        -> 181
+  0180 [linha 0] LOADBOOL   R0 False
+  0181 [linha 0] LOADBOOL   R0 True
+  0182 [linha 0] SETGLOBAL  R0 _G['g_allowLowQualityGraphics']
+  0183 [linha 0] NEWTABLE   0 0 0
+  0184 [linha 0] SETGLOBAL  R0 _G['g_extra_subsystems']
+  0185 [linha 0] NEWTABLE   0 2 0
+  0186 [linha 0] LOADK      R1 K('RovioSplash')
+  0187 [linha 0] LOADK      R2 K('AngryBirdsSplash')
+  0188 [linha 0] SETLIST    0 2 1
+  0189 [linha 0] SETGLOBAL  R0 _G['g_splashes']
+  0190 [linha 0] LOADBOOL   R0 False
+  0191 [linha 0] SETGLOBAL  R0 _G['g_child_mode_enabled']
+  0192 [linha 0] LOADBOOL   R0 False
+  0193 [linha 0] SETGLOBAL  R0 _G['hideHud']
+  0194 [linha 0] LOADBOOL   R0 False
+  0195 [linha 0] SETGLOBAL  R0 _G['g_show_camera_debug_data']
+  0196 [linha 0] CLOSURE    R0 proto#0
+  0197 [linha 0] SETGLOBAL  R0 _G['eagleScoreElementsEnabled']
+  0198 [linha 0] CLOSURE    R0 proto#1
+  0199 [linha 0] SETGLOBAL  R0 _G['eagleUIElementsEnabled']
+  0200 [linha 0] LOADBOOL   R0 True
+  0201 [linha 0] SETGLOBAL  R0 _G['g_eagle_highscore_restore_enabled']
+  0202 [linha 0] LOADBOOL   R0 False
+  0203 [linha 0] SETGLOBAL  R0 _G['g_use_download_tracking']
+  0204 [linha 0] RETURN     0 1 0
+  constantes: 0='adRemovalItemId', 1='adunlock', 2='g_isAccelerometerControl', 3='deviceModel', 4='roku', 5='g_disableDragPanning', 6='g_deltaBasedSlingshot', 7='g_slingshotSensitivity', 8=0.1, 9='g_enableMouseOverEvents', 10='showEditor', 11='g_skipToAngryBirdsSplash', 12='blackberry', 13='g_layoutMargin', 14='x', 15=0, 16='y', 17='screenWidth', 18=0.05, 19='screenHeight', 20='g_rokuCursorVisible', 21='tapRadius', 22=15, 23=480, 24='g_cutsceneFilm', 25='windows', 26='osx', 27='g_cutsceneDimensions', 28='width', 29=1024, 30='height', 31=657, 32='g_cutscene_asset_scale', 33=1, 34='g_hud_class_name', 35='ui', 36='GameHud', 37='g_level_complete_class_name', 38='LevelComplete', 39='g_level_failed_class_name', 40='LevelFailed', 41='g_mighty_eagle_buttons_on_main_menu', 42='g_powerupshop_on_main_menu', 43='g_enable_powerups_in_golden_egg_levels', 44='g_powerup_slider_default_open', 45='g_liveops_enabled', 46='g_pc_profile', 47='g_episode_selection_use_scroll_buttons', 48='g_episode_selection_use_fixed_banners', 49='g_level_selection_use_scroll_buttons', 50='g_level_selection_interpolate_bg_colors', 51='g_use_new_layout', 52='g_daily_reward_enabled', 53='g_giftbox_enabled', 54='g_show_ads_off_x_button_on_gamehud', 55='g_use_plus_signs_on_powerups', 56='g_disable_powerup_school', 57='eagleLockedTime', 58=3600, 59='cheatsEnabled', 60=60, 61='waterMaxBuoyancyDepth', 62=5, 63='bubbleFrequency', 64=4, 65=7, 66='pigDefenceBoost', 67=50, 68='bubbleAntiGravity', 69=1.8, 70='bubbleAntiGravityTime', 71=2, 72='bubbleAntiGravityFloat', 73=-3, 74=3, 75='bubbleJointForce', 76=100, 77='antiGravityMaxVelocity', 78=10, 79='g_streamSounds', 80='g_disableAnimatedTutorials', 81='g_powerups_enabled', 82='iphone', 83='ipad', 84='wp8', 85='android', 86='hasIaps', 87='g_use_rovio_account_ingame_promo', 88='g_rovio_channel_enabled', 89='g_allowLowQualityGraphics', 90='isHDVersion', 91='customerString', 92='nook', 93='g_extra_subsystems', 94='g_splashes', 95='RovioSplash', 96='AngryBirdsSplash', 97='g_child_mode_enabled', 98='hideHud', 99='g_show_camera_debug_data', 100='eagleScoreElementsEnabled', 101='eagleUIElementsEnabled', 102='g_eagle_highscore_restore_enabled', 103='g_use_download_tracking'
+
+== função principal/proto#0 (linha 168-170, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] GETGLOBAL  R0 _G['g_is_free_version']
+  0001 [linha 0] NOT        0 0 0
+  0002 [linha 0] RETURN     0 2 0
+  0003 [linha 0] RETURN     0 1 0
+  constantes: 0='g_is_free_version'
+
+== função principal/proto#1 (linha 171-173, 0 parâmetros, 0 upvalues) ==
+  0000 [linha 0] LOADBOOL   R0 True
+  0001 [linha 0] RETURN     0 2 0
+  0002 [linha 0] RETURN     0 1 0
+  constantes: 
