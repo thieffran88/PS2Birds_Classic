@@ -587,6 +587,17 @@ struct Physics: b2ContactListener {
     void PreSolve(b2Contact *contact,const b2Manifold *) override {
         if(spawn_ignored(contact)>=0){contact->SetEnabled(false);return;}
         if(!has_launched || age<0.75f)return;
+        /* Balloons (staticFragile, kind 8): a moving body pops them and goes on through, as on the Android game; with a solid contact
+           the bird bounced off them like off wood (Danger Above 6-15 could not be finished). The pop is recorded here because a disabled
+           contact never reaches PostSolve. */
+        {
+            b2Body *pb[]={contact->GetFixtureA()->GetBody(),contact->GetFixtureB()->GetBody()};
+            for(int k=0;k<2;k++){
+                uintptr_t fid=pb[k]->GetUserData().pointer;
+                if(fid>0 && fid<=(uintptr_t)level->count && level->objects[fid-1].kind==OBJECT_KIND_FRAGILE && pb[1-k]->GetType()==b2_dynamicBody){
+                    fragile_hit[fid-1]=true;contact->SetEnabled(false);return;}
+            }
+        }
         b2WorldManifold manifold;contact->GetWorldManifold(&manifold);
         b2Body *a=contact->GetFixtureA()->GetBody(),*b=contact->GetFixtureB()->GetBody();
         b2Body *pair[]={a,b};bool activated=false;
