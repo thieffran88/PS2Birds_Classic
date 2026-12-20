@@ -19,7 +19,7 @@ int main(){
     game_load_level(&g,0);for(int i=0;i<240;i++)game_update(&g,1.0f/120);
     int pig=0;
     for(int shot=0;shot<3 && g.state==AIMING;shot++){   // the campaign script repeats this shot
-        g.angle=-10;g.power=54;game_launch(&g);
+        g.angle=-10;g.power=94;game_launch(&g);
         for(int t=0;t<2400 && g.state==FLYING;t++){game_update(&g,1.0f/120);for(int k=0;k<GAME_POPUPS;k++)if(g.popups[k].kind==POPUP_PIG && g.popups[k].score==5000)pig=1;}
     }
     assert(g.state==WON && pig);

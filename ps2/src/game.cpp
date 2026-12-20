@@ -604,6 +604,9 @@ struct Physics: b2ContactListener {
         for(b2Body *body:pair){
             uintptr_t id=body->GetUserData().pointer;
             if(body==bird || body==egg || body==split[0] || body==split[1] || (id>0 && id<=(uintptr_t)level->count && disturbed[id-1]))activated=true;
+            /* A piece that lost its support and falls (or a pig dropped from a height) was never touched by the bird, so it was not
+               "disturbed" yet and its landing did no damage. Anything fast enough after the launch counts as moving by itself. */
+            else if(body->GetType()==b2_dynamicBody && body->GetLinearVelocity().LengthSquared()>4.0f)activated=true;
         }
         if(!activated)return;
         float approach=0;

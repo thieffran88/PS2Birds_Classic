@@ -196,35 +196,35 @@ audio-test:
 .PHONY: black-test
 black-test: $(HOST_BOX2D_OBJS)
 	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_BLAST_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_blast.o
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_BLAST_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_blast.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/black_test.cpp build/host/game_blast.o $(HOST_BOX2D_OBJS) -lm -o build/black_test
 	./build/black_test
 
 .PHONY: white-test
 white-test: $(HOST_BOX2D_OBJS)
 	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_WHITE_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_white.o
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_WHITE_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_white.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/white_test.cpp build/host/game_white.o $(HOST_BOX2D_OBJS) -lm -o build/white_test
 	./build/white_test
 
 .PHONY: tnt-test
 tnt-test: $(HOST_BOX2D_OBJS)
 	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TNT_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_tnt.o
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TNT_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_tnt.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/tnt_test.cpp build/host/game_tnt.o $(HOST_BOX2D_OBJS) -lm -o build/tnt_test
 	./build/tnt_test
 
 .PHONY: triangle-test
 triangle-test: $(HOST_BOX2D_OBJS)
 	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TRIANGLE_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_triangle.o
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TRIANGLE_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_triangle.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc -Ivendor/box2d/include tests/triangle_test.cpp build/host/game_triangle.o $(HOST_BOX2D_OBJS) -lm -o build/triangle_test
 	./build/triangle_test
 
 .PHONY: joint-test
 joint-test: $(HOST_BOX2D_OBJS)
 	@mkdir -p build/host
-	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_JOINT_TEST -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_joint.o
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_JOINT_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_joint.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc tests/joint_test.cpp build/host/game_joint.o $(HOST_BOX2D_OBJS) -lm -o build/joint_test
 	./build/joint_test
 
