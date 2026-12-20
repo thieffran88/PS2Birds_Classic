@@ -14,6 +14,7 @@
 #define PS2BIRDS_RUNTIME_CAMPAIGN 1
 #endif
 #include <box2d/box2d.h>
+#include <box2d/b2_distance.h>
 #include <math.h>
 #include <string.h>
 #include <ctype.h>
@@ -224,6 +225,7 @@ struct Physics: b2ContactListener {
     b2Body *bodies[MAX_LEVEL_OBJECTS], *bird;
     float health[MAX_LEVEL_OBJECTS], impact[MAX_LEVEL_OBJECTS], piece_damage[MAX_LEVEL_OBJECTS], age, quiet_time;
     bool fragile_hit[MAX_LEVEL_OBJECTS];
+    float float_check=0;
     bool has_launched,special_used,bird_collided;
     bool boomerang_active;float boomerang_x_force,boomerang_y_force,boomerang_spin;
     int forced_type;float rocket_timer;float blu_timer,blu_clock,blu_dir,blu_fx;bool blu_dir_set;   /* Rio: Blu's star dash */
@@ -498,6 +500,13 @@ struct Physics: b2ContactListener {
             b2Vec2 at=bodies[source]->GetPosition();float side=at.x>=where.x?1.0f:-1.0f;
             create_body(j,at.x+side*level->objects[j].width,at.y,0);pending_pigs++;
         }
+    }
+    /* A destroyed piece must wake what rested on it or was jointed to it: with the stage asleep, a pig frame whose supports are gone
+       would otherwise hang in mid-air (nothing wakes a sleeping body when its neighbour disappears). */
+    void destroy_piece(b2Body *b){
+        for(b2ContactEdge *c=b->GetContactList();c;c=c->next)c->other->SetAwake(true);
+        for(b2JointEdge *j=b->GetJointList();j;j=j->next)j->other->SetAwake(true);
+        world.DestroyBody(b);
     }
     void create_body(int i,float x,float y,float angle){
         {
@@ -970,7 +979,7 @@ static void remove_silently(Game *g,Physics *p,int i){
     fprintf(stderr,"remove %d %s at %.1f,%.1f\n",i,p->level->objects[i].definition,p->bodies[i]->GetPosition().x,p->bodies[i]->GetPosition().y);
 #endif
     if(i==p->egg_grabber){p->egg_grabber=-1;p->egg_tween=-1;if(p->egg_i>=0 && p->bodies[p->egg_i])p->set_mask(p->bodies[p->egg_i],0xFFFF);}
-    p->world.DestroyBody(p->bodies[i]);p->bodies[i]=NULL;
+    p->destroy_piece(p->bodies[i]);p->bodies[i]=NULL;
     const CampaignObject &o=p->level->objects[i];
     if(o.kind==4 && p->is_goal(i) && !o.spawn_of)p->escaped_pigs++;  /* a pig that got away no longer has to be beaten */
     (void)g;
@@ -1399,12 +1408,31 @@ static void tick(Game *g) {
             for(b2Body *b=p->world.GetBodyList();b;b=b->GetNext())if(b->GetType()==b2_dynamicBody && b->IsAwake())b->SetAwake(false);
         }
     }else p->quiet_time=0;
+    /* Safety net for the asleep start: a sleeping piece that no longer touches anything (its support was destroyed, blown away or
+       replaced) is woken, so nothing stays hanging in mid-air. */
+    if(p->has_launched && (p->float_check+=dt)>=0.25f){
+        p->float_check=0;
+        for(b2Body *b=p->world.GetBodyList();b;b=b->GetNext()){
+            if(b->GetType()!=b2_dynamicBody || b->IsAwake() || b->GetJointList())continue;
+            bool rests=false;
+            for(b2ContactEdge *c=b->GetContactList();c && !rests;c=c->next){
+                /* a sleeping pair never gets a manifold, so IsTouching() is false for everything at rest: measure the gap instead */
+                const b2Fixture *fa=c->contact->GetFixtureA(),*fb=c->contact->GetFixtureB();
+                if(fa->IsSensor() || fb->IsSensor() || !c->contact->IsEnabled())continue;
+                b2DistanceInput in;in.proxyA.Set(fa->GetShape(),c->contact->GetChildIndexA());in.proxyB.Set(fb->GetShape(),c->contact->GetChildIndexB());
+                in.transformA=fa->GetBody()->GetTransform();in.transformB=fb->GetBody()->GetTransform();in.useRadii=true;
+                b2SimplexCache cache;cache.count=0;b2DistanceOutput out;b2Distance(&out,&cache,&in);
+                rests=out.distance<0.4f;
+            }
+            if(!rests)b->SetAwake(true);
+        }
+    }
     for(int k=0;k<p->detach_count;k++){
         int t=p->detach_target[k];
         if(t<0 || p->bodies[p->detach_source[k]])continue;
         if(p->detach_time[k]>0){p->detach_time[k]-=dt;continue;}
         if(p->bodies[t]){
-            b2Vec2 where=p->bodies[t]->GetPosition();p->world.DestroyBody(p->bodies[t]);p->bodies[t]=NULL;p->detach_target[k]=-1;p->release_spawns(t,where);
+            b2Vec2 where=p->bodies[t]->GetPosition();p->destroy_piece(p->bodies[t]);p->bodies[t]=NULL;p->detach_target[k]=-1;p->release_spawns(t,where);
             if(p->level->objects[t].kind==4 && p->is_goal(t)){g->pig_alive--;{int pts=p->level->objects[t].score>=0?(int)p->level->objects[t].score:5000;g->score+=pts;popup_at(g,where,pts,POPUP_PIG,4);}g->events|=GAME_EVENT_PIG;}else if(p->level->objects[t].kind!=3 && !(p->level->objects[t].flags&(OBJECT_GUN_BUBBLE|OBJECT_CANNON_BALL))){g->block_alive--;g->events|=GAME_EVENT_EXTRA;}
         }
     }p->break_joints(1.0f/dt);
@@ -1495,7 +1523,7 @@ static void tick(Game *g) {
         if(IS_FRAGILE_KIND(o.kind) && p->fragile_hit[i])p->health[i]=0;
         if(o.kind!=3 && ((p->health[i]<=0 && i!=p->egg_i) || body->GetPosition().y>p->level->ground_y+25)) {
             b2Vec2 where=body->GetPosition();bool exploded=p->explosive(i) && p->health[i]<=0;
-            p->world.DestroyBody(body);p->bodies[i]=NULL;p->release_spawns(i,where);
+            p->destroy_piece(body);p->bodies[i]=NULL;p->release_spawns(i,where);
             if(p->egg_mode && OBJECT_WAVE(o.flags)){EggVehicle &v=p->vehicles[OBJECT_WAVE(o.flags)];if(v.active && v.c && v.c->block_removed)v.c->block_removed(&v,piece_name(&o));}
             if(i==p->egg_grabber){p->egg_grabber=-1;p->egg_tween=-1;if(p->egg_i>=0 && p->bodies[p->egg_i])p->set_mask(p->bodies[p->egg_i],0xFFFF);}  /* releaseEgg */
             /* A destroyed TNT crate blasts its surroundings; crates caught in the blast
