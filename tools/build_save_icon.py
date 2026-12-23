@@ -20,7 +20,7 @@ def build(assets=None,write_sys=True):
                 page=pages[frame['page']];p=page['offset']+((frame['atlas_y']+sy)*page['width']+frame['atlas_x']+sx)*4
                 r,g,b,a=raw[p:p+4];bg=tuple((c*a+d*(128-a))//128 for c,d in zip((r,g,b),bg))
             r,g,b=bg;tex+=struct.pack('<H',0x8000|(r>>3)|((g>>3)<<5)|((b>>3)<<10))  # bit 15 set: opaque texel (clear bit shows the browser's blue background through the icon)
-    corners=[(-1,1,0,0),(1,1,1,0),(1,-1,1,1),(-1,-1,0,1)]
+    corners=[(-1,1,0,1),(1,1,1,1),(1,-1,1,0),(-1,-1,0,0)]  # v flipped: the icon was shown upside down
     icon=bytearray(struct.pack('<5I',0x10000,1,7,0x3f800000,12))
     for back,order in [(False,[0,1,2,0,2,3]),(True,[2,1,0,3,2,0])]:
         for i in order:
