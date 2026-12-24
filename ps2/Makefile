@@ -124,7 +124,7 @@ build/host/campaign_test.o: tests/campaign_test.cpp src/game.h src/campaign_type
 	@mkdir -p $(@D)
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc -c $< -o $@
 
-test: assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/manifest.json joint-test triangle-test tnt-test white-test black-test audio-test save-test build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) build/host/campaign_test.o
+test: pig-damage-test assets/CAMPAIGN.BIN assets/SOUNDS.BIN assets/manifest.json joint-test triangle-test tnt-test white-test black-test audio-test save-test build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) build/host/campaign_test.o
 	$(CXX) build/host/game.o build/host/game_test.o $(HOST_BOX2D_OBJS) -lm -o build/game_test
 	./build/game_test
 	$(CXX) build/host/game.o build/host/campaign_test.o $(HOST_BOX2D_OBJS) -lm -o build/campaign_test
@@ -220,6 +220,12 @@ triangle-test: $(HOST_BOX2D_OBJS)
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -DPS2BIRDS_TRIANGLE_TEST -DSCENE_STARTS_ASLEEP=0 -Isrc -Itests -Ivendor/box2d/include -c src/game.cpp -o build/host/game_triangle.o
 	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Isrc -Ivendor/box2d/include tests/triangle_test.cpp build/host/game_triangle.o $(HOST_BOX2D_OBJS) -lm -o build/triangle_test
 	./build/triangle_test
+
+.PHONY: pig-damage-test
+pig-damage-test: $(HOST_BOX2D_OBJS)
+	@mkdir -p build/host
+	$(CXX) -O2 -std=c++11 -Wall -Wextra -Werror -Ivendor/box2d/include -Isrc tests/pig_damage_test.cpp $(HOST_BOX2D_OBJS) -lm -o build/pig_damage_test
+	./build/pig_damage_test
 
 .PHONY: joint-test
 joint-test: $(HOST_BOX2D_OBJS)
